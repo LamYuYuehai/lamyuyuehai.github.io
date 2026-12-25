@@ -1,0 +1,79 @@
+{
+  "version": "0.29.1",
+  "packages": [
+    "libopenblas",
+    "numpy",
+    "opencv-python",
+    "pillow",
+    "scipy",
+    "shapely"
+  ],
+  "files": [
+    {
+      "file": "pyodide-lock.json",
+      "bytes": 114535,
+      "sha256": "701557726114e9a968d2088153414b2f126b8631aa734ed98eaf1797d4e4d087",
+      "url": "https://cdn.jsdelivr.net/pyodide/v0.29.1/full/pyodide-lock.json"
+    },
+    {
+      "file": "pyodide.js",
+      "bytes": 18597,
+      "sha256": "e0b517552e8ce3d809834164fd26461e55dff85b299a09b9efb15f726b7692ef",
+      "url": "https://cdn.jsdelivr.net/pyodide/v0.29.1/full/pyodide.js"
+    },
+    {
+      "file": "pyodide.asm.js",
+      "bytes": 1074295,
+      "sha256": "3e0589486e2119ee0d1f9894151c91a5a7533141d1ed7e824506a2d829861ecd",
+      "url": "https://cdn.jsdelivr.net/pyodide/v0.29.1/full/pyodide.asm.js"
+    },
+    {
+      "file": "pyodide.asm.wasm",
+      "bytes": 8647656,
+      "sha256": "38656f8d64b0d24fc24fdfb552ff91baf9b395d3706254eb39a6441bf19f819d",
+      "url": "https://cdn.jsdelivr.net/pyodide/v0.29.1/full/pyodide.asm.wasm"
+    },
+    {
+      "file": "python_stdlib.zip",
+      "bytes": 2423414,
+      "sha256": "b458ddfebbc6298833dbf115d487d53cebe26befd48a042e2d4c0f5d461d6599",
+      "url": "https://cdn.jsdelivr.net/pyodide/v0.29.1/full/python_stdlib.zip"
+    },
+    {
+      "file": "numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl",
+      "bytes": 3110297,
+      "sha256": "2ca46b70661caea8f9f8089d22495c7a24c120fc5881e68934ac3a04d3fc8a02",
+      "url": "https://cdn.jsdelivr.net/pyodide/v0.29.1/full/numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl"
+    },
+    {
+      "file": "libopenblas-0.3.26.zip",
+      "bytes": 1916561,
+      "sha256": "1e04c73e25eaccbab7450645a52bf2d6ca13ce48f2f15ccb2237e4b03794d55f",
+      "url": "https://cdn.jsdelivr.net/pyodide/v0.29.1/full/libopenblas-0.3.26.zip"
+    },
+    {
+      "file": "scipy-1.14.1-cp313-cp313-pyodide_2025_0_wasm32.whl",
+      "bytes": 13258838,
+      "sha256": "b84bc1502f2f52a39d9baeca4fa0633000f99f623e83a33e18ad098e7cd935e8",
+      "url": "https://cdn.jsdelivr.net/pyodide/v0.29.1/full/scipy-1.14.1-cp313-cp313-pyodide_2025_0_wasm32.whl"
+    },
+    {
+      "file": "opencv_python-4.11.0.86-cp313-cp313-pyodide_2025_0_wasm32.whl",
+      "bytes": 11772878,
+      "sha256": "040130af91ffaf972cab43918e7c5770417ed6306a9de983d8026a5d132e3eeb",
+      "url": "https://cdn.jsdelivr.net/pyodide/v0.29.1/full/opencv_python-4.11.0.86-cp313-cp313-pyodide_2025_0_wasm32.whl"
+    },
+    {
+      "file": "shapely-2.0.7-cp313-cp313-pyodide_2025_0_wasm32.whl",
+      "bytes": 836356,
+      "sha256": "8fc60a62e2ab02c4719a456d2a7ac06db2e9d1034438910cdc7a175817a9b458",
+      "url": "https://cdn.jsdelivr.net/pyodide/v0.29.1/full/shapely-2.0.7-cp313-cp313-pyodide_2025_0_wasm32.whl"
+    },
+    {
+      "file": "pillow-11.3.0-cp313-cp313-pyodide_2025_0_wasm32.whl",
+      "bytes": 1058422,
+      "sha256": "d23583dc6e2a526acdeb9c426e3c617e6eca11ad3897dd23375e2244520fd9cd",
+      "url": "https://cdn.jsdelivr.net/pyodide/v0.29.1/full/pillow-11.3.0-cp313-cp313-pyodide_2025_0_wasm32.whl"
+    }
+  ]
+}

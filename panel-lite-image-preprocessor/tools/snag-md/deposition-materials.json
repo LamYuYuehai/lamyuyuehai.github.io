@@ -1,0 +1,699 @@
+{
+  "schema_version": 1,
+  "dataset_id": "plating-metals-reference-v1",
+  "reference_temperature_note": "密度采用 RSC 所列近室温纯金属体密度，保留该来源的有效数字；不是已实测的电镀薄膜密度。Sn 为白锡。",
+  "composition_basis_note": "比例指设定或实测的镀层元素金属组成，可按质量或原子基准换算；不指镀液盐浓度、自由离子比例或电流份额。",
+  "valence_note": "n 是指定净起始氧化态还原到元素金属 M(0) 的电子数，不是络合物总电荷，也不是对反应路径或工作镀液的认证。总金属电流效率须与该电荷边界一致。",
+  "density_model_note": "理想致密混合层按比体积相加估算：1/rho_mix = sum(w_i/rho_i)。合金体积变化、孔隙、夹杂和温度影响需要实测密度或其他模型。",
+  "source_precision_note": "摩尔质量采用 CIAAW 2024 标准原子量的中心数值用于 g/mol 计算；Pb 使用 CIAAW 简表代表值。密度和原子量的引用精度不同，不把数据库的小数位当作镀层精度。",
+  "sources": [
+    {
+      "id": "ciaaw-2024",
+      "title": "CIAAW Standard Atomic Weights 2024",
+      "url": "https://www.ciaaw.org/atomic-weights.htm"
+    },
+    {
+      "id": "ciaaw-abridged-2024",
+      "title": "CIAAW Abridged Standard Atomic Weights 2024",
+      "url": "https://www.ciaaw.org/abridged-atomic-weights.htm"
+    },
+    {
+      "id": "rsc-Sn",
+      "title": "RSC Periodic Table — Tin",
+      "url": "https://periodic-table.rsc.org/element/50/tin"
+    },
+    {
+      "id": "rsc-Ag",
+      "title": "RSC Periodic Table — Silver",
+      "url": "https://periodic-table.rsc.org/element/47/silver"
+    },
+    {
+      "id": "rsc-Cu",
+      "title": "RSC Periodic Table — Copper",
+      "url": "https://periodic-table.rsc.org/element/29/copper"
+    },
+    {
+      "id": "rsc-Ni",
+      "title": "RSC Periodic Table — Nickel",
+      "url": "https://periodic-table.rsc.org/element/28/nickel"
+    },
+    {
+      "id": "rsc-Zn",
+      "title": "RSC Periodic Table — Zinc",
+      "url": "https://periodic-table.rsc.org/element/30/zinc"
+    },
+    {
+      "id": "rsc-Cr",
+      "title": "RSC Periodic Table — Chromium",
+      "url": "https://periodic-table.rsc.org/element/24/chromium"
+    },
+    {
+      "id": "rsc-Fe",
+      "title": "RSC Periodic Table — Iron",
+      "url": "https://periodic-table.rsc.org/element/26/iron"
+    },
+    {
+      "id": "rsc-Co",
+      "title": "RSC Periodic Table — Cobalt",
+      "url": "https://periodic-table.rsc.org/element/27/cobalt"
+    },
+    {
+      "id": "rsc-Au",
+      "title": "RSC Periodic Table — Gold",
+      "url": "https://periodic-table.rsc.org/element/79/gold"
+    },
+    {
+      "id": "rsc-Pd",
+      "title": "RSC Periodic Table — Palladium",
+      "url": "https://periodic-table.rsc.org/element/46/palladium"
+    },
+    {
+      "id": "rsc-Pt",
+      "title": "RSC Periodic Table — Platinum",
+      "url": "https://periodic-table.rsc.org/element/78/platinum"
+    },
+    {
+      "id": "rsc-Rh",
+      "title": "RSC Periodic Table — Rhodium",
+      "url": "https://periodic-table.rsc.org/element/45/rhodium"
+    },
+    {
+      "id": "rsc-Ru",
+      "title": "RSC Periodic Table — Ruthenium",
+      "url": "https://periodic-table.rsc.org/element/44/ruthenium"
+    },
+    {
+      "id": "rsc-In",
+      "title": "RSC Periodic Table — Indium",
+      "url": "https://periodic-table.rsc.org/element/49/indium"
+    },
+    {
+      "id": "rsc-Bi",
+      "title": "RSC Periodic Table — Bismuth",
+      "url": "https://periodic-table.rsc.org/element/83/bismuth"
+    },
+    {
+      "id": "rsc-Pb",
+      "title": "RSC Periodic Table — Lead",
+      "url": "https://periodic-table.rsc.org/element/82/lead"
+    },
+    {
+      "id": "rsc-Cd",
+      "title": "RSC Periodic Table — Cadmium",
+      "url": "https://periodic-table.rsc.org/element/48/cadmium"
+    },
+    {
+      "id": "rsc-Mn",
+      "title": "RSC Periodic Table — Manganese",
+      "url": "https://periodic-table.rsc.org/element/25/manganese"
+    },
+    {
+      "id": "rsc-Al",
+      "title": "RSC Periodic Table — Aluminium",
+      "url": "https://periodic-table.rsc.org/element/13/aluminium"
+    },
+    {
+      "id": "rsc-Mo",
+      "title": "RSC Periodic Table — Molybdenum",
+      "url": "https://periodic-table.rsc.org/element/42/molybdenum"
+    },
+    {
+      "id": "rsc-W",
+      "title": "RSC Periodic Table — Tungsten",
+      "url": "https://periodic-table.rsc.org/element/74/tungsten"
+    },
+    {
+      "id": "epa-plating",
+      "title": "US EPA AP-42 12.20 Electroplating (2021), pp.1,4–10",
+      "url": "https://www.epa.gov/sites/default/files/2020-11/documents/c12s20.pdf"
+    },
+    {
+      "id": "microchemicals-metals",
+      "title": "MicroChemicals — Electrodeposition of Certain Metals",
+      "url": "https://www.microchemicals.com/PRODUCTS/Electroplating/Technical-Information/Electroplating-of-Various-Metals/"
+    },
+    {
+      "id": "tin-plating",
+      "title": "Pulse Electroplating of Ultrafine Grained Tin Coating — acid Sn(II) and alkaline stannate Sn(IV)",
+      "url": "https://www.intechopen.com/chapters/49372"
+    },
+    {
+      "id": "iron-plating",
+      "title": "Investigating the Iron Plating and Stripping of Anolytes for All-Iron Redox-Flow Batteries",
+      "url": "https://www.mdpi.com/2571-8800/7/4/34"
+    },
+    {
+      "id": "palladium-plating",
+      "title": "Impact of electrodeposition parameters on hydrogen absorption and α-β phases formation in palladium electroplating",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1572665725001821"
+    },
+    {
+      "id": "platinum-plating",
+      "title": "Developments in Platinum Electroplating (Plating and Surface Finishing, January 1993)",
+      "url": "https://nmfrc.org/pdf/psf00/01jan93.pdf"
+    },
+    {
+      "id": "ruthenium-plating",
+      "title": "Electrodeposition of Ru onto Ru and Au Seed Layers from Solutions of Ruthenium Nitrosyl Sulfate and Ruthenium Chloride",
+      "url": "https://doi.org/10.1149/1945-7111/abff68"
+    },
+    {
+      "id": "manganese-plating",
+      "title": "Pulse current electrodeposition of manganese metal from sulfate solution",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2213343719301332"
+    },
+    {
+      "id": "aluminium-plating",
+      "title": "NIST — Electrodeposition of Aluminum-Transition Metal Alloys from Chloroaluminate Ionic Liquids",
+      "url": "https://www.nist.gov/publications/electrodeposition-aluminum-transition-metal-alloys-chloroaluminate-ionic-liquids"
+    },
+    {
+      "id": "induced-codeposition",
+      "title": "Electrodeposition Science and Technology in the Last Quarter of the Twentieth Century",
+      "url": "https://doi.org/10.1149/1.1469028"
+    }
+  ],
+  "metals": [
+    {
+      "id": "Sn",
+      "name_zh": "锡",
+      "name_en": "Tin",
+      "molar_mass_g_mol": 118.71,
+      "density_g_cm3": 7.287,
+      "density_source": "rsc-Sn",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 2,
+      "valence_options": [
+        {
+          "n": 2,
+          "label_zh": "Sn(II) · 2 电子",
+          "context_zh": "酸性亚锡盐体系通常按 Sn(II) 到 Sn(0) 的净 2 电子计。"
+        },
+        {
+          "n": 4,
+          "label_zh": "Sn(IV) · 4 电子",
+          "context_zh": "仅当金属锡净来源为 Sn(IV) 时用 4；例如已确认的锡酸盐体系。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-Sn",
+        "tin-plating"
+      ],
+      "category": "common",
+      "notes_zh": "白锡近室温体密度；实际镀层成分和电流效率需输入或实测。"
+    },
+    {
+      "id": "Ag",
+      "name_zh": "银",
+      "name_en": "Silver",
+      "molar_mass_g_mol": 107.8682,
+      "density_g_cm3": 10.5,
+      "density_source": "rsc-Ag",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 1,
+      "valence_options": [
+        {
+          "n": 1,
+          "label_zh": "Ag(I) · 1 电子",
+          "context_zh": "Ag(I) 络合物还原为金属银的净电子数为 1。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-Ag",
+        "epa-plating"
+      ],
+      "category": "common",
+      "notes_zh": "密度保留 RSC 的 10.5 精度，不把 10.49 等其他来源数值混作本表精度。"
+    },
+    {
+      "id": "Cu",
+      "name_zh": "铜",
+      "name_en": "Copper",
+      "molar_mass_g_mol": 63.546,
+      "density_g_cm3": 8.96,
+      "density_source": "rsc-Cu",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 2,
+      "valence_options": [
+        {
+          "n": 2,
+          "label_zh": "Cu(II) · 2 电子",
+          "context_zh": "硫酸铜等已确认的 Cu(II) 电活性物种，净还原至 Cu(0)。"
+        },
+        {
+          "n": 1,
+          "label_zh": "Cu(I) · 1 电子",
+          "context_zh": "Cu(I) 络合物体系按净 1 电子；例如相应亚铜络合镀液。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-Cu",
+        "epa-plating"
+      ],
+      "category": "common",
+      "notes_zh": "按实际电活性铜物种选电子数；镀液金属浓度比不等于镀层比例。"
+    },
+    {
+      "id": "Ni",
+      "name_zh": "镍",
+      "name_en": "Nickel",
+      "molar_mass_g_mol": 58.6934,
+      "density_g_cm3": 8.9,
+      "density_source": "rsc-Ni",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 2,
+      "valence_options": [
+        {
+          "n": 2,
+          "label_zh": "Ni(II) · 2 电子",
+          "context_zh": "常用硫酸盐、氯化物、氨基磺酸盐镍体系的 Ni(II) 到 Ni(0)。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-Ni",
+        "microchemicals-metals"
+      ],
+      "category": "common",
+      "notes_zh": "共沉积中的抑制、异常共沉积和副反应需另外标定。"
+    },
+    {
+      "id": "Zn",
+      "name_zh": "锌",
+      "name_en": "Zinc",
+      "molar_mass_g_mol": 65.38,
+      "density_g_cm3": 7.134,
+      "density_source": "rsc-Zn",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 2,
+      "valence_options": [
+        {
+          "n": 2,
+          "label_zh": "Zn(II) · 2 电子",
+          "context_zh": "Zn(II) 物种净还原为 Zn(0)；络合物整体电荷不是电子数。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-Zn",
+        "epa-plating"
+      ],
+      "category": "common",
+      "notes_zh": "只按已知镀层成分做电荷及体积收支，不由浴中浓度预测 Zn 比例。"
+    },
+    {
+      "id": "Cr",
+      "name_zh": "铬",
+      "name_en": "Chromium",
+      "molar_mass_g_mol": 51.9961,
+      "density_g_cm3": 7.15,
+      "density_source": "rsc-Cr",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 3,
+      "valence_options": [
+        {
+          "n": 3,
+          "label_zh": "Cr(III) · 3 电子",
+          "context_zh": "已确认三价铬到 Cr(0) 的净电荷计量。"
+        },
+        {
+          "n": 6,
+          "label_zh": "Cr(VI) · 6 电子",
+          "context_zh": "仅指从 Cr(VI) 含氧物种到 Cr(0) 的净 6 电子；不是假定存在游离 Cr6+。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-Cr",
+        "epa-plating"
+      ],
+      "category": "common",
+      "notes_zh": "六价铬向三价铬的未沉积还原及析氢均属额外耗电；总金属效率必须与选定净计量一致。"
+    },
+    {
+      "id": "Fe",
+      "name_zh": "铁",
+      "name_en": "Iron",
+      "molar_mass_g_mol": 55.845,
+      "density_g_cm3": 7.87,
+      "density_source": "rsc-Fe",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 2,
+      "valence_options": [
+        {
+          "n": 2,
+          "label_zh": "Fe(II) · 2 电子",
+          "context_zh": "铁电镀通常使用亚铁 Fe(II) 来源。"
+        },
+        {
+          "n": 3,
+          "label_zh": "Fe(III) · 3 电子（条件计量）",
+          "context_zh": "仅当所计金属铁的净起始物种为 Fe(III) 时用 3；Fe(III) 先在别处还原为 Fe(II) 时需另作电荷边界。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-Fe",
+        "iron-plating"
+      ],
+      "category": "common",
+      "notes_zh": "Fe(III)/Fe(II) 循环与金属沉积不是同一过程；不要以溶液总铁直接认定 n=3。"
+    },
+    {
+      "id": "Co",
+      "name_zh": "钴",
+      "name_en": "Cobalt",
+      "molar_mass_g_mol": 58.933194,
+      "density_g_cm3": 8.86,
+      "density_source": "rsc-Co",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 2,
+      "valence_options": [
+        {
+          "n": 2,
+          "label_zh": "Co(II) · 2 电子",
+          "context_zh": "已确认 Co(II) 物种净还原为 Co(0)。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-Co",
+        "epa-plating"
+      ],
+      "category": "common",
+      "notes_zh": "与 Ni/Fe 的合金成分可能出现异常共沉积，需要实验或动力学模型。"
+    },
+    {
+      "id": "Au",
+      "name_zh": "金",
+      "name_en": "Gold",
+      "molar_mass_g_mol": 196.96657,
+      "density_g_cm3": 19.3,
+      "density_source": "rsc-Au",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 1,
+      "valence_options": [
+        {
+          "n": 1,
+          "label_zh": "Au(I) · 1 电子",
+          "context_zh": "已确认一价金镀液，例如相应金(I) 亚硫酸盐或二氰合金(I) 体系。"
+        },
+        {
+          "n": 3,
+          "label_zh": "Au(III) · 3 电子",
+          "context_zh": "仅当净金来源为 Au(III) 时用 3；不能只凭配制原盐名称推断浴中最终物种。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-Au",
+        "microchemicals-metals"
+      ],
+      "category": "common",
+      "notes_zh": "Au(I) 与 Au(III) 的相同电流理论沉积量不同；需按工作镀液物种选择。"
+    },
+    {
+      "id": "Pd",
+      "name_zh": "钯",
+      "name_en": "Palladium",
+      "molar_mass_g_mol": 106.42,
+      "density_g_cm3": 12,
+      "density_source": "rsc-Pd",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 2,
+      "valence_options": [
+        {
+          "n": 2,
+          "label_zh": "Pd(II) · 2 电子",
+          "context_zh": "常用 Pd(II) 电活性物种到金属钯的净计量。"
+        },
+        {
+          "n": 4,
+          "label_zh": "Pd(IV) · 4 电子（条件计量）",
+          "context_zh": "仅作已确认 Pd(IV) 净还原至 Pd(0) 的电荷收支；本表没有验证一个 Pd(IV) 工作镀液。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-Pd",
+        "palladium-plating"
+      ],
+      "category": "common",
+      "notes_zh": "Pd(IV) 是存在的氧化态，不代表常用钯镀液采用四价；默认 Pd(II)。"
+    },
+    {
+      "id": "Pt",
+      "name_zh": "铂",
+      "name_en": "Platinum",
+      "molar_mass_g_mol": 195.084,
+      "density_g_cm3": 21.5,
+      "density_source": "rsc-Pt",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 2,
+      "valence_options": [
+        {
+          "n": 2,
+          "label_zh": "Pt(II) · 2 电子",
+          "context_zh": "已确认二价铂工作体系的净金属还原计量。"
+        },
+        {
+          "n": 4,
+          "label_zh": "Pt(IV) · 4 电子",
+          "context_zh": "已确认四价铂工作体系的净金属还原计量，不能与二价体系共用效率而不核对。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-Pt",
+        "platinum-plating"
+      ],
+      "category": "common",
+      "notes_zh": "Pt(II) 与 Pt(IV) 镀液均有技术应用；本表未给任何浴的保证效率。"
+    },
+    {
+      "id": "Rh",
+      "name_zh": "铑",
+      "name_en": "Rhodium",
+      "molar_mass_g_mol": 102.90549,
+      "density_g_cm3": 12.4,
+      "density_source": "rsc-Rh",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 3,
+      "valence_options": [
+        {
+          "n": 3,
+          "label_zh": "Rh(III) · 3 电子",
+          "context_zh": "已确认三价铑物种净还原为金属铑。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-Rh",
+        "epa-plating"
+      ],
+      "category": "common",
+      "notes_zh": "此处按致密金属铑核算；不含氧化物、孔隙或夹杂。"
+    },
+    {
+      "id": "Ru",
+      "name_zh": "钌",
+      "name_en": "Ruthenium",
+      "molar_mass_g_mol": 101.07,
+      "density_g_cm3": 12.1,
+      "density_source": "rsc-Ru",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 3,
+      "valence_options": [
+        {
+          "n": 3,
+          "label_zh": "Ru(III) · 3 电子",
+          "context_zh": "仅用于已确认 Ru(III) 来源到 Ru(0) 的净计量；亚硝酰络合和多步还原须按实际浴核对。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-Ru",
+        "ruthenium-plating"
+      ],
+      "category": "common",
+      "notes_zh": "钌电沉积可能多步进行；若产物为氧化物或不同净价态，不适用本条金属 Ru(0) 计算。"
+    },
+    {
+      "id": "In",
+      "name_zh": "铟",
+      "name_en": "Indium",
+      "molar_mass_g_mol": 114.818,
+      "density_g_cm3": 7.31,
+      "density_source": "rsc-In",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 3,
+      "valence_options": [
+        {
+          "n": 3,
+          "label_zh": "In(III) · 3 电子",
+          "context_zh": "已确认三价铟物种净还原为金属铟。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-In",
+        "epa-plating"
+      ],
+      "category": "common",
+      "notes_zh": "本条是元素金属铟，不是氧化铟锡 ITO。"
+    },
+    {
+      "id": "Bi",
+      "name_zh": "铋",
+      "name_en": "Bismuth",
+      "molar_mass_g_mol": 208.9804,
+      "density_g_cm3": 9.79,
+      "density_source": "rsc-Bi",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 3,
+      "valence_options": [
+        {
+          "n": 3,
+          "label_zh": "Bi(III) · 3 电子",
+          "context_zh": "已确认三价铋物种净还原为金属铋。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-Bi"
+      ],
+      "category": "common",
+      "notes_zh": "可用于已知成分的含铋镀层电荷预算；相组成和密度仍需验证。"
+    },
+    {
+      "id": "Pb",
+      "name_zh": "铅",
+      "name_en": "Lead",
+      "molar_mass_g_mol": 207.2,
+      "density_g_cm3": 11.3,
+      "density_source": "rsc-Pb",
+      "mass_source": "ciaaw-abridged-2024",
+      "default_valence": 2,
+      "valence_options": [
+        {
+          "n": 2,
+          "label_zh": "Pb(II) · 2 电子",
+          "context_zh": "已确认二价铅物种净还原为金属铅。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-Pb",
+        "epa-plating"
+      ],
+      "category": "common",
+      "notes_zh": "207.2 为 CIAAW 简表代表值；标准原子量区间为 [206.14,207.94]，不是所有同位素组成的唯一精确值。",
+      "standard_atomic_weight_interval": [
+        206.14,
+        207.94
+      ]
+    },
+    {
+      "id": "Cd",
+      "name_zh": "镉",
+      "name_en": "Cadmium",
+      "molar_mass_g_mol": 112.414,
+      "density_g_cm3": 8.69,
+      "density_source": "rsc-Cd",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 2,
+      "valence_options": [
+        {
+          "n": 2,
+          "label_zh": "Cd(II) · 2 电子",
+          "context_zh": "已确认二价镉物种净还原为金属镉。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-Cd",
+        "epa-plating"
+      ],
+      "category": "common",
+      "notes_zh": "只提供金属镉的计量预算，不包含浴配方及共沉积可行性。"
+    },
+    {
+      "id": "Mn",
+      "name_zh": "锰",
+      "name_en": "Manganese",
+      "molar_mass_g_mol": 54.938043,
+      "density_g_cm3": 7.3,
+      "density_source": "rsc-Mn",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 2,
+      "valence_options": [
+        {
+          "n": 2,
+          "label_zh": "Mn(II) · 2 电子",
+          "context_zh": "锰金属沉积按已确认 Mn(II) 到 Mn(0) 的净 2 电子计。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-Mn",
+        "manganese-plating"
+      ],
+      "category": "conditional",
+      "notes_zh": "条件体系：水溶液锰电沉积常伴随析氢；需实测金属效率，不能套用 100% 作为工艺值。"
+    },
+    {
+      "id": "Al",
+      "name_zh": "铝",
+      "name_en": "Aluminium",
+      "molar_mass_g_mol": 26.9815384,
+      "density_g_cm3": 2.7,
+      "density_source": "rsc-Al",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 3,
+      "valence_options": [
+        {
+          "n": 3,
+          "label_zh": "Al(III) · 3 电子",
+          "context_zh": "在已确认的非水、离子液体或熔盐电解体系中按 Al(III) 到金属 Al(0) 计。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-Al",
+        "aluminium-plating"
+      ],
+      "category": "conditional",
+      "notes_zh": "条件体系：普通水溶液不能按常规方式电镀纯铝；须采用已验证的非水等体系。本项不是与任意水系金属共镀的承诺。"
+    },
+    {
+      "id": "Mo",
+      "name_zh": "钼",
+      "name_en": "Molybdenum",
+      "molar_mass_g_mol": 95.95,
+      "density_g_cm3": 10.2,
+      "density_source": "rsc-Mo",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 6,
+      "valence_options": [
+        {
+          "n": 6,
+          "label_zh": "Mo(VI) · 6 电子（条件计量）",
+          "context_zh": "仅在 Mo(VI) 物种最终完全还原为合金中 Mo(0) 时，采用净 6 电子预算。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-Mo",
+        "induced-codeposition"
+      ],
+      "category": "conditional",
+      "notes_zh": "条件体系：水系通常为与铁族金属的诱导共沉积；不能按本表宣称可单独镀纯 Mo。氧化物/部分还原产物须另建模型。"
+    },
+    {
+      "id": "W",
+      "name_zh": "钨",
+      "name_en": "Tungsten",
+      "molar_mass_g_mol": 183.84,
+      "density_g_cm3": 19.3,
+      "density_source": "rsc-W",
+      "mass_source": "ciaaw-2024",
+      "default_valence": 6,
+      "valence_options": [
+        {
+          "n": 6,
+          "label_zh": "W(VI) · 6 电子（条件计量）",
+          "context_zh": "仅在 W(VI) 物种最终完全还原为合金中 W(0) 时，采用净 6 电子预算。"
+        }
+      ],
+      "valence_sources": [
+        "rsc-W",
+        "induced-codeposition"
+      ],
+      "category": "conditional",
+      "notes_zh": "条件体系：水系通常为与铁族金属的诱导共沉积；不能按本表宣称可单独镀纯 W。含氧中间产物不适用纯金属密度。"
+    }
+  ]
+}

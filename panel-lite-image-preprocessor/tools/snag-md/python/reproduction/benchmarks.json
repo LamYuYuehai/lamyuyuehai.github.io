@@ -1,0 +1,459 @@
+{
+  "format": "snag-paper-benchmarks-v1",
+  "schema_version": 1,
+  "status": "reference-data-with-retrospective-split; no calibrated model or successful reproduction claimed",
+  "primary_paper": {
+    "id": "nakano2010",
+    "authors": "Hiroaki Nakano et al.",
+    "title": "Electrodeposition of Sn–Ag Alloys and Evaluation of Connection Reliability for Automotive Connectors",
+    "journal": "Materials Transactions",
+    "volume": 51,
+    "issue": 4,
+    "year": 2010,
+    "printed_pages": [
+      712,
+      719
+    ],
+    "doi": "10.2320/matertrans.M2009425",
+    "doi_url": "https://doi.org/10.2320/matertrans.M2009425",
+    "pdf_url": "https://www.jstage.jst.go.jp/article/matertrans/51/4/51_M2009425/_pdf/-char/en",
+    "original_japanese_doi": "10.2320/jinstmet.73.622",
+    "access_verified": "complete eight-page PDF obtained; all pages text-extracted, methods and pages 712–715 visually reviewed",
+    "research_type": "experimental electrodeposition, composition/current-efficiency analysis, microscopy, structure and connection-reliability measurements",
+    "published_lammps_model": false,
+    "audited_pdf_sha256": "37a1b96dc0bbb2d1f302bbe97b2086a410ac65ef6b83868770d7e95cd692184d"
+  },
+  "common_experimental_conditions": {
+    "source_printed_pages": [
+      712,
+      713
+    ],
+    "temperature_K": 298,
+    "temperature_c_derived": 24.85,
+    "hydrodynamics": "unagitated solutions; no imposed stirring specified; natural convection is not ruled out",
+    "control": "galvanostatic deposition with fixed charge per area",
+    "current_density_overall_a_m2": [
+      1,
+      1000
+    ],
+    "asd_overall_a_dm2_derived": [
+      0.01,
+      10
+    ],
+    "charge_per_area_c_m2": 25000.0,
+    "duration_relation": "duration_s = 25000 / current_density_a_m2",
+    "cathode_material": "copper sheet",
+    "anode_material": "platinum sheet",
+    "reported_electrode_sheet_dimensions_cm": [
+      1,
+      2
+    ],
+    "effective_exposed_area_m2": null,
+    "area_note": "Paper states sheet dimensions; masked/exposed faces and effective wetted area are not separately specified in the inspected methods.",
+    "composition_method": "Deposits dissolved in nitric acid; Sn and Ag quantified by ICP spectroscopy",
+    "reference_electrode": {
+      "type": "Ag/AgCl, saturated KCl",
+      "potential_V_vs_NHE_at_298K": 0.199,
+      "reported_polarization_potential_scale": "NHE"
+    },
+    "polarization_sweep": {
+      "rate_mV_s": 0.5,
+      "direction": "less noble to more noble potential"
+    }
+  },
+  "baths": [
+    {
+      "id": "sulfate",
+      "name": "Sulfate / thiourea",
+      "bath_source": {
+        "table": 1,
+        "printed_page": 712,
+        "concentration_basis": "chemical formula mol/dm3 = mol/L, not elemental molarity"
+      },
+      "compounds_mol_l": {
+        "SnSO4": 0.1,
+        "Ag2SO4": 0.01,
+        "SC(NH2)2": 0.2,
+        "H2SO4": 2.0
+      },
+      "total_dissolved_metal_equivalents_derived": {
+        "sn_mol_l": 0.1,
+        "ag_mol_l": 0.02,
+        "sn_g_l": 11.871,
+        "ag_g_l": 2.15736,
+        "crl_ag_mass_percent": 15.378561713557394,
+        "formula": "100 * c_Ag,total * M_Ag / (c_Ag,total*M_Ag + c_Sn,total*M_Sn)",
+        "atomic_weights_g_mol": {
+          "Sn": 118.71,
+          "Ag": 107.868
+        },
+        "is_free_ion_concentration": false
+      },
+      "composition_curve_figure": "Figure 5",
+      "caption_point_figure": "Figure 8",
+      "caption_point_printed_page": 715,
+      "points": [
+        {
+          "id": "nakano2010-sulfate-figure 8-a",
+          "caption_panel": "a",
+          "current_density_a_m2": 2,
+          "asd_a_dm2": 0.02,
+          "ag_mass_percent": 98,
+          "sn_mass_percent_derived": 2,
+          "duration_s_derived": 12500.0,
+          "value_origin": "reported_integer_in_figure_caption",
+          "caption_printed_page": 715,
+          "source_caption": "Figure 8",
+          "independent_holdout": false,
+          "measurement_uncertainty_mass_percentage_points": null,
+          "split_role": "calibration",
+          "raw_measurement_available": false,
+          "caption_rounding_resolution_mass_percentage_points": 1
+        },
+        {
+          "id": "nakano2010-sulfate-figure 8-b",
+          "caption_panel": "b",
+          "current_density_a_m2": 10,
+          "asd_a_dm2": 0.1,
+          "ag_mass_percent": 45,
+          "sn_mass_percent_derived": 55,
+          "duration_s_derived": 2500.0,
+          "value_origin": "reported_integer_in_figure_caption",
+          "caption_printed_page": 715,
+          "source_caption": "Figure 8",
+          "independent_holdout": false,
+          "measurement_uncertainty_mass_percentage_points": null,
+          "split_role": "validation",
+          "raw_measurement_available": false,
+          "caption_rounding_resolution_mass_percentage_points": 1,
+          "holdout_evaluation_domain": "interpolation"
+        },
+        {
+          "id": "nakano2010-sulfate-figure 8-c",
+          "caption_panel": "c",
+          "current_density_a_m2": 20,
+          "asd_a_dm2": 0.2,
+          "ag_mass_percent": 20,
+          "sn_mass_percent_derived": 80,
+          "duration_s_derived": 1250.0,
+          "value_origin": "reported_integer_in_figure_caption",
+          "caption_printed_page": 715,
+          "source_caption": "Figure 8",
+          "independent_holdout": false,
+          "measurement_uncertainty_mass_percentage_points": null,
+          "split_role": "calibration",
+          "raw_measurement_available": false,
+          "caption_rounding_resolution_mass_percentage_points": 1
+        },
+        {
+          "id": "nakano2010-sulfate-figure 8-d",
+          "caption_panel": "d",
+          "current_density_a_m2": 100,
+          "asd_a_dm2": 1.0,
+          "ag_mass_percent": 13,
+          "sn_mass_percent_derived": 87,
+          "duration_s_derived": 250.0,
+          "value_origin": "reported_integer_in_figure_caption",
+          "caption_printed_page": 715,
+          "source_caption": "Figure 8",
+          "independent_holdout": false,
+          "measurement_uncertainty_mass_percentage_points": null,
+          "split_role": "validation",
+          "raw_measurement_available": false,
+          "caption_rounding_resolution_mass_percentage_points": 1,
+          "holdout_evaluation_domain": "extrapolation"
+        }
+      ],
+      "caption_points_support_asd_range": [
+        0.02,
+        1.0
+      ],
+      "caption_points_support_ag_mass_percent_range": [
+        13,
+        98
+      ],
+      "ag_1p5_target_established_by_these_points": false,
+      "scoring_notes": [
+        "Compare each prediction at the exact reported current and derived constant-charge duration; use absolute mass-percentage-point errors.",
+        "These caption points are rounded reported values, not raw ICP measurements, error bars, or graph-digitized values.",
+        "Caption points and composition curve come from the same experimental study and are not independent held-out validation.",
+        "No interpolation, extrapolation, assumed uncertainty or fitted parameter is supplied by this benchmark file."
+      ]
+    },
+    {
+      "id": "pyrophosphate-iodide",
+      "name": "Pyrophosphate–iodide",
+      "bath_source": {
+        "table": 1,
+        "printed_page": 712,
+        "concentration_basis": "chemical formula mol/dm3 = mol/L, not elemental molarity"
+      },
+      "compounds_mol_l": {
+        "Sn2P2O7": 0.25,
+        "AgI": 0.02,
+        "K4P2O7": 1.0,
+        "KI": 2.0
+      },
+      "total_dissolved_metal_equivalents_derived": {
+        "sn_mol_l": 0.5,
+        "ag_mol_l": 0.02,
+        "sn_g_l": 59.355,
+        "ag_g_l": 2.15736,
+        "crl_ag_mass_percent": 3.5071975778526467,
+        "formula": "100 * c_Ag,total * M_Ag / (c_Ag,total*M_Ag + c_Sn,total*M_Sn)",
+        "atomic_weights_g_mol": {
+          "Sn": 118.71,
+          "Ag": 107.868
+        },
+        "is_free_ion_concentration": false
+      },
+      "composition_curve_figure": "Figure 7",
+      "caption_point_figure": "Figure 9",
+      "caption_point_printed_page": 715,
+      "points": [
+        {
+          "id": "nakano2010-pyrophosphate-iodide-figure 9-a",
+          "caption_panel": "a",
+          "current_density_a_m2": 2,
+          "asd_a_dm2": 0.02,
+          "ag_mass_percent": 100,
+          "sn_mass_percent_derived": 0,
+          "duration_s_derived": 12500.0,
+          "value_origin": "reported_integer_in_figure_caption",
+          "caption_printed_page": 715,
+          "source_caption": "Figure 9",
+          "independent_holdout": false,
+          "measurement_uncertainty_mass_percentage_points": null,
+          "split_role": "calibration",
+          "raw_measurement_available": false,
+          "caption_rounding_resolution_mass_percentage_points": 1
+        },
+        {
+          "id": "nakano2010-pyrophosphate-iodide-figure 9-b",
+          "caption_panel": "b",
+          "current_density_a_m2": 4,
+          "asd_a_dm2": 0.04,
+          "ag_mass_percent": 81,
+          "sn_mass_percent_derived": 19,
+          "duration_s_derived": 6250.0,
+          "value_origin": "reported_integer_in_figure_caption",
+          "caption_printed_page": 715,
+          "source_caption": "Figure 9",
+          "independent_holdout": false,
+          "measurement_uncertainty_mass_percentage_points": null,
+          "split_role": "validation",
+          "raw_measurement_available": false,
+          "caption_rounding_resolution_mass_percentage_points": 1,
+          "holdout_evaluation_domain": "interpolation"
+        },
+        {
+          "id": "nakano2010-pyrophosphate-iodide-figure 9-c",
+          "caption_panel": "c",
+          "current_density_a_m2": 5,
+          "asd_a_dm2": 0.05,
+          "ag_mass_percent": 77,
+          "sn_mass_percent_derived": 23,
+          "duration_s_derived": 5000.0,
+          "value_origin": "reported_integer_in_figure_caption",
+          "caption_printed_page": 715,
+          "source_caption": "Figure 9",
+          "independent_holdout": false,
+          "measurement_uncertainty_mass_percentage_points": null,
+          "split_role": "calibration",
+          "raw_measurement_available": false,
+          "caption_rounding_resolution_mass_percentage_points": 1
+        },
+        {
+          "id": "nakano2010-pyrophosphate-iodide-figure 9-d",
+          "caption_panel": "d",
+          "current_density_a_m2": 6,
+          "asd_a_dm2": 0.06,
+          "ag_mass_percent": 62,
+          "sn_mass_percent_derived": 38,
+          "duration_s_derived": 4166.666666666667,
+          "value_origin": "reported_integer_in_figure_caption",
+          "caption_printed_page": 715,
+          "source_caption": "Figure 9",
+          "independent_holdout": false,
+          "measurement_uncertainty_mass_percentage_points": null,
+          "split_role": "validation",
+          "raw_measurement_available": false,
+          "caption_rounding_resolution_mass_percentage_points": 1,
+          "holdout_evaluation_domain": "extrapolation"
+        }
+      ],
+      "caption_points_support_asd_range": [
+        0.02,
+        0.06
+      ],
+      "caption_points_support_ag_mass_percent_range": [
+        62,
+        100
+      ],
+      "ag_1p5_target_established_by_these_points": false,
+      "scoring_notes": [
+        "Compare each prediction at the exact reported current and derived constant-charge duration; use absolute mass-percentage-point errors.",
+        "These caption points are rounded reported values, not raw ICP measurements, error bars, or graph-digitized values.",
+        "Caption points and composition curve come from the same experimental study and are not independent held-out validation.",
+        "No interpolation, extrapolation, assumed uncertainty or fitted parameter is supplied by this benchmark file."
+      ]
+    }
+  ],
+  "auxiliary_targets": [
+    {
+      "figure": "Figure 3",
+      "printed_page": 713,
+      "observable": "total polarization curves in both baths",
+      "raw_numerical_data_available_in_audit": false
+    },
+    {
+      "figure": "Figure 4",
+      "printed_page": 714,
+      "observable": "Ag/Sn/total cathodic current efficiency versus current density, sulfate bath",
+      "raw_numerical_data_available_in_audit": false
+    },
+    {
+      "figure": "Figure 6",
+      "printed_page": 714,
+      "observable": "Ag/Sn/total cathodic current efficiency versus current density, pyrophosphate–iodide bath",
+      "raw_numerical_data_available_in_audit": false
+    }
+  ],
+  "source_ambiguities": [
+    "Page 715 prose swaps (b)/(c) relative to Figure 9 caption when describing 4 and 5 A/m2. This file follows the visible caption: (b) 4 A/m2, 81%; (c) 5 A/m2, 77%.",
+    "Rendered Table 1 and Figure 5/7 composition-reference lines are consistent with formula stoichiometry: Ag2SO4 contributes two Ag equivalents, Sn2P2O7 contributes two Sn equivalents."
+  ],
+  "missing_for_predictive_lammps_reproduction": [
+    "No published atomistic geometry, force field, LAMMPS input, timestep, thermostat, atomic charge scheme, or initial microscopic configuration.",
+    "No validated compatible interactions for Cu/Sn/Ag/water/sulfate/thiourea or pyrophosphate/iodide, including metal/solution cross terms.",
+    "No electrode-potential-dependent Sn and Ag electron-transfer reaction model, activation barriers or reactive transition parameters.",
+    "No complete complex speciation/activity model or free electroactive metal concentrations.",
+    "No supplied transport coefficients, concentration-dependent diffusivities, macroscopic diffusion-layer thickness or resolved natural-convection geometry.",
+    "No raw point files, replicate data, composition uncertainty or independent held-out dataset obtained in this audit."
+  ],
+  "secondary_paper_audit": {
+    "id": "kim2003",
+    "authors": "Bioh Kim and Tom Ritzdorf",
+    "doi": "10.1149/1.1596163",
+    "doi_url": "https://doi.org/10.1149/1.1596163",
+    "publisher_pdf_url": "https://iopscience.iop.org/article/10.1149/1.1596163/pdf",
+    "full_pdf_obtained": false,
+    "access_verified": "Publisher PDF request returned article/abstract HTML; indexed PDF text snippets from experimental section and Figure 10 accessed, not a verified complete PDF.",
+    "research_type": "experimental SnAg electrodeposition, polarization, morphology, composition, patterned wafer plating and reflow",
+    "commercial_bath": "Shipley-Ronal Solderon EXP-0700",
+    "commercial_products_reported": [
+      "Solderon tin HS-300 concentrate",
+      "Solderon EXP-0700 silver concentrate",
+      "Solderon acid",
+      "Solderon EXP-0700 makeup"
+    ],
+    "indexed_method_excerpt": {
+      "printed_page": "C577",
+      "instrument": "modified rotating disc electrode (MRDE)",
+      "wafer_segment_dimensions_cm": [
+        1.5,
+        1.5
+      ],
+      "exposed_wafer_diameter_cm": 1.2,
+      "motor": "EG&G model 616",
+      "potentiostat_galvanostat": "EG&G model 263A"
+    },
+    "candidate_target": "Figure 10(a), alloy composition versus current density; no numeric benchmark copied until full figure/conditions are verified",
+    "reproduction_gaps": [
+      "Complete PDF and conditions for chosen figure still needed",
+      "Molecular identities and concentrations of proprietary additive/complexing formulation not established",
+      "No published LAMMPS/force-field/charge-transfer setup verified"
+    ],
+    "benchmark_points": []
+  },
+  "sources": [
+    {
+      "id": "nakano2010",
+      "doi": "10.2320/matertrans.M2009425",
+      "doi_url": "https://doi.org/10.2320/matertrans.M2009425",
+      "publisher_pdf_url": "https://www.jstage.jst.go.jp/article/matertrans/51/4/51_M2009425/_pdf/-char/en",
+      "audited_pdf_sha256": "37a1b96dc0bbb2d1f302bbe97b2086a410ac65ef6b83868770d7e95cd692184d",
+      "data_locator": "Table 1 and experimental methods pp.712-713; reported caption anchors Figure 8/9 p.715",
+      "included_material": "A small set of reported experimental facts with attribution; no full paper, figure image or raw ICP file is redistributed."
+    }
+  ],
+  "data_provenance": {
+    "kind": "reported_integer_caption_anchors",
+    "raw_icp_data_available": false,
+    "digitized_curve_points_included": false,
+    "measurement_uncertainty_available": false,
+    "independent_new_experiment_available": false,
+    "actual_1p5_operating_point_included": false,
+    "caption_rounding_resolution_mass_percentage_points": 1,
+    "rounding_note": "Integer display precision is not a measurement uncertainty or a confidence interval."
+  },
+  "split": {
+    "version": "nakano2010-caption-split-v1",
+    "purpose": "Calibrate only on the assigned points and report errors separately on assigned held-out observations.",
+    "assignment_rule": "Within each bath, sort by current density ascending: points 1 and 3 calibrate; points 2 and 4 validate.",
+    "selection_rationale": "Fix a reproducible sparse split covering the onset and an intermediate current; do not reassign points to improve an outcome.",
+    "retrospective": true,
+    "blind_test": false,
+    "independent_new_experiment": false,
+    "all_reference_values_previously_available": true,
+    "model_selection_using_holdout": "No assertion of blind model selection is made. Any subsequent holdout-driven choice must be disclosed and invalidates that holdout for claimed untouched evaluation.",
+    "limitations": [
+      "Each bath has only two calibration observations. Flexible or multi-parameter microscopic models are not identified by these anchors alone.",
+      "Validation point 2 lies inside the calibration-current range; point 4 lies above it and is an extrapolation check.",
+      "All observations originate in one published study; the split does not create an independent experiment.",
+      "Caption values are rounded and measurement uncertainty is unavailable; no statistical confidence band or reproduction-pass threshold is supplied."
+    ],
+    "per_bath": {
+      "sulfate": {
+        "calibration_ids": [
+          "nakano2010-sulfate-figure 8-a",
+          "nakano2010-sulfate-figure 8-c"
+        ],
+        "validation_ids": [
+          "nakano2010-sulfate-figure 8-b",
+          "nakano2010-sulfate-figure 8-d"
+        ],
+        "calibration_current_range_a_m2": [
+          2,
+          20
+        ],
+        "calibration_asd_range_a_dm2": [
+          0.02,
+          0.2
+        ],
+        "validation_interpolation_ids": [
+          "nakano2010-sulfate-figure 8-b"
+        ],
+        "validation_extrapolation_ids": [
+          "nakano2010-sulfate-figure 8-d"
+        ],
+        "cross_bath_transfer_validation": false
+      },
+      "pyrophosphate-iodide": {
+        "calibration_ids": [
+          "nakano2010-pyrophosphate-iodide-figure 9-a",
+          "nakano2010-pyrophosphate-iodide-figure 9-c"
+        ],
+        "validation_ids": [
+          "nakano2010-pyrophosphate-iodide-figure 9-b",
+          "nakano2010-pyrophosphate-iodide-figure 9-d"
+        ],
+        "calibration_current_range_a_m2": [
+          2,
+          5
+        ],
+        "calibration_asd_range_a_dm2": [
+          0.02,
+          0.05
+        ],
+        "validation_interpolation_ids": [
+          "nakano2010-pyrophosphate-iodide-figure 9-b"
+        ],
+        "validation_extrapolation_ids": [
+          "nakano2010-pyrophosphate-iodide-figure 9-d"
+        ],
+        "cross_bath_transfer_validation": false
+      }
+    }
+  }
+}

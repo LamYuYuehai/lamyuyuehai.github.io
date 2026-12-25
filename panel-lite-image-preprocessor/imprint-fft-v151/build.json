@@ -1,0 +1,1 @@
+{"name": "fft 1.5.1", "tag": "fft-1.5.1", "version": "1.5.1", "commit": "2fd798ac3f764778153e55cf5a755314ff1bb881", "archive_sha256": "32d20286bd0739b52aee1e0dd00c4299070a84b3e3a833b0f4d8c500fcb56e7a", "base_tag": "fft-1.5", "manual_tag": "fft-1.4.4", "field_accuracy_validated": false, "physical_calibration_included": false}

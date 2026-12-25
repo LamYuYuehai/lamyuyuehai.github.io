@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102f40">
+  <meta name="description" content="Download PanelScan 1.1.1 for Android. Scan copper panels continuously, compare the simulated result and check the retake map.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>PanelScan 1.1.1 · Android · Lam Panel</title>
+  
+  <link rel="stylesheet" href="scan.css?v=1.1.1">
+  <script defer src="scan.js?v=1.1.1"></script>
+<link rel="stylesheet" href="../../site-navigation.css?v=2fd798ac3f764778153e55cf5a755314ff1bb881" data-panel-navigation><link rel="icon" type="image/svg+xml" href="../assets/icons/panel-scan.svg?v=2fd798ac3f764778153e55cf5a755314ff1bb881" data-panel-tool="panel-scan"></head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a href="../../" class="panel-site-home" data-panel-home data-panel-home-label data-text="home">← Tool Center</a>
+      <span class="brand">Lam Panel</span>
+      <label class="locale" hidden>
+        <span data-text="language">Language</span>
+        <select id="language" aria-label="Language" data-label="language">
+          <option lang="en" value="en" selected>English</option>
+          <option lang="ja" value="ja">日本語</option>
+          <option lang="zh-CN" value="zh">中文</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <section class="intro" aria-labelledby="name">
+        <div class="identity">
+          <img class="icon" alt="" width="74" height="74" src="../assets/icons/panel-scan.svg?v=2fd798ac3f764778153e55cf5a755314ff1bb881">
+          <div>
+            <h1 id="name">PanelScan</h1>
+            <div class="version">Android 8.0+ <span>·</span> v1.1.1</div>
+          </div>
+        </div>
+        <h2 data-text="title">Continuous copper panel scanning</h2>
+        <p class="summary" data-text="summary">Take one overview and move closer. Follow the arrow as PanelScan picks sharp views, aligns them and reduces moving reflections. Save the whole panel as a full-resolution PNG.</p>
+        <div class="actions">
+          <a class="button primary" id="apk" href="https://lam-panel-access.zesty-orbit-4925.chatgpt.site/download/panelscan">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+            <span data-text="download">Download APK</span><small>47.8 MB</small>
+          </a>
+          <a class="button" href="https://lam-panel-access.zesty-orbit-4925.chatgpt.site/download/guide" id="guide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6"/></svg>
+            <span data-text="guide">PDF guide</span>
+          </a>
+        </div>
+        <p class="install" data-text="install">Already on 1.1.0? Keep it installed. Open the APK on your Android phone and tap Update to keep your scan.</p>
+        <div class="phone">
+          <img src="install-qr.svg" width="141" height="141" alt="QR code for this download page" data-alt="qrAlt">
+          <div>
+            <h3 data-text="qr">Open on your phone</h3>
+            <p data-text="scan">Scan this code with your phone to open the download page.</p>
+          </div>
+        </div>
+        <details>
+          <summary data-text="verify">Verify the APK · SHA-256</summary>
+          <code id="sha">d02f7a4a02d39db3317c2c862fdcb243cb007d6758eb2a31f71f5a971dbdf238</code>
+          <a href="https://lam-panel-access.zesty-orbit-4925.chatgpt.site/download/checksums" data-text="checksums">Download checksums for the APK and PDF</a>
+        </details>
+      </section>
+
+      <figure aria-labelledby="sample-title">
+        <div class="figure-bar">
+          <h2 id="sample-title" data-text="demo">Simulated scan</h2>
+          <div class="controls" hidden>
+            <button type="button" id="compare" aria-pressed="true" aria-controls="viewer" data-text="compare">Compare</button>
+            <button type="button" id="detail" aria-pressed="false" aria-controls="viewer" data-text="detail">Detail</button>
+            <button type="button" id="map" aria-pressed="false" aria-controls="viewer" data-text="map">Retake map</button>
+          </div>
+        </div>
+        <div class="viewer" id="viewer">
+          <img class="merged" src="result.jpg?v=1.1.1" width="4808" height="4022" decoding="async" alt="Merged copper panel with a small overexposed patch at the top" data-alt="resultAlt">
+          <div id="split" hidden>
+            <div class="reference"><img src="reference.jpg?v=1.1.1" width="4808" height="4022" decoding="async" alt="First view with glare and a dark reflection" data-alt="referenceAlt"></div>
+            <span class="tag before" data-text="before">Overview</span>
+            <span class="tag after" data-text="after">Merged</span>
+            <span class="divider" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span></span>
+            <input type="range" id="position" min="0" max="100" value="50" aria-label="Share of the first shot" data-label="range">
+          </div>
+          <img id="quality" hidden src="quality.png?v=1.1.1" width="400" height="335" alt="A red patch at the top of a green retake map" data-alt="mapAlt">
+        </div>
+        <figcaption aria-live="polite">
+          <div class="sample-data">
+            <span data-text="frames">19 views from 549 preview frames</span>
+            <a href="result.jpg?v=1.1.1" data-text="sample">4808 × 4022 JPEG</a>
+          </div>
+          <span id="tip" data-text="tip" hidden>Drag the divider across the bright spot on the left and the dark reflection on the right.</span>
+          <span id="detail-tip" data-text="detailTip" hidden>Drag the divider to inspect the fine test lines at the centre.</span>
+          <span id="map-tip" data-text="mapTip" hidden>The red patch near the top is overexposed in every view. Rescan from a different angle. Green means the views agree.</span>
+          <noscript><a href="reference.jpg">First shot</a> · <a href="result.jpg">Merged</a> · <a href="quality.png">Retake map</a></noscript>
+        </figcaption>
+      </figure>
+    </div>
+    <section class="steps" aria-labelledby="how">
+      <h2 id="how" data-text="how">Your first continuous scan</h2>
+      <p data-text="try">The default 4× target refers to pixels per millimetre relative to the overview. Move closer with the same lens. Choose 3× or 2× if focus is difficult.</p>
+      <ol>
+        <li><h3 data-text="frame">Confirm the corners</h3><p data-text="frameBody">Fix the panel upright. Enter its dimensions, tap Continuous scan and take a straight-on photo. Align all four handles with the corners.</p></li>
+        <li><h3 data-text="shift">Follow the arrow</h3><p data-text="shiftBody">Keep the phone parallel to the panel. Sweep slowly in rows with at least half a frame of overlap. Green on the small map shows close-up coverage.</p></li>
+        <li><h3 data-text="review">Merge and check</h3><p data-text="reviewBody">When the app says coverage is met, tap Finish now. Check hole edges, flow marks and impressions against the overview. Save the full PNG and review ZIP.</p></li>
+      </ol>
+      <p class="tiles" data-text="tiles">If FFT 1.5.2 cannot open the full image, export Native tiles ZIP. Unzip it and open each PNG separately. Check layout.csv for overlaps.</p>
+      <p class="limit" data-text="limit">Fixed reflections can remain. Details hidden in every photo cannot be recovered. Check critical marks against the originals.</p>
+    </section>
+    <footer>
+      <span data-text="offline">Independent Android app · Photos are processed offline on your phone.</span>
+      <span lang="en">English · <span lang="ja">日本語</span> · <span lang="zh-CN">中文</span></span>
+    </footer>
+  </main>
+<script defer src="../../site-navigation.js?v=2fd798ac3f764778153e55cf5a755314ff1bb881" data-panel-navigation></script></body>
+</html>

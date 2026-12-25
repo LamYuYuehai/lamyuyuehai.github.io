@@ -1,0 +1,53 @@
+{
+  "name": "fft 1.5.2",
+  "tag": "fft-1.5.2",
+  "version": "1.5.2",
+  "manual_tag": "fft-1.4.4",
+  "model_revision": "fft-1.5.1",
+  "local_only": true,
+  "schema": "fft15-inspection-v1",
+  "field_accuracy_validated": false,
+  "physical_calibration_included": false,
+  "geometry": "native-source-pixel-rle",
+  "image_completion": false,
+  "classification": "review_candidates",
+  "flow": "area_index_or_measured_curve",
+  "languages": [
+    "zh",
+    "en",
+    "ja"
+  ],
+  "position_grid": "staggered-pixel-area",
+  "retake": "opt-in within session",
+  "retake_shape": "projected native pixel Dice / optional local matched Jet translation",
+  "retake_conflict": "missing vs measured, never substitute an area",
+  "retake_radius_pitch": [
+    2,
+    3,
+    4.5,
+    6
+  ],
+  "oblique_review": "optional dual fit on foreshortened panels, separate IDs, native pixels",
+  "drain_review": "single-photo contrast loss ranking, first half is optional",
+  "fragmented": "individual spans retained, excluded from quantitative area",
+  "area_legend": "blank for structural gaps, dash for unavailable measurements",
+  "human_review": {
+    "schema": "fft-site-reviews-v1",
+    "independent_of_measurements": true,
+    "decisions": [
+      "confirmed",
+      "false_positive",
+      "pending"
+    ],
+    "categories": [
+      "missing",
+      "shape",
+      "overlap",
+      "large",
+      "small",
+      "other"
+    ],
+    "pixel_anchors": true,
+    "storage": "local to browser per source SHA-256 and registration. Portable JSON and CSV export."
+  }
+}

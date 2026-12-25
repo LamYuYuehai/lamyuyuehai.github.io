@@ -1,0 +1,1 @@
+(()=>{const e=document.querySelector("#boardHost29")?.shadowRoot?.querySelector("#panel header");if(!e)return;const t=document.createElement("a");t.textContent="fft 1版本";t.style.cssText="color:#8fe4cb;white-space:nowrap";t.href="../../imprint-fft-v1/";e.append(t)})();

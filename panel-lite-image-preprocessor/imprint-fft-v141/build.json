@@ -1,0 +1,1 @@
+{"name": "fft 1.4.1", "tag": "fft-1.4.1", "version": "1.4.1", "commit": "2fd798ac3f764778153e55cf5a755314ff1bb881", "archive_sha256": "d78cc7b29774bc00670d1372eb122bfa5f4734ae29d85efbb3878e2877dba3e7", "base_tag": "fft-1.4", "algorithm_tag": "fft-1.4.1", "topology_algorithm_changed": true, "requires_calibration": true, "accuracy_validated": false}

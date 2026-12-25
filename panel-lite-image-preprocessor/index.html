@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#071f3a">
+  <meta name="description" content="Lam Panel tools for panel-level packaging. Inspect images, analyze panel data, review GDS layouts and model plating processes.">
+  <title>Panel Lite Tools · Lam Panel</title>
+  <link rel="icon" type="image/svg+xml" href="tools/assets/panel-lite.svg">
+  <link rel="stylesheet" href="hub.css?v=2fd798ac3f764778153e55cf5a755314ff1bb881">
+  <script defer src="tools-config.js?v=secure3-2fd798ac3f764778153e55cf5a755314ff1bb881"></script>
+  <script defer src="hub.js?v=secure3-2fd798ac3f764778153e55cf5a755314ff1bb881"></script>
+<link rel="stylesheet" href="site-navigation.css?v=2fd798ac3f764778153e55cf5a755314ff1bb881" data-panel-navigation></head>
+<body>
+  <!-- Inline symbols keep the tool artwork usable in local previews. -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 9h18M3 15h18"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 24 24">
+      <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+    </symbol>
+    <symbol id="search" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/>
+    </symbol>
+    <symbol id="grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+      <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+    </symbol>
+    <symbol id="list" viewBox="0 0 24 24">
+      <path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/>
+    </symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24">
+      <path d="M12 3v12m-5-5 5 5 5-5M3 15v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/>
+    </symbol>
+    <symbol id="upload" viewBox="0 0 24 24">
+      <path d="M12 16V4M7 9l5-5 5 5M3 15v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/>
+    </symbol>
+    <symbol id="history" viewBox="0 0 24 24">
+      <path d="M3 5v5h5M3.3 10a9 9 0 1 1 1.1 7M12 7v5l3.5 2"/>
+    </symbol>
+    <symbol id="shield" viewBox="0 0 24 24">
+      <path d="m12 2 8 3v6q0 6-8 11-8-5-8-11V5zM8.5 11.5l2.5 2.6 4.7-4.8"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+
+    <symbol id="compare" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="8.96" fill="#10243a"/>
+      <path fill="#24506e" d="M11 14h19v36H11zM34 14h19v36H34z"/>
+      <path fill="#3fd7d2" d="M11 41 21 30l9 9v11H11z"/>
+      <path fill="#84f5eb" d="M11 46 21 36l9 9v5H11z"/>
+      <circle fill="#ffc38e" cx="21" cy="23" r="3.6"/>
+      <path stroke="#85efeb" stroke-width="4.5" d="M36 20h4m2 0h4m2 0h3M36 26h4m2 0h4m2 0h3M36 32h4m2 0h4M36 38h4"/>
+      <path stroke="#ed9b5f" stroke-width="4.5" d="M48 32h3M42 38h4m2 0h3M36 44h4m2 0h4m2 0h3"/>
+      <path stroke="#ecfaff" stroke-width="2.5" d="M32 8v48"/>
+      <rect width="7" height="11" rx="2" x="28.5" y="26.5" fill="white"/>
+    </symbol>
+    <symbol id="layers" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="8.96" fill="#10243a"/>
+      <path fill="#bc713d" d="m6 39 26 12 26-12v5L32 56 6 44z"/>
+      <path fill="#ffb376" d="m6 39 26-12 26 12-26 12z"/>
+      <path fill="#15324c" d="m6 32 26-12 26 12v4L32 48 6 36z"/>
+      <path fill="#51cbd5" d="m6 31 26-12 26 12-26 12z"/>
+      <path fill="#133552" d="m6 21 26-12 26 12v6L32 39 6 27z"/>
+      <path fill="#096277" stroke="#72ece7" stroke-width="2" d="M7 21 32 9l25 12-25 12z"/>
+      <path stroke="#dcffff" stroke-width="2" fill="none" d="m19 25 10-5 7 3 11-5M23 13l8 4 8-4m-7 19 7-4"/>
+      <circle cx="29" cy="20" r="2.2" fill="#fff"/>
+    </symbol>
+    <symbol id="plugs" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="8.96" fill="#10243a"/>
+      <rect x="11" y="11" width="42" height="42" rx="3" fill="#1e4362" stroke="#bcd9ed" stroke-width="2"/>
+      <path stroke-linecap="round" stroke="#85a9c4" stroke-width="3.6" d="M19 19h.1m8.5 0h.1M19 28h.1m8.5 0h.1M45 28h.1M45 37h.1M19 45h.1m8.5 0h.1m8.5 0h.1"/>
+      <rect x="16" y="15.5" width="23" height="7" rx="3.5" fill="#4ae0d5"/>
+      <rect x="33" y="24.5" width="6.8" height="15" rx="3.4" fill="#4ae0d5"/>
+      <rect x="41.6" y="15.5" width="7" height="16" rx="3.5" fill="#ef9f68"/>
+      <rect x="15.6" y="33" width="15.6" height="7" rx="3.5" fill="#ef9f68"/>
+      <rect x="33" y="41.6" width="15.6" height="7" rx="3.5" fill="#4ae0d5"/>
+    </symbol>
+    <symbol id="plating" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="8.96" fill="#10243a"/>
+      <path fill="#163c56" stroke="#c8f5ff" stroke-width="2.8" stroke-linejoin="round" d="M26 11v14L12 48q-3 6 4 6h32q7 0 4-6L38 25V11z"/>
+      <path stroke="#c8f5ff" stroke-width="3" stroke-linecap="round" d="M23 11h18"/>
+      <path fill="#31c5c3" d="m22 37-7 12q-.7 1.6 1.3 1.6h31.4q2 0 1.3-1.6l-9-15q-6-1-10 2t-8 1"/>
+      <path fill="none" stroke="#83fff1" stroke-width="2.3" d="M22 37q4 2 10-1t8-2"/>
+      <circle cx="30" cy="44" r="2" fill="#fff"/><circle cx="38" cy="41" r="1.8" fill="#c8ffff"/>
+      <circle cx="46" cy="21" r="3.5" fill="#ffa563"/><circle cx="51" cy="12" r="2" fill="#ffc18d"/>
+      <path stroke="#f7ad70" stroke-width="2.4" d="M17 48h30"/>
+    </symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./">
+        <img src="tools/assets/panel-lite.svg" width="38" height="38" alt="">
+        Lam Panel
+      </a>
+      <div class="utilities">
+        <button type="button" id="usage" aria-haspopup="dialog" aria-controls="notes" data-i18n-aria="usage">
+          <svg class="ui" aria-hidden="true"><use href="#book"/></svg><span data-i18n="usage">Usage notes</span>
+        </button>
+        <label class="language">
+          <svg class="ui" aria-hidden="true"><use href="#globe"/></svg>
+          <select id="hub-language" aria-label="Language" data-i18n-aria="language">
+            <option value="en" lang="en" selected>English</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="zh" lang="zh-CN">中文</option>
+          </select>
+          <svg class="ui" aria-hidden="true"><use href="#chevron"/></svg>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <img class="panel" src="tools/assets/panel-packaging.webp" width="2172" height="724" alt="" fetchpriority="high">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="discipline">Advanced Packaging</p>
+        <h1 id="page-title">Panel Lite <span>Tools</span></h1>
+        <p class="intro" data-i18n="intro">Inspect panels, review GDS layouts and simulate plating.</p>
+      </div>
+    </section>
+    <section class="wrap library" aria-labelledby="library-title">
+      <div class="toolbar" hidden>
+        <h2 id="library-title" aria-live="polite" aria-atomic="true">
+          <span id="heading">All tools</span> <span id="count"></span>
+        </h2>
+        <label class="search">
+          <svg class="ui" aria-hidden="true"><use href="#search"/></svg>
+          <input id="search-tools" type="search" autocomplete="off" data-i18n-aria="search" placeholder="Search tools" aria-controls="tools">
+        </label>
+        <div class="views" role="group" data-i18n-aria="layout">
+          <button type="button" data-view="grid" aria-pressed="true" data-i18n-aria="grid"><svg class="ui" aria-hidden="true"><use href="#grid"/></svg></button>
+          <button type="button" data-view="list" aria-pressed="false" data-i18n-aria="list"><svg class="ui" aria-hidden="true"><use href="#list"/></svg></button>
+        </div>
+      </div>
+      <div id="tools" class="tools"></div>
+      <div id="empty" hidden>
+        <svg class="ui" aria-hidden="true"><use href="#search"/></svg>
+        <h3 data-i18n="empty">No matching tools</h3>
+        <button type="button" class="button" data-i18n="clear">Clear search</button>
+      </div>
+      <noscript>
+        <h2>All tools</h2>
+        <ul>
+          <li>Image Preprocessor · FFT 1.5.2 · <a href="imprint-fft-v152/">Open tool</a>
+            <details>
+              <summary>Versions</summary>
+              <a href="tools/preprocessor-v291/">V2.9.1</a> · <a href="tools/preprocessor-v29/">V2.9</a> · <a href="tools/preprocessor-v28/">V2.8</a> · <a href="tools/preprocessor/">V2.6</a>
+            </details>
+          </li>
+          <li><a href="tools/studio-v5/">Panel Lite Studio V5</a></li>
+          <li><a href="tools/gds-viewer/">Lam Panel GDS Viewer</a></li>
+          <li><a href="tools/plug-optimizer/">Panel Plug Layout Optimizer</a></li>
+          <li><a href="tools/panel-scan/">PanelScan for Android</a></li>
+          <li><a href="tools/snag-md/">Plating Lab</a></li>
+        </ul>
+      </noscript>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <p><svg class="ui" aria-hidden="true"><use href="#shield"/></svg><span data-i18n="privacy">Images and GDS layouts are processed on your device.</span></p>
+      <a class="footer-link" href="https://lam-panel-access.zesty-orbit-4925.chatgpt.site/files"><svg class="ui" aria-hidden="true"><use href="#download"/></svg><span data-i18n="downloads">Downloads</span></a>
+      <a class="footer-link" href="https://lam-panel-access.zesty-orbit-4925.chatgpt.site/admin"><svg class="ui" aria-hidden="true"><use href="#upload"/></svg><span data-i18n="fileUpload">File Upload</span></a>
+    </div>
+  </footer>
+
+  <dialog id="notes" aria-labelledby="usage-title">
+    <div class="dialog-heading">
+      <h2 id="usage-title" data-i18n="usage">Usage notes</h2>
+      <button type="button" class="close" data-i18n-aria="close" aria-label="Close"><svg class="ui" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <h3 data-i18n="dataTitle"></h3>
+    <p data-i18n="dataInfo"></p>
+    <h3>Lam Panel GDS Viewer</h3>
+    <p data-i18n="gdsInfo"></p>
+    <h3>Panel Plug Layout Optimizer</h3>
+    <p data-i18n="stockInfo"></p>
+    <h3>PanelScan</h3>
+    <p data-i18n="scanInfo"></p>
+    <h3>Plating Lab</h3>
+    <p data-i18n="platingInfo"></p>
+  </dialog>
+
+  <template id="card">
+    <article class="card">
+      <div class="icon" aria-hidden="true"></div>
+      <span class="version"></span>
+      <div class="copy">
+        <h3></h3>
+        <p></p>
+      </div>
+      <div class="actions"></div>
+    </article>
+  </template>
+  <template id="versions">
+    <dialog aria-labelledby="versions-title">
+      <div class="dialog-heading">
+        <h2 id="versions-title" data-i18n="versionsTitle"></h2>
+        <button type="button" class="close" data-i18n-aria="close" aria-label="Close"><svg class="ui" aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <h3>Image Preprocessor</h3>
+      <div class="links"></div>
+      <section class="fft-archive" hidden>
+        <h3>Imprint FFT</h3>
+        <div class="links"></div>
+      </section>
+      <div class="guide"></div>
+    </dialog>
+  </template>
+<script defer src="site-navigation.js?v=2fd798ac3f764778153e55cf5a755314ff1bb881" data-panel-navigation></script></body>
+</html>

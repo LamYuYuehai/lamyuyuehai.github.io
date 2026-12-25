@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>FFT 1.5 · 印记分析</title>
+  
+  <link rel="stylesheet" href="app.css">
+  <script type="importmap">{"imports":{"three":"./manual/vendor/three.module.js"}}</script>
+  <script defer src="labels.js"></script>
+  <script defer src="flow.js"></script>
+  <script defer src="demo.js"></script>
+  <script defer src="viewer.js"></script>
+  <script defer src="exports.js"></script>
+  <script defer src="app.js"></script>
+<link rel="stylesheet" href="../site-navigation.css?v=2fd798ac3f764778153e55cf5a755314ff1bb881" data-panel-navigation><link rel="icon" type="image/svg+xml" href="../tools/assets/icons/preprocessor.svg?v=2fd798ac3f764778153e55cf5a755314ff1bb881" data-panel-tool="preprocessor"></head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Lam Panel">
+    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2 32 10V26L18 34 4 26V10Z M4 18H11L15 10 20 26 24 18H32"/></svg>
+    <span>IMPRINT <b>FFT</b></span><small>1.5</small>
+  </a>
+  <div class="switcher" id="modes">
+    <button id="automatic" aria-pressed="true" data-t="auto"></button>
+    <button id="manual" aria-pressed="false" data-t="manual"></button>
+  </div>
+  <div class="header-right">
+    <span class="local"><span class="dot"></span><span data-t="local"></span></span>
+    <select id="lang" aria-label="Language"><option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option></select>
+  </div>
+</header>
+<main id="workspace">
+  <input id="photo" type="file" accept="image/jpeg,image/png" hidden>
+  <input id="calibration" type="file" accept=".csv,text/csv" hidden>
+  <section id="start">
+    <div class="start-card">
+      <div class="dropzone" id="dropzone">
+        <div class="kicker"><i></i> LAM PANEL &nbsp; / &nbsp; FFT 1.5</div>
+        <h1 data-t="hero"></h1>
+        <p class="lead" data-t="intro"></p>
+        <div class="action-line">
+          <button id="choose" class="primary xl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-6 6 6-6 6 6M4 15v5h16v-5"/></svg><span data-t="choose"></span></button>
+          <span data-t="drop"></span>
+        </div>
+        <p class="fine" data-t="spec"></p>
+        <button class="link" id="sample"><span data-t="sample"></span> →</button>
+      </div>
+      <div class="schematic">
+        <div class="plate-label"><span data-t="diagram"></span><b>JET &nbsp; / &nbsp; DRAIN</b></div>
+        <svg id="arrayArt" viewBox="0 0 460 275" aria-hidden="true"></svg>
+        <div class="plate-note" data-t="diagramLine"></div>
+      </div>
+    </div>
+    <div class="notes">
+      <article><div class="step">01</div><div><h2 data-t="capture"></h2><p data-t="captureTip"></p></div></article>
+      <article><div class="step">02</div><div><h2 data-t="scope"></h2><p data-t="scopeTip"></p></div></article>
+      <article><div class="step">03</div><div><h2 data-t="evidence"></h2><p data-t="evidenceTip"></p></div></article>
+    </div>
+  </section>
+  <section id="loading" class="panel" hidden>
+    <div class="kicker">FFT 1.5 &nbsp; / &nbsp; LOCAL</div>
+    <h2 id="progressLabel" role="status"></h2>
+    <div class="line"><progress id="progress" max="100" value="1"></progress><b id="progressNum"></b></div>
+    <div class="line"><span id="progressName"></span><button id="cancel" data-t="cancel"></button></div>
+  </section>
+  <section id="problem" class="panel" hidden>
+    <h2 role="alert" id="failure"></h2>
+    <div class="buttons"><button id="retry" class="primary" data-t="retry"></button><button id="fallback" data-t="manual"></button></div>
+  </section>
+  <div id="result" hidden>
+    <section class="report-header">
+      <div>
+        <div class="line"><h1 data-t="title"></h1><span class="tag" id="demoTag" data-t="example" hidden></span><span id="fileName"></span></div>
+        <p class="muted" id="info"></p>
+      </div>
+      <div class="buttons">
+        <button id="resetFile" data-t="clear"></button>
+        <button id="rerun" data-t="run"></button>
+        <button id="replace" class="primary" data-t="change"></button>
+      </div>
+    </section>
+    <section id="totals" class="totals"></section>
+    <details class="notice" id="capture">
+      <summary><span id="notice" role="status"></span><strong data-t="captureSummary"></strong></summary>
+      <div id="captureBody"></div>
+    </details>
+    <div class="inspect">
+      <section class="panel stage">
+        <div class="tools"><h2 data-t="map"></h2>
+          <div class="switcher family" id="roleOptions">
+            <button data-role="all" data-t="allRole"></button><button data-role="Jet">Jet</button><button data-role="Drain">Drain</button>
+          </div>
+          <button class="secondary" id="saveMap" data-t="saveMap"></button>
+        </div>
+        <div class="layers" id="layers">
+          <button data-layer="original" data-t="original"></button><button data-layer="dots" data-t="dots"></button>
+          <button data-layer="edges" data-t="edges"></button><button data-layer="flags" data-t="flags"></button>
+          <button data-layer="signal" data-t="signal"></button><button data-layer="index" data-t="index"></button>
+          <button data-layer="flow" data-t="flow" disabled></button>
+        </div>
+        <div class="map-host" id="mapHost">
+          <canvas id="map" tabindex="0" data-a="map"></canvas>
+          <div class="map-zoom">
+            <button id="zoomOut" data-a="zoomOut">−</button><output id="zoomLevel"></output>
+            <button id="zoomIn" data-a="zoomIn">+</button><button id="resetView" data-t="reset"></button>
+          </div>
+          <div class="coord" id="cursor"></div>
+        </div>
+        <div class="under-map"><div id="legend" class="legend"></div><p id="layerNote"></p><p data-t="imageTip"></p></div>
+      </section>
+      <aside class="panel inspector">
+        <div class="tools"><h2 data-t="details"></h2>
+          <form id="siteForm"><input aria-label="Site ID" type="number" id="siteId" min="1" required data-p="lookup"><button data-t="find"></button></form>
+        </div>
+        <div id="pointContent">
+          <div class="pixel-pair">
+            <div><canvas id="rawPreview" width="320" height="320"></canvas><span data-t="original"></span></div>
+            <div><canvas id="maskPreview" width="320" height="320"></canvas><span data-t="edges"></span></div>
+          </div>
+          <div id="pointDetail"></div>
+          <button class="wide" id="locate" data-t="zoomPoint"></button>
+        </div>
+        <p class="muted" id="pointEmpty" data-t="none" hidden></p>
+      </aside>
+    </div>
+    <div class="lower">
+      <section class="panel list">
+        <div class="tools"><h2 data-t="results"></h2><span id="listCount"></span><select id="filter" data-a="status"></select></div>
+        <div class="filters" id="flagOptions"></div>
+        <div id="rows"></div>
+        <div class="pager"><button id="prev" data-t="prev"></button><span id="page"></span><button id="next" data-t="next"></button></div>
+        <p class="fine" data-t="repeatTip"></p>
+        <p class="fine" data-t="flagTip"></p>
+      </section>
+      <section class="panel trend">
+        <div class="tools"><h2 data-t="trend"></h2>
+          <div class="switcher" id="flowTabs">
+            <button data-metric="coverage" data-t="coverage"></button><button data-metric="areaIndex" data-t="index"></button><button data-metric="flow" id="flowButton" data-t="flow"></button>
+          </div>
+        </div>
+        <p id="trendNote"></p>
+        <p class="fine" data-t="drainCaution"></p>
+        <div id="heatmaps"></div>
+        <p class="fine" id="trendMethod"></p>
+        <p class="fine" data-t="regionNote"></p>
+        <div class="curve-tools">
+          <button id="loadCurve" data-t="loadCurve" class="secondary"></button>
+          <span id="curveStatus"></span><button class="link" data-t="clearCurve" id="clearCurve" hidden></button>
+        </div>
+        <div id="curveError" role="alert" hidden></div>
+        <details><summary data-t="curveHelp"></summary><p data-t="guide"></p>
+          <code>role,area_fraction,flow_ml_min</code>
+          <button id="template" class="link" data-t="template"></button>
+        </details>
+      </section>
+    </div>
+    <section class="panel surface">
+      <div class="tools">
+        <h2 data-t="surface"></h2><span id="surfaceInfo" class="fine"></span>
+        <div class="buttons">
+          <button id="show3d" data-t="show3d" class="secondary"></button>
+          <button id="reset3d" data-t="reset3d" hidden></button>
+          <button id="save3d" data-t="save3d" hidden></button>
+        </div>
+      </div>
+      <div id="surfaces"></div>
+      <p id="surfaceHelp" class="fine" data-t="surfaceNote"></p>
+    </section>
+    <section class="panel output">
+      <div class="tools">
+        <h2 data-t="export"></h2>
+        <div class="buttons">
+          <button id="saveCsv" class="primary" data-t="saveCsv"></button>
+          <button id="saveJson" data-t="saveJson"></button>
+          <button id="saveRegion" data-t="saveRegion"></button>
+        </div>
+      </div>
+      <details><summary data-t="moreInfo"></summary>
+        <p data-t="note1"></p><p data-t="note2"></p><p data-t="note3"></p>
+      </details>
+    </section>
+  </div>
+</main>
+<div id="manualWrap" hidden>
+  <div class="manual-note"><span data-t="manualTip"></span><button id="back" data-t="auto"></button></div>
+  <iframe id="manualFrame" title="FFT 1.4.4"></iframe>
+</div>
+<div id="toast" role="status" hidden></div>
+<script defer src="../site-navigation.js?v=2fd798ac3f764778153e55cf5a755314ff1bb881" data-panel-navigation></script></body>
+</html>

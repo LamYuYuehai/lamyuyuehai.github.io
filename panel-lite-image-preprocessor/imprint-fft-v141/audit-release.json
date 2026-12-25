@@ -1,0 +1,14 @@
+{
+  "schema": "imprint-fft-derived-audit-v141",
+  "name": "fft 1.4.1 topology audit",
+  "version": "1.4.1",
+  "tag": "fft-1.4.1",
+  "frozen": false,
+  "reference_tag": "fft-1",
+  "accuracy_validated": false,
+  "model": {
+    "kind": "deterministic_bounded_fft_topology_radial",
+    "learned_weights": null
+  },
+  "low_signal_review_queue_added": true
+}

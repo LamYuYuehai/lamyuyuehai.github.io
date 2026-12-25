@@ -1,0 +1,9 @@
+{
+  "release": "v291-train-compare-20261218",
+  "commit_sha": "2fd798ac3f764778153e55cf5a755314ff1bb881",
+  "manifest_sha256": "2367badbd79b8b14f93b28ebb52d000dd0245935c7c099b7ee31a1de45382058",
+  "public_baseline_sha256": "d6d1fbf185a447da50bc95bc3e81aa883c65b3d7aebe338370e9cdf2b6cc8c21",
+  "github_actions": false,
+  "private_models_published": false,
+  "default_weights": "existing public V29 frozen D0; private V291 bundle is loaded on device"
+}

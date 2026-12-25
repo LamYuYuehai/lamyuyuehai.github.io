@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Plating Lab：浏览器内的组成与效率模型、实验回算、多金属配比和沉积速度计算。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Plating Lab · 多金属电镀计算</title>
+  
+  <link rel="stylesheet" href="style.css?v=paper-v3">
+  <link rel="stylesheet" href="reproduction-ui.css?v=languages-v51">
+  <link rel="stylesheet" href="deposition-ui.css?v=languages-v51">
+  <link rel="stylesheet" href="codeposition-ui.css?v=languages-v51">
+  <script src="runtime.js?v=languages-v51" defer></script>
+  <script src="i18n.js?v=languages-v51" defer></script>
+  <script src="i18n-materials.js?v=languages-v51" defer></script>
+  <script src="i18n-deposition.js?v=languages-v51" defer></script>
+  <script src="i18n-codeposition.js?v=languages-v51" defer></script>
+  <script src="i18n-paper.js?v=languages-v51" defer></script>
+  <script src="i18n-legacy.js?v=languages-v51" defer></script>
+  <script src="app.js?v=languages-v51" defer></script>
+  <script src="reproduction-ui.js?v=languages-v51" defer></script>
+  <script src="deposition-model.js?v=metals-v4" defer></script>
+  <script src="codeposition-model.js?v=codeposition-v5" defer></script>
+  <script src="deposition-ui.js?v=languages-v51" defer></script>
+  <script src="codeposition-ui.js?v=languages-v51" defer></script>
+<link rel="stylesheet" href="../../site-navigation.css?v=2fd798ac3f764778153e55cf5a755314ff1bb881" data-panel-navigation><link rel="icon" type="image/svg+xml" href="../assets/icons/snag-md.svg?v=2fd798ac3f764778153e55cf5a755314ff1bb881" data-panel-tool="snag-md"></head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../../"><span class="brand-mark">M<span>+</span></span><div><strong>Plating Lab</strong><small>浏览器电镀研究工作台</small></div></a>
+    <div class="header-actions"><a class="back-hub" href="../../">← 返回工具首页</a><label class="language-label"><span class="sr-only">语言</span><select id="language" aria-label="语言"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><div id="connection-status" class="connection" role="status"><span class="status-dot"></span><span>正在加载浏览器引擎</span></div></div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">ASD · COMPOSITION · EFFICIENCY</p><h1>ASD、成分与沉积速度</h1><p>按动力学与传质模型预测合金组成、效率和速度，或用实验数据核算与标定。全部计算在当前浏览器完成。</p></div>
+      <div class="model-badge" id="validation-badge"><span class="badge-dot"></span><div><strong>机理模型 · 需实验标定</strong><small>参数来源与适用范围随报告保留</small></div></div>
+    </section>
+    <nav class="source-links" aria-label="计算模式"><a href="#codeposition-lab">ASD—成分与效率</a><a href="#multi-metal-deposition">指定比例与沉积速度</a><a href="#paper-reproduction">SnAg 论文对照</a></nav>
+    <section id="codeposition-lab"></section>
+    <section id="multi-metal-deposition"></section>
+    <section class="runtime-banner" aria-live="polite"><div><strong>浏览器计算引擎</strong><p id="runtime-status">首次加载计算运行时，之后由浏览器缓存。参数与计算留在当前设备。</p></div><button id="retry-runtime" type="button" class="button secondary" hidden>重新加载计算引擎</button></section>
+    <section id="paper-reproduction"></section>
+    <section class="runtime-banner" aria-label="自由参数演示"><div><strong>自由参数演示 · 接口测试</strong><p>以下扫描使用示例参数，目标 Ag 1.5% 的交点仅为演示输出。论文标定结果、留出误差与适用范围见上方报告。</p></div></section>
+    <div class="workspace">
+      <aside class="parameter-panel card">
+        <div class="panel-heading"><div><p class="eyebrow">INPUT</p><h2>工况与材料</h2></div><button type="button" id="reset-btn" class="text-button">恢复示例</button></div>
+        <form id="config-form">
+          <fieldset><legend>扫描范围</legend><div class="field-grid">
+            <label>最小 ASD <span>A/dm²</span><input data-key="asd_min" type="number" min="0.000001" step="any" required></label>
+            <label>最大 ASD <span>A/dm²</span><input data-key="asd_max" type="number" min="0.000001" step="any" required></label>
+            <label>采样点数<input data-key="points" type="number" min="2" max="1001" step="1" required></label>
+            <label>目标 Ag <span>wt%</span><input data-key="target_ag_wt_pct" type="number" min="0" max="100" step="any" required></label>
+          </div></fieldset>
+          <fieldset><legend>镀液与工况</legend><label>当前镀液标识 <span>参数包需与此标识匹配</span><input id="bath-id" type="text" value="DEMO-no-explicit-solvent" maxlength="200" required></label><p class="field-note bath-note">DEMO 为演示标识，尚未配置真实镀液配方。</p><div class="field-grid">
+            <label>Sn 浓度 <span>g/L，以 Sn 计</span><input data-key="sn_g_l" type="number" min="0.000001" step="any" required></label>
+            <label>Ag 浓度 <span>g/L，以 Ag 计</span><input data-key="ag_g_l" type="number" min="0" step="any" required></label>
+            <label>温度 <span>°C</span><input data-key="temperature_c" type="number" min="-20" max="120" step="any" required></label>
+            <label>电镀时间 <span>s</span><input data-key="duration_s" type="number" min="0" step="any" required></label>
+          </div><p class="field-note">浓度用于有效传质近似；络合与添加剂影响需要实验或微观模型校准。</p></fieldset>
+          <fieldset><legend>传质参数</legend><div class="field-grid">
+            <label>Sn 扩散系数 <span>m²/s</span><input data-key="d_sn_m2_s" type="number" min="1e-15" step="any" required></label>
+            <label>Ag 扩散系数 <span>m²/s</span><input data-key="d_ag_m2_s" type="number" min="1e-15" step="any" required></label>
+            <label class="span-two">扩散层厚度 <span>μm</span><input data-key="delta_um" type="number" min="0.000001" step="any" required></label>
+          </div></fieldset>
+          <details class="advanced"><summary>反应动力学参数 <span>Tafel 近似</span></summary><div class="advanced-inner">
+            <p class="field-note">电位采用模型统一参比，Eeq 为有效平衡电位。示例值不是标准电位或已验证镀液参数。</p>
+            <div class="kinetic-head"><span>组分</span><span>j₀ / ASD</span><span>Eeq / V</span><span>α</span></div>
+            <div class="kinetic-row"><strong>Sn²⁺</strong><input aria-label="Sn j0 ASD" data-key="sn_j0_asd" type="number" min="1e-15" step="any" required><input aria-label="Sn Eeq V" data-key="sn_e_eq_v" type="number" step="any" required><input aria-label="Sn alpha" data-key="sn_alpha" type="number" min="0.01" max="1" step="any" required></div>
+            <div class="kinetic-row"><strong>Ag⁺</strong><input aria-label="Ag j0 ASD" data-key="ag_j0_asd" type="number" min="1e-15" step="any" required><input aria-label="Ag Eeq V" data-key="ag_e_eq_v" type="number" step="any" required><input aria-label="Ag alpha" data-key="ag_alpha" type="number" min="0.01" max="1" step="any" required></div>
+            <div class="kinetic-row"><strong>副反应</strong><input aria-label="副反应 j0 ASD" data-key="h_j0_asd" type="number" min="0" step="any" required><input aria-label="副反应 Eeq V" data-key="h_e_eq_v" type="number" step="any" required><input aria-label="副反应 alpha" data-key="h_alpha" type="number" min="0.01" max="1" step="any" required></div>
+          </div></details>
+          <button type="submit" id="simulate-btn" class="button primary wide" disabled><span>计算 ASD–Ag 曲线</span><span aria-hidden="true">↗</span></button>
+          <p id="form-message" class="field-note" role="status">浏览器引擎加载完成后即可计算。</p>
+        </form>
+        <div class="file-actions"><button type="button" id="export-config-btn" class="button secondary">保存配置 JSON</button><label class="button secondary file-label">导入配置<input id="import-config" type="file" accept="application/json,.json"></label></div>
+        <p class="source-note" id="parameter-source">参数来源：示例参数，待实测校准。</p>
+      </aside>
+      <section class="results-column">
+        <section class="card chart-card">
+          <div class="panel-heading"><div><p class="eyebrow">COMPOSITION RESPONSE</p><h2>Ag 质量占比随 ASD 的变化</h2></div><button type="button" id="export-csv-btn" class="button secondary" disabled>导出 CSV</button></div>
+          <div class="chart-legend"><span><i class="legend-line"></i>Ag 质量占比</span><span><i class="legend-target"></i>目标 Ag</span><label class="focus-toggle" title="仅缩放纵轴；原始结果保留在表格与悬停读数中"><input id="focus-low-ag" type="checkbox">聚焦 0–5 wt%</label><span id="chart-range">尚未计算</span></div>
+          <div id="chart-wrap" class="chart-wrap"><svg id="composition-chart" viewBox="0 0 800 340" role="img" aria-label="ASD 与 Ag 质量占比曲线"><text x="400" y="168" text-anchor="middle" class="empty-chart">设置工况，开始计算</text></svg><div id="chart-tooltip" class="chart-tooltip" hidden></div></div>
+          <div class="metric-grid">
+            <div><span>目标 Ag</span><strong id="metric-target">1.5 <small>wt%</small></strong></div>
+            <div><span>目标交点 ASD</span><strong id="metric-crossings">—</strong></div>
+            <div><span>扫描 Ag 范围</span><strong id="metric-ag-range">—</strong></div>
+          </div>
+          <div id="result-notes" class="result-notes"><p>ASD = A/dm²。Ag 比例为镀层质量百分比，与镀液浓度比例不同。</p></div>
+        </section>
+        <section class="card table-card">
+          <div class="panel-heading"><div><p class="eyebrow">NUMERICAL RESULTS</p><h2>各工况计算结果</h2></div><span id="result-count" class="subtle">0 个工况</span></div>
+          <div class="table-scroll"><table><thead><tr><th>ASD</th><th>Ag / wt%</th><th>Sn / wt%</th><th>金属效率 / %</th><th>速率 / μm·min⁻¹</th><th>厚度 / μm</th><th>电位 / V</th><th>jSn / ASD</th><th>jAg / ASD</th><th>j副 / ASD</th></tr></thead><tbody id="result-body"><tr><td colspan="10" class="empty-table">计算后显示全部采样点</td></tr></tbody></table></div>
+          <p class="field-note table-note">厚度采用恒定工况和估算混合密度；电流效率由模型中金属与副反应的电流分配计算。</p>
+        </section>
+      </section>
+    </div>
+    <section class="card md-card">
+      <div class="panel-heading"><div><p class="eyebrow">ATOMISTIC INTERFACE</p><h2>LAMMPS 微观参数接口</h2></div><span id="lammps-status" class="chip">正在检测</span></div>
+      <p class="section-description">在浏览器 Worker 中运行 LAMMPS WebAssembly，或导入经过检查的扩散系数参数包。Sn/Ag 示踪演示的摩擦参数由输入扩散系数设定，用于验证输运与参数接口；它不包含电沉积反应，也不是扩散系数的独立预测。演示结果不会自动应用到工艺曲线。</p>
+      <p id="lammps-capability" class="field-note capability-note" role="status"></p>
+      <div class="md-grid">
+        <div class="md-demo">
+          <h3>运行演示 MD</h3><label>模拟配置<select id="md-profile"><option value="snag-tracer-demo">Sn/Ag 两组分示踪输运演示</option><option value="lj-demo">Lennard–Jones 流体 · 引擎验证</option></select></label><div class="field-grid"><label>积分步数<input id="md-steps" type="number" value="5000" min="1000" max="50000" step="100"></label><label id="md-temperature-label">约化温度 <span>T*，仅用于 LJ 演示</span><input id="md-temperature" type="number" value="1" min="0.5" max="10" step="any" disabled></label></div>
+          <div class="inline-actions"><button type="button" id="run-md-btn" class="button primary" disabled>运行 LAMMPS 演示</button><button type="button" id="cancel-md-btn" class="button secondary" hidden>取消任务</button></div><p id="md-job-status" class="field-note" role="status">示踪演示温度沿用工况温度；结果只用于检查 LAMMPS 输运链路。</p><pre id="md-job-output" class="code-output" hidden></pre><button type="button" id="download-md-btn" class="button secondary" hidden>保存 MD 参数包</button>
+        </div>
+        <div class="md-import">
+          <h3>导入扩散参数包</h3><p class="field-note">参数包应记录单位、温度、物种与来源。浏览器内检查后，可明确选择应用到当前工况。</p><label class="sr-only" for="md-package">MD 参数包 JSON</label><textarea id="md-package" rows="6" spellcheck="false" placeholder="粘贴参数包 JSON，或从文件导入"></textarea>
+          <div class="inline-actions"><label class="button secondary file-label">选择 JSON 文件<input id="import-md-file" type="file" accept="application/json,.json"></label><button type="button" id="check-md-btn" class="button secondary">检查参数包</button><button type="button" id="apply-md-btn" class="button primary" disabled>应用扩散系数</button></div><p id="md-import-status" class="field-note" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section class="card method-card">
+      <div><p class="eyebrow">MODEL NOTES</p><h2>模型与升级路径</h2><p>当前模型把各金属的阴极 Tafel 反应与膜传质极限耦合，并求解总电流守恒；通过各自的沉积质量速率计算 Ag wt% 和平均厚度。默认参数用于演示，不能据此保证实际镀层达到 Ag 1.5%。</p></div>
+      <div class="upgrade-flow"><span>实验 / DFT / MD 参数</span><b>→</b><span>共沉积动力学与传质</span><b>→</b><span>ASD · 成分 · 平均厚度</span></div>
+      <details><summary>查看假设、参数来源与参考资料</summary><ul id="assumption-list"><li>Sn²⁺ 与 Ag⁺ 共沉积；稳态平面膜传质；均匀温度与工况。</li><li>参数需要与实际镀液、络合剂、搅拌及参比电极相匹配。</li><li>经典 MD 的恒电位条件本身不包含金属离子还原与电子转移。</li></ul><p>参考：<a href="https://doi.org/10.1149/1.1596163" target="_blank" rel="noopener noreferrer">Kim &amp; Ritzdorf，2003 · SnAg 沉积与传质</a>；<a href="https://doi.org/10.2320/matertrans.M2009425" target="_blank" rel="noopener noreferrer">Nakano 等，2010 · 锡银共沉积</a>；<a href="https://doi.org/10.1016/j.mssp.2023.107751" target="_blank" rel="noopener noreferrer">Jo 等，2023 · 络合剂作用</a>；<a href="https://doi.org/10.1021/acselectrochem.4c00102" target="_blank" rel="noopener noreferrer">Chaudhuri &amp; Maurer，2025 · 原子模拟方法</a>。</p><p id="plugin-list" class="field-note">扩展接口信息将在引擎就绪后显示。</p></details>
+    </section>
+    <footer><span>Plating Lab <span id="app-version">v0.5.1 Browser</span> · 浏览器研究原型</span><span><a id="source-link" href="https://lam-panel-access.zesty-orbit-4925.chatgpt.site/download/snag">SnAg Lab ZIP</a> · <a id="api-link" href="https://lam-panel-access.zesty-orbit-4925.chatgpt.site/files">Downloads</a></span></footer>
+    <nav class="source-links field-note" aria-label="LAMMPS source and license"><a id="lammps-source" href="vendor/lammps/lammps-corresponding-source.zip" download>LAMMPS source ↓</a><a href="vendor/lammps/LICENSE-GPL-2.0.txt">GPL-2.0</a><a href="vendor/lammps/README-SOURCE.md">Build information</a></nav>
+    <noscript>此工具需要 JavaScript 和 WebAssembly；启用后可直接在网页计算。</noscript>
+  </main>
+<script defer src="../../site-navigation.js?v=2fd798ac3f764778153e55cf5a755314ff1bb881" data-panel-navigation></script></body>
+</html>

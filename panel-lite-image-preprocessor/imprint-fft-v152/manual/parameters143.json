@@ -1,0 +1,10 @@
+{
+  "neighbor_arc_min": 0.6,
+  "joint_signal_max": 0.4,
+  "review_joint_signal_max": 0.55,
+  "coverage_ratio_max": 0.8,
+  "area_fraction": 0.25,
+  "area_robust_z": 2.5,
+  "polarity_confidence_min": 0.9,
+  "snr_min": 5.0
+}

@@ -1,0 +1,1 @@
+import decode from"./vendor/jpeg/decode.js";export async function decodeJpeg(e){const t=await decode(e,{preserveOrientation:true});const d=new Uint8Array(t.width*t.height*3);for(let e=0,r=0;e<t.data.length;e+=4){d[r++]=t.data[e];d[r++]=t.data[e+1];d[r++]=t.data[e+2]}return{rgb:d,width:t.width,height:t.height}}

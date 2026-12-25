@@ -1,0 +1,22 @@
+{
+  "schema": "imprint-fft-release-v13",
+  "name": "fft 1.3",
+  "version": "1.3.0",
+  "tag": "fft-1.3",
+  "status": "beta-validation",
+  "base_tag": "fft-1.2",
+  "frozen": false,
+  "accuracy_validated": false,
+  "model": {
+    "kind": "deterministic_fft_topology_peak_area_noise_relative_missing",
+    "learned_weights": null
+  },
+  "calibration": {
+    "cell_pitch_analysis_px": 23.56,
+    "fine_to_cell_factor": "sqrt(3)",
+    "polarity": [
+      "dark",
+      "bright"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "fft 1.5",
+  "tag": "fft-1.5",
+  "version": "1.5",
+  "manual_tag": "fft-1.4.4",
+  "model_revision": "fft-1.5",
+  "local_only": true,
+  "schema": "fft15-inspection-v1",
+  "field_accuracy_validated": false,
+  "physical_calibration_included": false,
+  "geometry": "native-source-pixel-rle",
+  "image_completion": false,
+  "classification": "review_candidates",
+  "flow": "area_index_or_measured_curve"
+}

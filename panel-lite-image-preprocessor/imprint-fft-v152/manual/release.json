@@ -1,0 +1,37 @@
+{
+  "schema": "imprint-fft-release-v13",
+  "name": "fft 1.4.4",
+  "version": "1.4.4",
+  "tag": "fft-1.4.4",
+  "status": "beta-validation",
+  "base_tag": "fft-1.4.3",
+  "frozen": false,
+  "accuracy_validated": false,
+  "model": {
+    "kind": "deterministic_fft_topology_peak_area_noise_relative_missing",
+    "learned_weights": null
+  },
+  "calibration": {
+    "cell_pitch_analysis_px": 23.56,
+    "fine_to_cell_factor": "sqrt(3)",
+    "polarity": [
+      "dark",
+      "bright"
+    ]
+  },
+  "model_revision": "fft-1.4.3",
+  "interface_patch": "full-analysis-3d-waveform-pan-zoom",
+  "validated_interface_base": "1.3.1",
+  "session_schema": "fft-1.4.4",
+  "low_signal_review_queue_added": true,
+  "parameters_frozen": true,
+  "registration_neighbor_tolerance": 0.2,
+  "minimum_ray_gradient": 0.25,
+  "parameters_fitted_on_marked_photo": true,
+  "independent_accuracy_validation": false,
+  "registration_regions": "all independently supported reciprocal components",
+  "minimum_region_anchors": 40,
+  "maximum_outer_extrapolation_cells": 3,
+  "previous_versions_preserved": true,
+  "detection_engine_unchanged": true
+}

@@ -1,0 +1,1869 @@
+{
+  "engine": "LAMMPS (WebAssembly)",
+  "version": "30 Sep 2026 - Update 1",
+  "model": "robin-slab-v1",
+  "interpretation": "dimensionless coarse-grained particle transport with calibrated boundary reactivity; not an electrolyte force field or paper validation",
+  "config": {
+    "da_values": [
+      0.1,
+      0.3,
+      1,
+      3,
+      10
+    ],
+    "seeds": [
+      41231,
+      88423
+    ],
+    "particles": 512,
+    "steps": 20000,
+    "warmup_steps": 20000,
+    "timestep": 0.00025,
+    "sample_every": 2,
+    "layer": 0.05,
+    "mass": 0.001,
+    "bulk_bins": 20
+  },
+  "responses": [
+    {
+      "da": 0.1,
+      "g": 0.09698719480416279,
+      "n_replicates": 2,
+      "sample_sd": 0.002256806056628503,
+      "standard_error": 0.001595802866464886,
+      "approximate_seed_t_interval_95": [
+        0.07671092358285994,
+        0.11726346602546564
+      ],
+      "analytical_robin_reference": 0.09090909090909091,
+      "relative_error_robin": 0.06685914284579075,
+      "measured_flux": [
+        50.40000000000052,
+        53.00000000000055
+      ],
+      "measured_bulk_density": [
+        528.3495604395605,
+        537.6180604395604
+      ],
+      "total_absorbed_events": 517
+    },
+    {
+      "da": 0.3,
+      "g": 0.23661551889333104,
+      "n_replicates": 2,
+      "sample_sd": 0.0032580977018231917,
+      "standard_error": 0.002303822978727485,
+      "approximate_seed_t_interval_95": [
+        0.20734314412561963,
+        0.2658878936610425
+      ],
+      "analytical_robin_reference": 0.23076923076923075,
+      "relative_error_robin": 0.02533391520443451,
+      "measured_flux": [
+        134.20000000000138,
+        138.80000000000143
+      ],
+      "measured_bulk_density": [
+        572.7413626373625,
+        580.9491978021977
+      ],
+      "total_absorbed_events": 1365
+    },
+    {
+      "da": 1,
+      "g": 0.5036015234770561,
+      "n_replicates": 2,
+      "sample_sd": 0.008100219884750941,
+      "standard_error": 0.005727720409609505,
+      "approximate_seed_t_interval_95": [
+        0.43082510795255774,
+        0.5763779390015544
+      ],
+      "analytical_robin_reference": 0.5,
+      "relative_error_robin": 0.007203046954112224,
+      "measured_flux": [
+        344.40000000000356,
+        337.6000000000035
+      ],
+      "measured_bulk_density": [
+        676.1834395604396,
+        678.083478021978
+      ],
+      "total_absorbed_events": 3410
+    },
+    {
+      "da": 3,
+      "g": 0.7520119172304951,
+      "n_replicates": 2,
+      "sample_sd": 0.0045233987161142665,
+      "standard_error": 0.0031985259061749205,
+      "approximate_seed_t_interval_95": [
+        0.7113714470666366,
+        0.7926523873943536
+      ],
+      "analytical_robin_reference": 0.75,
+      "relative_error_robin": 0.0026825563073267222,
+      "measured_flux": [
+        616.0000000000064,
+        620.4000000000063
+      ],
+      "measured_bulk_density": [
+        815.6666868131869,
+        828.5108241758239
+      ],
+      "total_absorbed_events": 6182
+    },
+    {
+      "da": 10,
+      "g": 0.9230296005041756,
+      "n_replicates": 2,
+      "sample_sd": 0.007234078936489592,
+      "standard_error": 0.005115266271630558,
+      "approximate_seed_t_interval_95": [
+        0.8580350272568378,
+        0.9880241737515134
+      ],
+      "analytical_robin_reference": 0.9090909090909091,
+      "relative_error_robin": 0.015332560554593089,
+      "measured_flux": [
+        876.4000000000091,
+        874.400000000009
+      ],
+      "measured_bulk_density": [
+        944.2491483516483,
+        952.5943406593407
+      ],
+      "total_absorbed_events": 8754
+    }
+  ],
+  "replicates": [
+    {
+      "da": 0.1,
+      "seed": 41231,
+      "g": 0.0953913919376979,
+      "absorbed_events": 252,
+      "warmup_absorbed_events": 216,
+      "particle_count": 512,
+      "sample_count": 10000,
+      "sampling_time": 4.9999999999999485,
+      "input_D": 1,
+      "input_L": 1,
+      "kappa": 0.1,
+      "reactive_layer": 0.05,
+      "reaction_probability_per_sample": 0.0009995001666250085,
+      "flux": 50.40000000000052,
+      "bulk_occupancy": 53.2855,
+      "bulk_density_top_band": 532.8550000000001,
+      "bulk_density_extrapolated": 528.3495604395605,
+      "density_profile": [
+        {
+          "z": 0.025,
+          "density": 487.672
+        },
+        {
+          "z": 0.07500000000000001,
+          "density": 494.23999999999995
+        },
+        {
+          "z": 0.125,
+          "density": 496.43199999999996
+        },
+        {
+          "z": 0.17500000000000002,
+          "density": 502.124
+        },
+        {
+          "z": 0.225,
+          "density": 504.196
+        },
+        {
+          "z": 0.275,
+          "density": 507.74
+        },
+        {
+          "z": 0.325,
+          "density": 506.89399999999995
+        },
+        {
+          "z": 0.375,
+          "density": 510.264
+        },
+        {
+          "z": 0.42500000000000004,
+          "density": 506.68999999999994
+        },
+        {
+          "z": 0.47500000000000003,
+          "density": 510.18999999999994
+        },
+        {
+          "z": 0.525,
+          "density": 513.864
+        },
+        {
+          "z": 0.5750000000000001,
+          "density": 517.562
+        },
+        {
+          "z": 0.625,
+          "density": 518.294
+        },
+        {
+          "z": 0.675,
+          "density": 520.576
+        },
+        {
+          "z": 0.7250000000000001,
+          "density": 520.688
+        },
+        {
+          "z": 0.775,
+          "density": 516.298
+        },
+        {
+          "z": 0.8250000000000001,
+          "density": 515.336
+        },
+        {
+          "z": 0.875,
+          "density": 525.23
+        },
+        {
+          "z": 0.925,
+          "density": 531.194
+        },
+        {
+          "z": 0.9750000000000001,
+          "density": 534.516
+        }
+      ],
+      "density_fit": {
+        "cb": 528.3495604395605,
+        "slope": 31.890109890109944,
+        "intercept": 496.45945054945054,
+        "r_squared": 0.7635354275514976,
+        "fit_z_range": [
+          0.325,
+          0.925
+        ],
+        "method": "linear regression of measured upper-slab density, extrapolated to z=1"
+      },
+      "block_event_counts": [
+        7,
+        19,
+        4,
+        16,
+        17,
+        14,
+        16,
+        11,
+        20,
+        12,
+        13,
+        13,
+        10,
+        12,
+        7,
+        13,
+        12,
+        8,
+        15,
+        13
+      ],
+      "block_sample_counts": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "analytical_robin_reference": 0.09090909090909091,
+      "analytical_finite_layer_reference": 0.09118545650560113,
+      "relative_error_robin": 0.04930531131467686,
+      "relative_error_finite_layer": 0.04612506855014109,
+      "version": "30 Sep 2026 - Update 1",
+      "input_script": "units lj\natom_style atomic\natom_modify map array sort 0 0.0\nboundary p p f\nregion slab block 0 1 0 1 0 1 units box\ncreate_box 1 slab\ncreate_atoms 1 random 512 41231 slab\nmass 1 0.001\npair_style zero 0.01\npair_coeff * *\nneighbor 0.05 bin\nneigh_modify delay 0 every 1 check yes\nvelocity all create 1.0 41248 mom no rot no dist gaussian\nfix motion all nve\nfix bath all langevin 1.0 1.0 0.001 41262\nfix walls all wall/reflect zlo EDGE zhi EDGE units box\ntimestep 0.00025\nthermo 100000000\nrun 0 post no\n"
+    },
+    {
+      "da": 0.1,
+      "seed": 88423,
+      "g": 0.09858299767062767,
+      "absorbed_events": 265,
+      "warmup_absorbed_events": 231,
+      "particle_count": 512,
+      "sample_count": 10000,
+      "sampling_time": 4.9999999999999485,
+      "input_D": 1,
+      "input_L": 1,
+      "kappa": 0.1,
+      "reactive_layer": 0.05,
+      "reaction_probability_per_sample": 0.0009995001666250085,
+      "flux": 53.00000000000055,
+      "bulk_occupancy": 52.6543,
+      "bulk_density_top_band": 526.5430000000001,
+      "bulk_density_extrapolated": 537.6180604395604,
+      "density_profile": [
+        {
+          "z": 0.025,
+          "density": 481.9959999999999
+        },
+        {
+          "z": 0.07500000000000001,
+          "density": 486.694
+        },
+        {
+          "z": 0.125,
+          "density": 489.898
+        },
+        {
+          "z": 0.17500000000000002,
+          "density": 496.888
+        },
+        {
+          "z": 0.225,
+          "density": 497.892
+        },
+        {
+          "z": 0.275,
+          "density": 499.294
+        },
+        {
+          "z": 0.325,
+          "density": 499.09999999999997
+        },
+        {
+          "z": 0.375,
+          "density": 506.15
+        },
+        {
+          "z": 0.42500000000000004,
+          "density": 512.9939999999999
+        },
+        {
+          "z": 0.47500000000000003,
+          "density": 513.424
+        },
+        {
+          "z": 0.525,
+          "density": 512.968
+        },
+        {
+          "z": 0.5750000000000001,
+          "density": 519.452
+        },
+        {
+          "z": 0.625,
+          "density": 524
+        },
+        {
+          "z": 0.675,
+          "density": 525.188
+        },
+        {
+          "z": 0.7250000000000001,
+          "density": 528.322
+        },
+        {
+          "z": 0.775,
+          "density": 531.7099999999999
+        },
+        {
+          "z": 0.8250000000000001,
+          "density": 532.106
+        },
+        {
+          "z": 0.875,
+          "density": 528.838
+        },
+        {
+          "z": 0.925,
+          "density": 524.026
+        },
+        {
+          "z": 0.9750000000000001,
+          "density": 529.06
+        }
+      ],
+      "density_fit": {
+        "cb": 537.6180604395604,
+        "slope": 47.33472527472528,
+        "intercept": 490.2833351648351,
+        "r_squared": 0.8086792617398414,
+        "fit_z_range": [
+          0.325,
+          0.925
+        ],
+        "method": "linear regression of measured upper-slab density, extrapolated to z=1"
+      },
+      "block_event_counts": [
+        21,
+        11,
+        17,
+        17,
+        17,
+        12,
+        10,
+        7,
+        19,
+        7,
+        13,
+        15,
+        16,
+        15,
+        10,
+        11,
+        10,
+        13,
+        12,
+        12
+      ],
+      "block_sample_counts": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "analytical_robin_reference": 0.09090909090909091,
+      "analytical_finite_layer_reference": 0.09118545650560113,
+      "relative_error_robin": 0.08441297437690443,
+      "relative_error_finite_layer": 0.08112632703190048,
+      "version": "30 Sep 2026 - Update 1",
+      "input_script": "units lj\natom_style atomic\natom_modify map array sort 0 0.0\nboundary p p f\nregion slab block 0 1 0 1 0 1 units box\ncreate_box 1 slab\ncreate_atoms 1 random 512 88423 slab\nmass 1 0.001\npair_style zero 0.01\npair_coeff * *\nneighbor 0.05 bin\nneigh_modify delay 0 every 1 check yes\nvelocity all create 1.0 88440 mom no rot no dist gaussian\nfix motion all nve\nfix bath all langevin 1.0 1.0 0.001 88454\nfix walls all wall/reflect zlo EDGE zhi EDGE units box\ntimestep 0.00025\nthermo 100000000\nrun 0 post no\n"
+    },
+    {
+      "da": 0.3,
+      "seed": 41231,
+      "g": 0.23431169591460357,
+      "absorbed_events": 671,
+      "warmup_absorbed_events": 620,
+      "particle_count": 512,
+      "sample_count": 10000,
+      "sampling_time": 4.9999999999999485,
+      "input_D": 1,
+      "input_L": 1,
+      "kappa": 0.3,
+      "reactive_layer": 0.05,
+      "reaction_probability_per_sample": 0.0029955044966270238,
+      "flux": 134.20000000000138,
+      "bulk_occupancy": 57.1316,
+      "bulk_density_top_band": 571.3160000000001,
+      "bulk_density_extrapolated": 572.7413626373625,
+      "density_profile": [
+        {
+          "z": 0.025,
+          "density": 447.336
+        },
+        {
+          "z": 0.07500000000000001,
+          "density": 461.66200000000003
+        },
+        {
+          "z": 0.125,
+          "density": 466.726
+        },
+        {
+          "z": 0.17500000000000002,
+          "density": 473.584
+        },
+        {
+          "z": 0.225,
+          "density": 478.904
+        },
+        {
+          "z": 0.275,
+          "density": 487.17199999999997
+        },
+        {
+          "z": 0.325,
+          "density": 490.13599999999997
+        },
+        {
+          "z": 0.375,
+          "density": 497.954
+        },
+        {
+          "z": 0.42500000000000004,
+          "density": 499.94199999999995
+        },
+        {
+          "z": 0.47500000000000003,
+          "density": 506.336
+        },
+        {
+          "z": 0.525,
+          "density": 514.1859999999999
+        },
+        {
+          "z": 0.5750000000000001,
+          "density": 523.1239999999999
+        },
+        {
+          "z": 0.625,
+          "density": 528.736
+        },
+        {
+          "z": 0.675,
+          "density": 535.326
+        },
+        {
+          "z": 0.7250000000000001,
+          "density": 539.436
+        },
+        {
+          "z": 0.775,
+          "density": 540.53
+        },
+        {
+          "z": 0.8250000000000001,
+          "density": 547.156
+        },
+        {
+          "z": 0.875,
+          "density": 559.122
+        },
+        {
+          "z": 0.925,
+          "density": 566.058
+        },
+        {
+          "z": 0.9750000000000001,
+          "density": 576.574
+        }
+      ],
+      "density_fit": {
+        "cb": 572.7413626373625,
+        "slope": 122.58373626373627,
+        "intercept": 450.1576263736263,
+        "r_squared": 0.9888929460789949,
+        "fit_z_range": [
+          0.325,
+          0.925
+        ],
+        "method": "linear regression of measured upper-slab density, extrapolated to z=1"
+      },
+      "block_event_counts": [
+        34,
+        28,
+        36,
+        29,
+        30,
+        32,
+        35,
+        34,
+        46,
+        32,
+        40,
+        40,
+        28,
+        46,
+        25,
+        27,
+        29,
+        40,
+        29,
+        31
+      ],
+      "block_sample_counts": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "analytical_robin_reference": 0.23076923076923075,
+      "analytical_finite_layer_reference": 0.23255903964073651,
+      "relative_error_robin": 0.015350682296615625,
+      "relative_error_finite_layer": 0.007536392808357828,
+      "version": "30 Sep 2026 - Update 1",
+      "input_script": "units lj\natom_style atomic\natom_modify map array sort 0 0.0\nboundary p p f\nregion slab block 0 1 0 1 0 1 units box\ncreate_box 1 slab\ncreate_atoms 1 random 512 41231 slab\nmass 1 0.001\npair_style zero 0.01\npair_coeff * *\nneighbor 0.05 bin\nneigh_modify delay 0 every 1 check yes\nvelocity all create 1.0 41248 mom no rot no dist gaussian\nfix motion all nve\nfix bath all langevin 1.0 1.0 0.001 41262\nfix walls all wall/reflect zlo EDGE zhi EDGE units box\ntimestep 0.00025\nthermo 100000000\nrun 0 post no\n"
+    },
+    {
+      "da": 0.3,
+      "seed": 88423,
+      "g": 0.23891934187205854,
+      "absorbed_events": 694,
+      "warmup_absorbed_events": 651,
+      "particle_count": 512,
+      "sample_count": 10000,
+      "sampling_time": 4.9999999999999485,
+      "input_D": 1,
+      "input_L": 1,
+      "kappa": 0.3,
+      "reactive_layer": 0.05,
+      "reaction_probability_per_sample": 0.0029955044966270238,
+      "flux": 138.80000000000143,
+      "bulk_occupancy": 56.7869,
+      "bulk_density_top_band": 567.8690000000001,
+      "bulk_density_extrapolated": 580.9491978021977,
+      "density_profile": [
+        {
+          "z": 0.025,
+          "density": 439.91799999999995
+        },
+        {
+          "z": 0.07500000000000001,
+          "density": 448.382
+        },
+        {
+          "z": 0.125,
+          "density": 457.41599999999994
+        },
+        {
+          "z": 0.17500000000000002,
+          "density": 468.256
+        },
+        {
+          "z": 0.225,
+          "density": 476.81600000000003
+        },
+        {
+          "z": 0.275,
+          "density": 482.44599999999997
+        },
+        {
+          "z": 0.325,
+          "density": 483.524
+        },
+        {
+          "z": 0.375,
+          "density": 494.38599999999997
+        },
+        {
+          "z": 0.42500000000000004,
+          "density": 505.56199999999995
+        },
+        {
+          "z": 0.47500000000000003,
+          "density": 510.726
+        },
+        {
+          "z": 0.525,
+          "density": 516.004
+        },
+        {
+          "z": 0.5750000000000001,
+          "density": 527.3919999999999
+        },
+        {
+          "z": 0.625,
+          "density": 535.1339999999999
+        },
+        {
+          "z": 0.675,
+          "density": 536.9399999999999
+        },
+        {
+          "z": 0.7250000000000001,
+          "density": 546.2019999999999
+        },
+        {
+          "z": 0.775,
+          "density": 552.752
+        },
+        {
+          "z": 0.8250000000000001,
+          "density": 559.034
+        },
+        {
+          "z": 0.875,
+          "density": 563.372
+        },
+        {
+          "z": 0.925,
+          "density": 562.638
+        },
+        {
+          "z": 0.9750000000000001,
+          "density": 573.1
+        }
+      ],
+      "density_fit": {
+        "cb": 580.9491978021977,
+        "slope": 135.11252747252746,
+        "intercept": 445.83667032967026,
+        "r_squared": 0.9800465221036014,
+        "fit_z_range": [
+          0.325,
+          0.925
+        ],
+        "method": "linear regression of measured upper-slab density, extrapolated to z=1"
+      },
+      "block_event_counts": [
+        31,
+        50,
+        33,
+        28,
+        40,
+        42,
+        35,
+        41,
+        29,
+        39,
+        31,
+        36,
+        18,
+        37,
+        32,
+        27,
+        39,
+        35,
+        36,
+        35
+      ],
+      "block_sample_counts": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "analytical_robin_reference": 0.23076923076923075,
+      "analytical_finite_layer_reference": 0.23255903964073651,
+      "relative_error_robin": 0.03531714811225384,
+      "relative_error_finite_layer": 0.027349193740856537,
+      "version": "30 Sep 2026 - Update 1",
+      "input_script": "units lj\natom_style atomic\natom_modify map array sort 0 0.0\nboundary p p f\nregion slab block 0 1 0 1 0 1 units box\ncreate_box 1 slab\ncreate_atoms 1 random 512 88423 slab\nmass 1 0.001\npair_style zero 0.01\npair_coeff * *\nneighbor 0.05 bin\nneigh_modify delay 0 every 1 check yes\nvelocity all create 1.0 88440 mom no rot no dist gaussian\nfix motion all nve\nfix bath all langevin 1.0 1.0 0.001 88454\nfix walls all wall/reflect zlo EDGE zhi EDGE units box\ntimestep 0.00025\nthermo 100000000\nrun 0 post no\n"
+    },
+    {
+      "da": 1,
+      "seed": 41231,
+      "g": 0.5093292438866656,
+      "absorbed_events": 1722,
+      "warmup_absorbed_events": 1725,
+      "particle_count": 512,
+      "sample_count": 10000,
+      "sampling_time": 4.9999999999999485,
+      "input_D": 1,
+      "input_L": 1,
+      "kappa": 1,
+      "reactive_layer": 0.05,
+      "reaction_probability_per_sample": 0.009950166250831947,
+      "flux": 344.40000000000356,
+      "bulk_occupancy": 66.9422,
+      "bulk_density_top_band": 669.4220000000001,
+      "bulk_density_extrapolated": 676.1834395604396,
+      "density_profile": [
+        {
+          "z": 0.025,
+          "density": 349.358
+        },
+        {
+          "z": 0.07500000000000001,
+          "density": 368.876
+        },
+        {
+          "z": 0.125,
+          "density": 389.51399999999995
+        },
+        {
+          "z": 0.17500000000000002,
+          "density": 403.408
+        },
+        {
+          "z": 0.225,
+          "density": 421.854
+        },
+        {
+          "z": 0.275,
+          "density": 440.542
+        },
+        {
+          "z": 0.325,
+          "density": 455.65399999999994
+        },
+        {
+          "z": 0.375,
+          "density": 471.34799999999996
+        },
+        {
+          "z": 0.42500000000000004,
+          "density": 486.212
+        },
+        {
+          "z": 0.47500000000000003,
+          "density": 499.42799999999994
+        },
+        {
+          "z": 0.525,
+          "density": 521.656
+        },
+        {
+          "z": 0.5750000000000001,
+          "density": 537.244
+        },
+        {
+          "z": 0.625,
+          "density": 555.992
+        },
+        {
+          "z": 0.675,
+          "density": 567.856
+        },
+        {
+          "z": 0.7250000000000001,
+          "density": 586.422
+        },
+        {
+          "z": 0.775,
+          "density": 596.938
+        },
+        {
+          "z": 0.8250000000000001,
+          "density": 611.324
+        },
+        {
+          "z": 0.875,
+          "density": 637.53
+        },
+        {
+          "z": 0.925,
+          "density": 657.68
+        },
+        {
+          "z": 0.9750000000000001,
+          "density": 681.164
+        }
+      ],
+      "density_fit": {
+        "cb": 676.1834395604396,
+        "slope": 329.2514285714286,
+        "intercept": 346.93201098901096,
+        "r_squared": 0.9967524201653938,
+        "fit_z_range": [
+          0.325,
+          0.925
+        ],
+        "method": "linear regression of measured upper-slab density, extrapolated to z=1"
+      },
+      "block_event_counts": [
+        79,
+        67,
+        86,
+        90,
+        76,
+        94,
+        80,
+        86,
+        96,
+        61,
+        89,
+        89,
+        95,
+        101,
+        80,
+        97,
+        82,
+        98,
+        103,
+        73
+      ],
+      "block_sample_counts": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "analytical_robin_reference": 0.5,
+      "analytical_finite_layer_reference": 0.5084888723034678,
+      "relative_error_robin": 0.018658487773331123,
+      "relative_error_finite_layer": 0.0016526843141930758,
+      "version": "30 Sep 2026 - Update 1",
+      "input_script": "units lj\natom_style atomic\natom_modify map array sort 0 0.0\nboundary p p f\nregion slab block 0 1 0 1 0 1 units box\ncreate_box 1 slab\ncreate_atoms 1 random 512 41231 slab\nmass 1 0.001\npair_style zero 0.01\npair_coeff * *\nneighbor 0.05 bin\nneigh_modify delay 0 every 1 check yes\nvelocity all create 1.0 41248 mom no rot no dist gaussian\nfix motion all nve\nfix bath all langevin 1.0 1.0 0.001 41262\nfix walls all wall/reflect zlo EDGE zhi EDGE units box\ntimestep 0.00025\nthermo 100000000\nrun 0 post no\n"
+    },
+    {
+      "da": 1,
+      "seed": 88423,
+      "g": 0.49787380306744655,
+      "absorbed_events": 1688,
+      "warmup_absorbed_events": 1674,
+      "particle_count": 512,
+      "sample_count": 10000,
+      "sampling_time": 4.9999999999999485,
+      "input_D": 1,
+      "input_L": 1,
+      "kappa": 1,
+      "reactive_layer": 0.05,
+      "reaction_probability_per_sample": 0.009950166250831947,
+      "flux": 337.6000000000035,
+      "bulk_occupancy": 65.6629,
+      "bulk_density_top_band": 656.6290000000001,
+      "bulk_density_extrapolated": 678.083478021978,
+      "density_profile": [
+        {
+          "z": 0.025,
+          "density": 344.12399999999997
+        },
+        {
+          "z": 0.07500000000000001,
+          "density": 360.98599999999993
+        },
+        {
+          "z": 0.125,
+          "density": 382.23599999999993
+        },
+        {
+          "z": 0.17500000000000002,
+          "density": 400.616
+        },
+        {
+          "z": 0.225,
+          "density": 418.96
+        },
+        {
+          "z": 0.275,
+          "density": 431.916
+        },
+        {
+          "z": 0.325,
+          "density": 448.36799999999994
+        },
+        {
+          "z": 0.375,
+          "density": 472.456
+        },
+        {
+          "z": 0.42500000000000004,
+          "density": 495.734
+        },
+        {
+          "z": 0.47500000000000003,
+          "density": 510.912
+        },
+        {
+          "z": 0.525,
+          "density": 524.328
+        },
+        {
+          "z": 0.5750000000000001,
+          "density": 544.196
+        },
+        {
+          "z": 0.625,
+          "density": 560.36
+        },
+        {
+          "z": 0.675,
+          "density": 572.478
+        },
+        {
+          "z": 0.7250000000000001,
+          "density": 591.762
+        },
+        {
+          "z": 0.775,
+          "density": 611.702
+        },
+        {
+          "z": 0.8250000000000001,
+          "density": 621.0179999999999
+        },
+        {
+          "z": 0.875,
+          "density": 634.59
+        },
+        {
+          "z": 0.925,
+          "density": 644.5279999999999
+        },
+        {
+          "z": 0.9750000000000001,
+          "density": 668.73
+        }
+      ],
+      "density_fit": {
+        "cb": 678.083478021978,
+        "slope": 324.6468131868131,
+        "intercept": 353.4366648351649,
+        "r_squared": 0.9932019663166376,
+        "fit_z_range": [
+          0.325,
+          0.925
+        ],
+        "method": "linear regression of measured upper-slab density, extrapolated to z=1"
+      },
+      "block_event_counts": [
+        84,
+        98,
+        82,
+        86,
+        76,
+        88,
+        94,
+        94,
+        80,
+        95,
+        86,
+        80,
+        83,
+        94,
+        79,
+        77,
+        72,
+        76,
+        100,
+        64
+      ],
+      "block_sample_counts": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "analytical_robin_reference": 0.5,
+      "analytical_finite_layer_reference": 0.5084888723034678,
+      "relative_error_robin": -0.004252393865106896,
+      "relative_error_finite_layer": -0.02087571589902204,
+      "version": "30 Sep 2026 - Update 1",
+      "input_script": "units lj\natom_style atomic\natom_modify map array sort 0 0.0\nboundary p p f\nregion slab block 0 1 0 1 0 1 units box\ncreate_box 1 slab\ncreate_atoms 1 random 512 88423 slab\nmass 1 0.001\npair_style zero 0.01\npair_coeff * *\nneighbor 0.05 bin\nneigh_modify delay 0 every 1 check yes\nvelocity all create 1.0 88440 mom no rot no dist gaussian\nfix motion all nve\nfix bath all langevin 1.0 1.0 0.001 88454\nfix walls all wall/reflect zlo EDGE zhi EDGE units box\ntimestep 0.00025\nthermo 100000000\nrun 0 post no\n"
+    },
+    {
+      "da": 3,
+      "seed": 41231,
+      "g": 0.7552104431366701,
+      "absorbed_events": 3080,
+      "warmup_absorbed_events": 3196,
+      "particle_count": 512,
+      "sample_count": 10000,
+      "sampling_time": 4.9999999999999485,
+      "input_D": 1,
+      "input_L": 1,
+      "kappa": 3,
+      "reactive_layer": 0.05,
+      "reaction_probability_per_sample": 0.02955446645149182,
+      "flux": 616.0000000000064,
+      "bulk_occupancy": 79.4289,
+      "bulk_density_top_band": 794.2890000000002,
+      "bulk_density_extrapolated": 815.6666868131869,
+      "density_profile": [
+        {
+          "z": 0.025,
+          "density": 215.26199999999997
+        },
+        {
+          "z": 0.07500000000000001,
+          "density": 244.828
+        },
+        {
+          "z": 0.125,
+          "density": 278.47799999999995
+        },
+        {
+          "z": 0.17500000000000002,
+          "density": 312.906
+        },
+        {
+          "z": 0.225,
+          "density": 345.606
+        },
+        {
+          "z": 0.275,
+          "density": 376.77599999999995
+        },
+        {
+          "z": 0.325,
+          "density": 406.292
+        },
+        {
+          "z": 0.375,
+          "density": 439.56
+        },
+        {
+          "z": 0.42500000000000004,
+          "density": 466
+        },
+        {
+          "z": 0.47500000000000003,
+          "density": 497.68
+        },
+        {
+          "z": 0.525,
+          "density": 529.774
+        },
+        {
+          "z": 0.5750000000000001,
+          "density": 559.292
+        },
+        {
+          "z": 0.625,
+          "density": 589.092
+        },
+        {
+          "z": 0.675,
+          "density": 619.8779999999999
+        },
+        {
+          "z": 0.7250000000000001,
+          "density": 650.938
+        },
+        {
+          "z": 0.775,
+          "density": 671.9159999999999
+        },
+        {
+          "z": 0.8250000000000001,
+          "density": 701.196
+        },
+        {
+          "z": 0.875,
+          "density": 745.948
+        },
+        {
+          "z": 0.925,
+          "density": 774.7620000000001
+        },
+        {
+          "z": 0.9750000000000001,
+          "density": 813.816
+        }
+      ],
+      "density_fit": {
+        "cb": 815.6666868131869,
+        "slope": 605.4028571428571,
+        "intercept": 210.26382967032976,
+        "r_squared": 0.9987949007907106,
+        "fit_z_range": [
+          0.325,
+          0.925
+        ],
+        "method": "linear regression of measured upper-slab density, extrapolated to z=1"
+      },
+      "block_event_counts": [
+        159,
+        155,
+        174,
+        165,
+        142,
+        152,
+        153,
+        146,
+        172,
+        148,
+        153,
+        141,
+        151,
+        157,
+        145,
+        145,
+        164,
+        161,
+        154,
+        143
+      ],
+      "block_sample_counts": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "analytical_robin_reference": 0.75,
+      "analytical_finite_layer_reference": 0.7693280128215627,
+      "relative_error_robin": 0.006947257515560024,
+      "relative_error_finite_layer": -0.018350520778666946,
+      "version": "30 Sep 2026 - Update 1",
+      "input_script": "units lj\natom_style atomic\natom_modify map array sort 0 0.0\nboundary p p f\nregion slab block 0 1 0 1 0 1 units box\ncreate_box 1 slab\ncreate_atoms 1 random 512 41231 slab\nmass 1 0.001\npair_style zero 0.01\npair_coeff * *\nneighbor 0.05 bin\nneigh_modify delay 0 every 1 check yes\nvelocity all create 1.0 41248 mom no rot no dist gaussian\nfix motion all nve\nfix bath all langevin 1.0 1.0 0.001 41262\nfix walls all wall/reflect zlo EDGE zhi EDGE units box\ntimestep 0.00025\nthermo 100000000\nrun 0 post no\n"
+    },
+    {
+      "da": 3,
+      "seed": 88423,
+      "g": 0.7488133913243202,
+      "absorbed_events": 3102,
+      "warmup_absorbed_events": 3119,
+      "particle_count": 512,
+      "sample_count": 10000,
+      "sampling_time": 4.9999999999999485,
+      "input_D": 1,
+      "input_L": 1,
+      "kappa": 3,
+      "reactive_layer": 0.05,
+      "reaction_probability_per_sample": 0.02955446645149182,
+      "flux": 620.4000000000063,
+      "bulk_occupancy": 79.2457,
+      "bulk_density_top_band": 792.4570000000002,
+      "bulk_density_extrapolated": 828.5108241758239,
+      "density_profile": [
+        {
+          "z": 0.025,
+          "density": 211.126
+        },
+        {
+          "z": 0.07500000000000001,
+          "density": 243.288
+        },
+        {
+          "z": 0.125,
+          "density": 275.608
+        },
+        {
+          "z": 0.17500000000000002,
+          "density": 310.69599999999997
+        },
+        {
+          "z": 0.225,
+          "density": 339.47999999999996
+        },
+        {
+          "z": 0.275,
+          "density": 369.82
+        },
+        {
+          "z": 0.325,
+          "density": 397.652
+        },
+        {
+          "z": 0.375,
+          "density": 428.37
+        },
+        {
+          "z": 0.42500000000000004,
+          "density": 465.62399999999997
+        },
+        {
+          "z": 0.47500000000000003,
+          "density": 493.51
+        },
+        {
+          "z": 0.525,
+          "density": 527.81
+        },
+        {
+          "z": 0.5750000000000001,
+          "density": 563.978
+        },
+        {
+          "z": 0.625,
+          "density": 595.1759999999999
+        },
+        {
+          "z": 0.675,
+          "density": 622.0699999999999
+        },
+        {
+          "z": 0.7250000000000001,
+          "density": 655.318
+        },
+        {
+          "z": 0.775,
+          "density": 687.7819999999999
+        },
+        {
+          "z": 0.8250000000000001,
+          "density": 719.0519999999999
+        },
+        {
+          "z": 0.875,
+          "density": 748.726
+        },
+        {
+          "z": 0.925,
+          "density": 774.1819999999999
+        },
+        {
+          "z": 0.9750000000000001,
+          "density": 810.732
+        }
+      ],
+      "density_fit": {
+        "cb": 828.5108241758239,
+        "slope": 634.1314285714283,
+        "intercept": 194.37939560439565,
+        "r_squared": 0.9992983314510987,
+        "fit_z_range": [
+          0.325,
+          0.925
+        ],
+        "method": "linear regression of measured upper-slab density, extrapolated to z=1"
+      },
+      "block_event_counts": [
+        171,
+        158,
+        146,
+        154,
+        154,
+        158,
+        160,
+        155,
+        181,
+        170,
+        150,
+        140,
+        155,
+        157,
+        137,
+        141,
+        135,
+        153,
+        181,
+        146
+      ],
+      "block_sample_counts": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "analytical_robin_reference": 0.75,
+      "analytical_finite_layer_reference": 0.7693280128215627,
+      "relative_error_robin": -0.001582144900906357,
+      "relative_error_finite_layer": -0.02666563696543911,
+      "version": "30 Sep 2026 - Update 1",
+      "input_script": "units lj\natom_style atomic\natom_modify map array sort 0 0.0\nboundary p p f\nregion slab block 0 1 0 1 0 1 units box\ncreate_box 1 slab\ncreate_atoms 1 random 512 88423 slab\nmass 1 0.001\npair_style zero 0.01\npair_coeff * *\nneighbor 0.05 bin\nneigh_modify delay 0 every 1 check yes\nvelocity all create 1.0 88440 mom no rot no dist gaussian\nfix motion all nve\nfix bath all langevin 1.0 1.0 0.001 88454\nfix walls all wall/reflect zlo EDGE zhi EDGE units box\ntimestep 0.00025\nthermo 100000000\nrun 0 post no\n"
+    },
+    {
+      "da": 10,
+      "seed": 41231,
+      "g": 0.9281448667758062,
+      "absorbed_events": 4382,
+      "warmup_absorbed_events": 4451,
+      "particle_count": 512,
+      "sample_count": 10000,
+      "sampling_time": 4.9999999999999485,
+      "input_D": 1,
+      "input_L": 1,
+      "kappa": 10,
+      "reactive_layer": 0.05,
+      "reaction_probability_per_sample": 0.09516258196404043,
+      "flux": 876.4000000000091,
+      "bulk_occupancy": 91.3928,
+      "bulk_density_top_band": 913.9280000000001,
+      "bulk_density_extrapolated": 944.2491483516483,
+      "density_profile": [
+        {
+          "z": 0.025,
+          "density": 92.072
+        },
+        {
+          "z": 0.07500000000000001,
+          "density": 135.184
+        },
+        {
+          "z": 0.125,
+          "density": 181.29399999999998
+        },
+        {
+          "z": 0.17500000000000002,
+          "density": 225.68
+        },
+        {
+          "z": 0.225,
+          "density": 271.63599999999997
+        },
+        {
+          "z": 0.275,
+          "density": 317.54
+        },
+        {
+          "z": 0.325,
+          "density": 362.45399999999995
+        },
+        {
+          "z": 0.375,
+          "density": 405.792
+        },
+        {
+          "z": 0.42500000000000004,
+          "density": 448.44399999999996
+        },
+        {
+          "z": 0.47500000000000003,
+          "density": 493.528
+        },
+        {
+          "z": 0.525,
+          "density": 537.914
+        },
+        {
+          "z": 0.5750000000000001,
+          "density": 577.712
+        },
+        {
+          "z": 0.625,
+          "density": 622.02
+        },
+        {
+          "z": 0.675,
+          "density": 662.9699999999999
+        },
+        {
+          "z": 0.7250000000000001,
+          "density": 706.3639999999999
+        },
+        {
+          "z": 0.775,
+          "density": 745.136
+        },
+        {
+          "z": 0.8250000000000001,
+          "density": 789.14
+        },
+        {
+          "z": 0.875,
+          "density": 837.2639999999999
+        },
+        {
+          "z": 0.925,
+          "density": 886.3219999999999
+        },
+        {
+          "z": 0.9750000000000001,
+          "density": 941.534
+        }
+      ],
+      "density_fit": {
+        "cb": 944.2491483516483,
+        "slope": 861.5751648351646,
+        "intercept": 82.67398351648364,
+        "r_squared": 0.9996851414262075,
+        "fit_z_range": [
+          0.325,
+          0.925
+        ],
+        "method": "linear regression of measured upper-slab density, extrapolated to z=1"
+      },
+      "block_event_counts": [
+        223,
+        215,
+        229,
+        217,
+        211,
+        204,
+        231,
+        216,
+        241,
+        207,
+        222,
+        218,
+        219,
+        224,
+        203,
+        209,
+        220,
+        222,
+        235,
+        216
+      ],
+      "block_sample_counts": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "analytical_robin_reference": 0.9090909090909091,
+      "analytical_finite_layer_reference": 0.9379663683335242,
+      "relative_error_robin": 0.020959353453386953,
+      "relative_error_finite_layer": -0.010471059399675187,
+      "version": "30 Sep 2026 - Update 1",
+      "input_script": "units lj\natom_style atomic\natom_modify map array sort 0 0.0\nboundary p p f\nregion slab block 0 1 0 1 0 1 units box\ncreate_box 1 slab\ncreate_atoms 1 random 512 41231 slab\nmass 1 0.001\npair_style zero 0.01\npair_coeff * *\nneighbor 0.05 bin\nneigh_modify delay 0 every 1 check yes\nvelocity all create 1.0 41248 mom no rot no dist gaussian\nfix motion all nve\nfix bath all langevin 1.0 1.0 0.001 41262\nfix walls all wall/reflect zlo EDGE zhi EDGE units box\ntimestep 0.00025\nthermo 100000000\nrun 0 post no\n"
+    },
+    {
+      "da": 10,
+      "seed": 88423,
+      "g": 0.9179143342325451,
+      "absorbed_events": 4372,
+      "warmup_absorbed_events": 4447,
+      "particle_count": 512,
+      "sample_count": 10000,
+      "sampling_time": 4.9999999999999485,
+      "input_D": 1,
+      "input_L": 1,
+      "kappa": 10,
+      "reactive_layer": 0.05,
+      "reaction_probability_per_sample": 0.09516258196404043,
+      "flux": 874.400000000009,
+      "bulk_occupancy": 90.592,
+      "bulk_density_top_band": 905.9200000000002,
+      "bulk_density_extrapolated": 952.5943406593407,
+      "density_profile": [
+        {
+          "z": 0.025,
+          "density": 91.696
+        },
+        {
+          "z": 0.07500000000000001,
+          "density": 137.59
+        },
+        {
+          "z": 0.125,
+          "density": 180.742
+        },
+        {
+          "z": 0.17500000000000002,
+          "density": 225.33
+        },
+        {
+          "z": 0.225,
+          "density": 270.92199999999997
+        },
+        {
+          "z": 0.275,
+          "density": 310.44399999999996
+        },
+        {
+          "z": 0.325,
+          "density": 354.992
+        },
+        {
+          "z": 0.375,
+          "density": 400.12199999999996
+        },
+        {
+          "z": 0.42500000000000004,
+          "density": 446.666
+        },
+        {
+          "z": 0.47500000000000003,
+          "density": 490.022
+        },
+        {
+          "z": 0.525,
+          "density": 537.1779999999999
+        },
+        {
+          "z": 0.5750000000000001,
+          "density": 578.768
+        },
+        {
+          "z": 0.625,
+          "density": 621.996
+        },
+        {
+          "z": 0.675,
+          "density": 665.206
+        },
+        {
+          "z": 0.7250000000000001,
+          "density": 715.288
+        },
+        {
+          "z": 0.775,
+          "density": 758.854
+        },
+        {
+          "z": 0.8250000000000001,
+          "density": 799.604
+        },
+        {
+          "z": 0.875,
+          "density": 842.74
+        },
+        {
+          "z": 0.925,
+          "density": 878.5039999999999
+        },
+        {
+          "z": 0.9750000000000001,
+          "density": 933.336
+        }
+      ],
+      "density_fit": {
+        "cb": 952.5943406593407,
+        "slope": 880.7767032967034,
+        "intercept": 71.81763736263724,
+        "r_squared": 0.999621348018758,
+        "fit_z_range": [
+          0.325,
+          0.925
+        ],
+        "method": "linear regression of measured upper-slab density, extrapolated to z=1"
+      },
+      "block_event_counts": [
+        241,
+        225,
+        219,
+        209,
+        216,
+        223,
+        226,
+        223,
+        224,
+        245,
+        208,
+        199,
+        227,
+        231,
+        197,
+        209,
+        209,
+        197,
+        231,
+        213
+      ],
+      "block_sample_counts": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "analytical_robin_reference": 0.9090909090909091,
+      "analytical_finite_layer_reference": 0.9379663683335242,
+      "relative_error_robin": 0.009705767655799669,
+      "relative_error_finite_layer": -0.02137820158371495,
+      "version": "30 Sep 2026 - Update 1",
+      "input_script": "units lj\natom_style atomic\natom_modify map array sort 0 0.0\nboundary p p f\nregion slab block 0 1 0 1 0 1 units box\ncreate_box 1 slab\ncreate_atoms 1 random 512 88423 slab\nmass 1 0.001\npair_style zero 0.01\npair_coeff * *\nneighbor 0.05 bin\nneigh_modify delay 0 every 1 check yes\nvelocity all create 1.0 88440 mom no rot no dist gaussian\nfix motion all nve\nfix bath all langevin 1.0 1.0 0.001 88454\nfix walls all wall/reflect zlo EDGE zhi EDGE units box\ntimestep 0.00025\nthermo 100000000\nrun 0 post no\n"
+    }
+  ],
+  "elapsed_seconds": 66.17610000002384,
+  "units": {
+    "D": 1,
+    "L": 1,
+    "k_B_T": 1,
+    "friction": 1,
+    "inertial_relaxation_time": 0.001,
+    "Da": "kappa*L/D",
+    "g": "flux/(measured_cb*D/L)"
+  },
+  "limitations": [
+    "D is an input; this kernel does not independently predict electrolyte diffusivity.",
+    "A finite reactive layer approximates the Robin boundary; finite-layer, inertia and sampling-step bias must be checked by convergence.",
+    "Bulk density is measured from the stationary particle profile, not inferred from the imposed target flux.",
+    "Seed intervals quantify Monte Carlo variation only, not model bias or experimental uncertainty.",
+    "No Ag mass fraction, paper target values or imposed species deposition ratio enter the solver."
+  ],
+  "precomputed_record": true,
+  "record_provenance": {
+    "record_format": "snag-robin-computed-record-v1",
+    "execution": "real LAMMPS WebAssembly, two random seeds for each Da",
+    "source_record_sha256": "95b0ae84568f75ae8ec430c9c0f8ec674ba5b78ddebf068cbbfd4465172de26d",
+    "worker_sha256": "651709ae2a19a33cbc0e3484a52f50b207c97a809e30c84f4173640c40f99cde",
+    "not_fresh_session": true,
+    "reference_ag_composition_supplied_to_solver": false,
+    "reference_paper_parameters_supplied_to_solver": false
+  },
+  "numerical_diagnostics": {
+    "model": "robin-slab-v1",
+    "engine": "LAMMPS (WebAssembly)",
+    "version": "30 Sep 2026 - Update 1",
+    "status": "numerical-diagnostics-only; no experimental reproduction validation",
+    "grid_file": "grid-result.json",
+    "raw_replicates_included": true,
+    "base_Da1": {
+      "da": 1,
+      "g": 0.5036015234770561,
+      "n_replicates": 2,
+      "sample_sd": 0.008100219884750941,
+      "standard_error": 0.005727720409609505,
+      "approximate_seed_t_interval_95": [
+        0.43082510795255774,
+        0.5763779390015544
+      ],
+      "analytical_robin_reference": 0.5,
+      "relative_error_robin": 0.007203046954112224,
+      "measured_flux": [
+        344.40000000000356,
+        337.6000000000035
+      ],
+      "measured_bulk_density": [
+        676.1834395604396,
+        678.083478021978
+      ],
+      "total_absorbed_events": 3410
+    },
+    "time_step_halved_Da1": {
+      "da": 1,
+      "g": 0.5088078006569816,
+      "n_replicates": 2,
+      "sample_sd": 0.014420883240161698,
+      "standard_error": 0.010197104329817767,
+      "approximate_seed_t_interval_95": [
+        0.3792433930423171,
+        0.6383722082716461
+      ],
+      "analytical_robin_reference": 0.5,
+      "relative_error_robin": 0.017615601313963225,
+      "measured_flux": [
+        351.9999999999743,
+        338.1999999999753
+      ],
+      "measured_bulk_density": [
+        678.2209505494504,
+        678.2846868131868
+      ],
+      "total_absorbed_events": 3451
+    },
+    "layer_and_inertia_refined_Da1": {
+      "da": 1,
+      "g": 0.5125980735244016,
+      "n_replicates": 2,
+      "sample_sd": 0.001414030587641626,
+      "standard_error": 0.0009998706173265923,
+      "approximate_seed_t_interval_95": [
+        0.49989371746064987,
+        0.5253024295881532
+      ],
+      "analytical_robin_reference": 0.5,
+      "relative_error_robin": 0.02519614704880313,
+      "measured_flux": [
+        350.99999999997436,
+        347.9999999999746
+      ],
+      "measured_bulk_density": [
+        683.4139505494504,
+        680.2213104395603
+      ],
+      "total_absorbed_events": 3495
+    },
+    "notes": [
+      "All g values are measured capture flux divided by measured bulk density; analytic references are comparison-only.",
+      "Base dt=.00025,a=.05,m=.001; time refinement dt=.000125,a=.05,m=.001; thin-layer refinement dt=.0000625,a=.025,m=.00025. Each keeps T_warm=T_sample=5.",
+      "Only two independent seeds are used. Seed confidence intervals do not include systematic finite-layer, inertial, time-sampling or profile-extrapolation bias.",
+      "The refinements change g_Da1 from .50360 to .50881 to .51260; no zero-bias convergence or experimental validation is claimed.",
+      "No paper composition, Ag target or deposit ratio enters the kernel."
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "imprint-jet-drain-public-model-v1",
+  "model_id": "jet-drain-v3",
+  "weights": "weights.onnx",
+  "onnx_sha256": "08e9e1ac25db1ffea3c82f63fa00ef33a500a90f3999b5423726aa4e9e82c8a7",
+  "onnx_bytes": 101105,
+  "original_onnx_sha256": "2a208f23a302c0c34abf5dbd085cfde3f9902f397671d2f9748e2a47c03f55a2",
+  "checkpoint_sha256": "9ec409c2397c5f8697833442018c080dfe4a7c4781fac3b86753c5a043f6e958",
+  "architecture": "imprint-instance-rgb-cnn-16-32-64-center-context-v2",
+  "opset": 18,
+  "input_name": "rgb",
+  "input_shape": [
+    1,
+    3,
+    96,
+    96
+  ],
+  "input_dtype": "float32",
+  "input_normalization": "uint8 RGB /255",
+  "input_layout": "NCHW",
+  "output_name": "role_logits",
+  "output_shape": [
+    1,
+    2
+  ],
+  "class_names": [
+    "Jet",
+    "Drain"
+  ],
+  "output_transform": "stable softmax over the two role logits",
+  "crop_size": 96,
+  "context_scale": 2.5,
+  "crop_contract": {
+    "coordinate_space": "EXIF-upright original source pixels",
+    "source": "original RGB only; no grayscale, overlay or label input",
+    "box": "explicit source context bbox, else square of measured geometry extent times context_scale; center+source radius only when geometry absent",
+    "rounding": "floor low, ceil high; expand to square around rounded box center; floor square origin",
+    "outside_source_fill_rgb": [
+      255,
+      255,
+      255
+    ],
+    "resize": "bilinear to96x96; pixel-center affine",
+    "channel_order": "RGB"
+  },
+  "thresholds": {
+    "confidence": 0.8,
+    "margin": 0.2
+  },
+  "unknown_semantics": "abstain; not a third logit or background class",
+  "probabilities_calibrated": false,
+  "training_policy": "verified_supervision",
+  "training_scope": "single-source-panel development resubstitution only; not independent validation",
+  "training": {
+    "sample_count": 127,
+    "class_counts": {
+      "Jet": 63,
+      "Drain": 64
+    },
+    "panel_groups": 1,
+    "optimizer_updates_this_run": 800
+  },
+  "independent_accuracy": null,
+  "requires_review": true,
+  "no_existence_or_geometry_authority": true,
+  "prediction_contract": "class suggestion only; never confirms presence, complete outer boundary, normality, area or instance labels; preserve user-confirmed classes",
+  "publication_cleaning": {
+    "removed": "all doc_string and metadata_props fields recursively",
+    "inference_graph_and_initializers_unchanged": true,
+    "original_file_unchanged": true,
+    "numeric_parity": "127 same prepared inputs; bit-identical logits; not accuracy"
+  },
+  "runtime": {
+    "name": "onnxruntime-web",
+    "tested_native_onnxruntime": "1.32.0",
+    "browser_runtime_version": "1.31.1",
+    "execution_provider": "wasm",
+    "num_threads": 1
+  }
+}

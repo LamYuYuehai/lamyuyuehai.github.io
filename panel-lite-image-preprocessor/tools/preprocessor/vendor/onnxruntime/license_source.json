@@ -1,0 +1,9 @@
+{
+  "project": "Microsoft ONNX Runtime",
+  "license": "MIT",
+  "copied_from": "official onnxruntime Python 1.32.0 package LICENSE",
+  "upstream_checked": "https://github.com/microsoft/onnxruntime/blob/main/LICENSE",
+  "sha256": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674",
+  "web_runtime_version": "1.31.1",
+  "note": "Runtime versions are recorded separately. This is the shared upstream project license, not an assertion of binary version parity."
+}

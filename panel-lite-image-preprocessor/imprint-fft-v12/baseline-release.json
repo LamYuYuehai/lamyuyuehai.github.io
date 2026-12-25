@@ -1,0 +1,16 @@
+{
+  "schema": "imprint-fft-release-v1",
+  "name": "fft 1版本",
+  "version": "1.0.0",
+  "tag": "fft-1",
+  "frozen": true,
+  "status": "frozen-validation",
+  "frozen_at": "2026-12-20",
+  "computation_snapshot": "3f8012a317a4086b07c28e45868dd24bcdece8af",
+  "model": {
+    "kind": "deterministic_fft_topology_radial",
+    "learned_weights": null
+  },
+  "default_profile": "frozen-v1",
+  "profiles": ["frozen-v1", "sensitive-v1"]
+}

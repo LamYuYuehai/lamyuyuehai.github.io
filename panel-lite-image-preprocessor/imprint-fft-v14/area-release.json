@@ -1,0 +1,17 @@
+{
+  "schema": "imprint-fft-release-v12",
+  "name": "FFT 1.2",
+  "version": "1.2.0",
+  "tag": "fft-1.2",
+  "status": "beta-validation",
+  "frozen": false,
+  "base_tag": "fft-1",
+  "base_archive_sha256": "c59b34c44f21814ed8e01a179620458b00dc938c4e6c0022525f83e0ec7f9d77",
+  "model": {
+    "kind": "deterministic_fft_topology_peak_area",
+    "learned_weights": null
+  },
+  "area_method": "radial_falling_slope_periodic_pchip",
+  "minimum_observed_rays": 8,
+  "accuracy_validated": false
+}
