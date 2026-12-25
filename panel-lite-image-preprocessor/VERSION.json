@@ -3,7 +3,7 @@
   "baseCommit": "a81b5528381bc28c670ff604344b287ae93fdd18",
   "previousCandidate": "44d4e233bfac66f0689c4c58e4a27fea830eed4a",
   "browserGDS": "gdstk 1.0.2 + Pyodide ABI 2025_0",
-  "status": "browser regression passed; awaiting public deployment verification",
+  "status": "Browser distribution with password-protected release files",
   "imagePreprocessor": {
     "version": "V2.6",
     "release": "v26-neural-candidates-20261217",
@@ -20,19 +20,22 @@
     "profiles": [
       "frozen-v1",
       "sensitive-v1"
-    ],
-    "freezeManifest": "fft-1.lock.json"
+    ]
   },
   "panelScan": {
     "version": "1.1.1",
     "versionCode": 4,
     "entry": "tools/panel-scan/",
-    "download": "tools/panel-scan/PanelScan-1.1.1.apk",
+    "download": "https://lam-panel-access.zesty-orbit-4925.chatgpt.site/download/panelscan",
     "sha256": "d02f7a4a02d39db3317c2c862fdcb243cb007d6758eb2a31f71f5a971dbdf238",
-    "guide": "tools/panel-scan/PanelScan-QuickStart.pdf",
+    "guide": "https://lam-panel-access.zesty-orbit-4925.chatgpt.site/download/guide",
     "applicationId": "cn.paneltool.scan",
     "minAndroid": "8.0",
-    "locales": ["en", "ja", "zh"]
+    "locales": [
+      "en",
+      "ja",
+      "zh"
+    ]
   },
   "snAgLab": {
     "version": "0.5.1",
@@ -40,7 +43,7 @@
     "source": "experiments/snag-md/",
     "runtime": "browser-pyodide-and-lammps-webassembly",
     "status": "reaction-transport-model-requires-calibration;snag-paper-reproduction-incomplete",
-    "download": "tools/snag-md/SnAg_Lab_0.1.zip",
+    "download": "https://lam-panel-access.zesty-orbit-4925.chatgpt.site/download/snag",
     "browserSource": "tools/snag-md/",
     "modelVersion": "0.1.0",
     "paperModel": "nakano2010-effective-robin-v1",
@@ -50,7 +53,11 @@
     "codepositionSource": "tools/snag-md/codeposition-model.js",
     "codepositionModel": "effective-codeposition-transport-v1",
     "platformFitModel": "snag-ag-plateau-fit-v1",
-    "locales": ["en", "ja", "zh"],
+    "locales": [
+      "en",
+      "ja",
+      "zh"
+    ],
     "languageInterface": "SnagI18n/plating-i18n-v2"
   },
   "imprintFFT14": {
