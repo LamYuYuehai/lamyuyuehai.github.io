@@ -26,6 +26,7 @@
     "version": "1.1.1",
     "versionCode": 4,
     "entry": "tools/panel-scan/",
+    "web": "tools/panel-scan/web.html",
     "download": "https://lam-panel-access.zesty-orbit-4925.chatgpt.site/download/panelscan",
     "sha256": "d02f7a4a02d39db3317c2c862fdcb243cb007d6758eb2a31f71f5a971dbdf238",
     "guide": "https://lam-panel-access.zesty-orbit-4925.chatgpt.site/download/guide",

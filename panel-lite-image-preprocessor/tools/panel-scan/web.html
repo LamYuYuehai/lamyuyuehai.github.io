@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#092c40">
+  <meta name="referrer" content="no-referrer">
+  <title>PanelScan Web · Tool Center</title>
+
+  <link rel="stylesheet" href="web.css?v=1">
+  <script src="words.js?v=1" defer></script>
+  <script src="web.js?v=1" defer></script>
+<link rel="stylesheet" href="../../site-navigation.css?v=03745adbfb256476c999c7c6688c7f4acbf2eac3" data-panel-navigation><link rel="icon" type="image/svg+xml" href="../assets/icons/panel-scan.svg?v=03745adbfb256476c999c7c6688c7f4acbf2eac3" data-panel-tool="panel-scan"></head>
+<body data-view="home">
+  <svg class="symbols" width="0" height="0" aria-hidden="true">
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 6.5h4L9 4h6l2 2.5h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-album" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m4 19 6-6 3 3 4-5 4 5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><path d="M7.7 10.7 15.3 6.4 M7.7 13.3l7.6 4.3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="i-start" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+  </svg>
+  <header>
+    <div class="bar wrap">
+      <a class="panel-site-home" data-panel-home data-panel-home-label href="../../" data-t="home">← Tool Center</a>
+      <img class="logo" src="lam.svg" alt="Lam Research">
+      <select id="language" aria-label="Language / 言語 / 语言">
+        <option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option>
+      </select>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="identity">
+      <img class="panel-tool-icon" src="../assets/icons/panel-scan.svg?v=03745adbfb256476c999c7c6688c7f4acbf2eac3" alt="" width="34" height="34">
+      <h1>PanelScan <span>WEB</span></h1>
+      <span id="stage" class="step" hidden></span>
+      <button id="exit" class="link compact" data-t="exit" hidden>End</button>
+    </div>
+    <div id="error" role="alert" hidden></div>
+    <noscript>PanelScan requires JavaScript. JavaScript を有効にしてください。请启用 JavaScript。</noscript>
+    <aside id="embedded" hidden>
+      <p data-t="embedded"></p>
+      <button class="compact" id="copyLink" data-t="copyLink"></button>
+      <input type="text" id="copyAddress" readonly data-label="copyLink" hidden>
+    </aside>
+    <section id="home" class="card lead">
+      <div class="illustration">
+        <canvas id="plate" width="1160" height="816" role="img" data-label="illustration"></canvas>
+        <div class="artLabel"><span class="led"></span><span data-t="sampleTag">SIMULATED PANEL</span></div>
+      </div>
+      <div class="launch">
+        <h2 data-t="title">Scan a copper panel</h2>
+        <p data-t="subtitle">Start with the entire panel. Move closer to capture detail and reduce reflections.</p>
+        <div class="actions">
+          <button class="primary" id="start"><svg><use href="#i-camera"/></svg><span data-t="start">Open camera</span></button>
+          <button id="import"><svg><use href="#i-album"/></svg><span data-t="import">Choose photos</span></button>
+        </div>
+        <button class="link" id="demo"><span data-t="demo">Try a sample scan</span><svg><use href="#i-start"/></svg></button>
+        <p class="trust"><svg><use href="#i-lock"/></svg><span data-t="privacy">Photos are processed on this device. No upload.</span></p>
+      </div>
+    </section>
+    <section id="guide" class="steps">
+      <article><b>01</b><div><h3 data-t="a1"></h3><p data-t="b1"></p></div></article>
+      <article><b>02</b><div><h3 data-t="a2"></h3><p data-t="b2"></p></div></article>
+      <article><b>03</b><div><h3 data-t="a3"></h3><p data-t="b3"></p></div></article>
+    </section>
+    <input type="file" id="files" multiple accept="image/*" hidden>
+    <input type="file" id="native" accept="image/*" capture="environment" hidden>
+    <div id="work" class="card work" hidden>
+      <div class="visual" id="visual">
+        <div id="feed" hidden>
+          <video id="video" playsinline autoplay muted disablepictureinpicture></video>
+          <div id="reticle"><i></i><i></i><i></i><i></i></div>
+          <div id="liveBadge"><span class="led"></span><span id="optics"></span></div>
+          <div id="aim" hidden><div id="arrow">↑</div><span id="direction"></span></div>
+          <canvas id="mini" hidden></canvas>
+          <div id="liveTip" hidden></div>
+        </div>
+        <div id="corners" hidden>
+          <canvas id="editor" aria-describedby="editHelp" data-label="corners" role="img"></canvas>
+          <canvas id="loupe" width="196" height="196" hidden></canvas>
+          <div id="handles"></div>
+        </div>
+        <div id="imageBox" hidden>
+          <img id="photo" data-label="photo" alt="PanelScan">
+          <img id="reference" data-label="first" alt="Overview" hidden>
+          <canvas id="coverage" role="img" data-label="map" hidden></canvas>
+          <button id="zoom" data-label="zoom" class="square"><svg><use href="#i-expand"/></svg></button>
+          <span class="flag" id="demoFlag" data-t="sampleTag" hidden></span>
+        </div>
+      </div>
+      <div id="control">
+        <section id="overview" hidden>
+          <h2 data-t="a1"></h2><p data-t="aim"></p>
+          <button class="primary wide" id="snap"><svg><use href="#i-camera"/></svg><span data-t="snap"></span></button>
+          <button class="wide" id="nativeShot" data-t="nativeShot"></button>
+        </section>
+        <section id="adjust" hidden>
+          <h2 data-t="confirm"></h2>
+          <p id="editHelp" data-t="editHelp"></p>
+          <p class="caption"><span id="detected"></span><span id="pixels"></span></p>
+          <div class="row">
+            <button class="compact" id="rotate" data-t="rotate"></button>
+            <button class="compact" id="whole" data-t="whole"></button>
+            <button class="compact" id="reset" data-t="reset"></button>
+          </div>
+          <details id="size">
+            <summary data-t="dimensions"></summary>
+            <div class="measure">
+              <label><span data-t="width"></span><input id="width" type="number" inputmode="decimal" min=".01" step="any" placeholder="612"></label>
+              <span>×</span>
+              <label><span data-t="height"></span><input id="height" type="number" inputmode="decimal" min=".01" step="any" placeholder="512"></label>
+            </div>
+            <p class="muted" data-t="autoAspect"></p>
+          </details>
+          <button class="primary wide" id="accept"><span data-t="accept"></span><svg><use href="#i-start"/></svg></button>
+          <button class="link" id="retake" data-t="retake"></button>
+        </section>
+        <section id="capture" hidden>
+          <h2 id="scanTitle"></h2>
+          <p id="hint"></p>
+          <div class="stats">
+            <div><strong id="count">1</strong><span data-t="count"></span></div>
+            <div><strong id="multi">0%</strong><span data-t="multi"></span></div>
+            <div><strong id="detail">0%</strong><span data-t="detail"></span></div>
+          </div>
+          <div class="legend"><span data-t="unseen"></span><span data-t="single"></span><span data-t="overlap"></span><span data-t="close"></span></div>
+          <div id="tracking" hidden>
+            <div class="row">
+              <button id="pause" data-t="pause"></button>
+              <button id="extra"><svg><use href="#i-target"/></svg><span data-t="extra"></span></button>
+            </div>
+            <div class="toggle"><label><input type="checkbox" id="automatic" checked><span data-t="automatic"></span></label><button id="undoLive" class="link" data-t="undo"></button></div>
+          </div>
+          <div id="still" hidden>
+            <div class="row">
+              <button id="add" data-t="add"></button>
+              <button id="resume" data-t="resume"></button>
+            </div>
+            <div class="toggle"><button class="link" id="mapToggle" data-t="map"></button><button class="link" id="undo" data-t="undo"></button></div>
+          </div>
+          <button class="primary wide" id="review"><span data-t="finish"></span><svg><use href="#i-start"/></svg></button>
+          <p class="muted" id="skips" hidden></p>
+        </section>
+        <section id="result" hidden>
+          <h2 data-t="result"></h2>
+          <div class="row tabs">
+            <button data-tab="photo" data-t="combined" aria-pressed="true"></button>
+            <button data-tab="reference" data-t="first"></button>
+            <button data-tab="coverage" data-t="map"></button>
+          </div>
+          <p id="quality"></p>
+          <div id="fileInfo"></div>
+          <button id="save" class="primary wide"><svg><use href="#i-download"/></svg><span data-t="save"></span></button>
+          <div class="row" id="saveActions">
+            <button id="share"><svg><use href="#i-share"/></svg><span data-t="share"></span></button>
+            <a class="button" id="download" download><span data-t="download"></span></a>
+          </div>
+          <p id="saveNote" role="status"></p>
+          <p id="albumHint" class="muted"></p>
+          <details id="archive">
+            <summary><span data-t="archive"></span> <small id="nativeSize"></small></summary>
+            <p class="muted" data-t="pngHint"></p>
+            <button id="png" class="wide" data-t="png"></button>
+            <button id="tiles" class="wide" data-t="tiles"></button>
+            <p class="muted" id="tilesHint" data-t="tilesHint"></p>
+            <a class="button wide" id="export" download hidden></a>
+          </details>
+          <div class="row end">
+            <button class="link" id="more" data-t="more"></button>
+            <button class="link" id="again" data-t="again"></button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div id="busy" role="status" hidden>
+      <div class="waiting">
+        <div class="spinner"></div>
+        <b id="progressText"></b>
+        <progress id="progress" max="1"></progress>
+        <button id="cancel" class="link" data-t="cancel"></button>
+      </div>
+    </div>
+    <dialog id="viewer">
+      <div class="row"><button id="scale" data-t="zoom"></button><button id="close" data-t="closeViewer"></button></div>
+      <div id="scroll"><img id="inspect" alt="PanelScan"></div>
+    </dialog>
+    <dialog id="discard">
+      <h2 data-t="discard"></h2>
+      <p data-t="discardHint"></p>
+      <div class="row">
+        <button id="keep" data-t="keep"></button>
+        <button id="discardYes" class="primary" data-t="again"></button>
+      </div>
+    </dialog>
+    <footer>
+      <span>PanelScan Web · 1.0</span>
+      <a href="./" id="apk" data-t="android">Android app</a>
+      <a href="vendor/LICENSE-OpenCV.txt" target="_blank" rel="noopener">OpenCV 4.12</a>
+    </footer>
+  </main>
+<script defer src="../../site-navigation.js?v=03745adbfb256476c999c7c6688c7f4acbf2eac3" data-panel-navigation></script></body>
+</html>
