@@ -1,0 +1,82 @@
+/* Multi-sensor mode shares the toolbar, spacing and navigation of the field monitor. */
+.jMode{display:flex;align-items:center;background:#e2ebf4;border:1px solid #d4e2ee;padding:4px;margin:0 0 16px;gap:4px;border-radius:11px;width:min(400px,100%)}
+.jMode button{flex:1;color:#416079;min-height:38px;padding:7px;gap:6px;border-radius:8px;font-size:14px}
+.jMode .icon{width:17px;height:17px;flex:none}
+.jMode button[aria-pressed=true]{background:#fff;color:#005b95;box-shadow:0 1px 5px #0b2c4515;font-weight:680}
+.jPanel{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(345px,1fr);gap:var(--gap);align-items:start;margin-top:16px}
+.jPrimary,.jAside{display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr);min-width:0}
+.jWaiting .jPill i{background:#b9c9da;box-shadow:0 0 0 4px #b9c9da22}
+.jWaiting .jIntro .sub{font-size:14px;line-height:1.65}
+.jPanel .card{gap:14px;overflow-wrap:anywhere}
+.jPanel .row,.jFile .row{flex-wrap:wrap;gap:7px}
+.jHero{color:white;background:radial-gradient(ellipse at 0% 52%,#104868 0,transparent 70%),linear-gradient(123deg,#0b2846,#0b3655);border-radius:16px;padding:22px 26px 17px;box-shadow:0 5px 11px #0c304611;font-variant-numeric:tabular-nums;min-width:0}
+.jHero .row{align-items:center}.jHero .row small{font-size:13px;color:#d2e8fa;letter-spacing:.2px}
+.jPill{display:inline-flex;gap:7px;align-items:center;font-size:13px;font-weight:600;letter-spacing:.25px;color:#8ae8e4}
+.jPill i{width:8px;height:8px;background:#5cdbd6;border-radius:50%;box-shadow:0 0 0 4px #78e8df15}
+.jLead{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:8px;padding:22px 0 19px}
+.jLead>div:last-child{text-align:right}
+.jHero strong,.jHero small,.jLead span,.jValues span,.jStatsBar small,.jStatsBar b,.jCounts b,.jEvidence strong,.jEvidence small{display:block}
+.jLead span,.jValues span,.jHero small{font-size:13px;color:#bdd8eb}
+.jLead strong{font-size:32px;font-weight:620;line-height:1.3;padding-top:4px}
+.jLead small{font-size:11px;overflow-wrap:anywhere}
+.jLead #jAngle{color:#79e6df;font-size:clamp(32px,5.3vw,52px);letter-spacing:-.8px;line-height:1.2}
+.jValues,.jEvidence,.jAxes,.jCounts,.jExports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.jValues{padding:14px 0;border-block:1px solid #a4cde13b}
+.jValues>div{display:flex;flex-direction:column;min-width:0}.jValues>div+div{padding-left:14px;border-left:1px solid #a4cde13b}
+.jValues span{overflow-wrap:anywhere;margin-bottom:4px;line-height:1.35}.jValues strong{font-size:22px;font-weight:600;margin-top:auto;overflow-wrap:anywhere;line-height:1.4}.jValues small{font-size:12px}
+.jFooter,.jCompareResult,.jCompareRow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.jFooter{font-size:13px;padding-top:13px;color:#d4edff}.jFooter span:first-child{flex:1;line-height:1.55}
+.jGraph canvas{display:block;width:100%;height:320px}
+.jGraph #jCursor,#jLatest{color:var(--blue);background:#ecf6fc;border-radius:7px;padding:8px 10px;font-weight:560}
+.jMag h2{font-size:16px}.jAxes{color:var(--ink);font-size:13px}.jAxes b{font-size:15px;color:var(--navy);overflow-wrap:anywhere}
+.jPlace,.jDetail p{font-size:14px;line-height:1.65}
+.jOptions,.jStatsBar{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px}
+.jOptions label,.jStatsBar label{justify-content:flex-end}
+.jStatsBar>div{background:#f0f6fb;border-radius:9px;padding:10px 14px;align-self:end}
+.jStatsBar small,.jEvidence small,.jFile small,.jStamp{color:var(--ink);font-size:12px}
+.jStatsBar b{color:var(--blue);font-size:19px}
+.jActions .main{min-height:48px}.jActions #jReady{display:grid;gap:10px}
+#jGuide{font-size:13px;line-height:1.6;color:#2b5a71;padding:9px 11px;background:#eff7fb;border-left:3px solid #3a87b0;border-radius:5px}
+.jActions #jMatch:empty{display:none}.jActions #jMatch .dirMatch{margin:0}
+.jRules{border-top:1px solid var(--edge);padding-top:12px;line-height:1.55}
+.jRules summary{color:var(--blue);font-size:14px;font-weight:600;cursor:pointer}
+.jRules p{margin-top:9px}.jIntro{padding:16px var(--pad)}
+.jExports button{padding:8px 4px;min-width:0;gap:6px;color:var(--blue)}
+.jExports .icon{width:17px}
+.j-candidate{--tone:#066e66;--paper:#e5f6f3}.j-motion{--tone:#935213;--paper:#fff3df}.j-unknown{--tone:#4f6276;--paper:#edf2f7}
+.jCounts>div{padding:9px 10px;background:var(--paper);color:var(--tone);border-radius:9px;display:flex;flex-direction:column}
+.jCounts span{font-size:12px;line-height:1.3;font-weight:560;margin-bottom:5px}.jCounts b{margin-top:auto;font-size:23px;line-height:1.2}
+.jList{display:grid;gap:6px}.jEvent{border:1px solid var(--edge);background:white;min-width:0;justify-content:space-between;border-radius:8px;padding:8px;line-height:1.3;text-align:left}
+.jEvent[aria-pressed=true]{border-color:var(--tone);box-shadow:inset 3px 0 var(--tone)}
+.jEvent span{font-size:12px;color:var(--tone);background:var(--paper);padding:4px 7px;border-radius:5px}
+.jEvent b{font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
+.jDetail{padding:12px 13px;border-radius:9px;background:var(--paper);color:var(--tone)}
+.jDetail .row span{font-size:12px}.jDetail p{font-size:13px;margin:5px 0 11px}
+.jEvidence{border-top:1px solid #47657527;padding-top:9px}
+.jEvidence strong{font-size:13px;line-height:1.5;margin-top:3px;color:#163b57}
+.jTable{max-width:100%;overflow:auto}.jTable table{width:100%;font-size:12px;table-layout:auto;min-width:0}
+.jTable td,.jTable th{font-size:12px;white-space:normal;padding:7px 4px}
+.jTable td:not(:first-child),.jTable th:not(:first-child){text-align:right;white-space:nowrap}
+.jFile{display:grid;gap:5px;border-top:1px solid var(--edge);padding-top:12px}.jFile .row{margin-top:3px}
+.jFile .jStamp{font-size:14px;color:var(--navy);font-weight:620}.jFile button{min-height:36px}
+.jCompareResult{color:#0d6864;background:#e9f7f5;border-radius:7px;padding:9px 12px}
+.jCompareRow{font-size:13px;font-variant-numeric:tabular-nums;border-top:1px solid var(--edge);padding-top:8px}
+@media(max-width:850px){
+ .jPanel{display:flex;flex-direction:column;align-items:stretch;gap:var(--gap)}
+ .jWaiting .pairCard{order:0}
+ .jPrimary,.jAside{display:contents}.jHero{order:1}.jActions{order:2}.jGraph,.jIntro{order:3}.jResults{order:4}.jCompare{order:5}.jMag{order:6}
+ .jMode{width:100%;margin:0 0 12px}
+ .jPanel{margin-top:12px}.jPanel .card{padding:16px;gap:12px}
+ .jHero{padding:16px 18px 14px}.jLead{padding:15px 0 13px}
+ .jLead #jAngle{font-size:clamp(30px,9.25vw,46px)}.jLead strong{font-size:24px}
+ .jPill{font-size:12px}.jHero .row small{font-size:12px}
+ .jValues{padding:11px 0}.jValues>div+div{padding-left:9px}.jValues span,.jLead span{font-size:12px}
+ .jValues strong{font-size:19px}.jFooter{font-size:12px;padding-top:11px}
+ .jGraph canvas{height:282px}
+}
+@media(max-width:390px){
+ .jMode button{font-size:13px;padding:6px 4px}.jHero{padding-inline:14px}.jLead small{font-size:10px}
+ .jValues,.jCounts,.jEvidence,.jExports{gap:5px}.jCounts>div{padding:8px 7px}.jValues strong{font-size:17px}
+ .jValues>div+div{padding-left:6px}.jExports button{font-size:13px}
+ .jOptions select{padding-left:5px}.jEvent b{font-size:12px}
+}

@@ -23,9 +23,10 @@
     ]
   },
   "magneticField": {
-    "version": "1.4.2",
+    "version": "1.5.0",
     "localCheck": "tools/magnetic-field/go.html?local=1",
     "pairing": "tools/magnetic-field/go.html?sync=1&dir=1",
+    "jointAnalysis": "tools/magnetic-field/go.html?sync=1&dir=1&joint=2",
     "sharedQr": [
       "Android",
       "iPhone"
