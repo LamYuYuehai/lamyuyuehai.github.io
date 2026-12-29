@@ -23,7 +23,8 @@
     ]
   },
   "magneticField": {
-    "version": "1.2.0",
+    "version": "1.3.0",
+    "localCheck": "tools/magnetic-field/check.html?access=13",
     "entry": "tools/magnetic-field/",
     "locales": [
       "en",

@@ -9,14 +9,15 @@
   <title>Panel Lite · Sensor Check</title>
   <link rel="stylesheet" href="check.css">
   <script defer src="signals.js"></script>
+  <script defer src="access.js"></script>
   <script defer src="orientation.js"></script>
   <script defer src="vendor/qrcode.js"></script>
   <script defer src="check.js"></script>
-<link rel="stylesheet" href="../../site-navigation.css?v=5c10aaba64b76e7169c9158442bcc729e0323f2f" data-panel-navigation><link rel="icon" type="image/svg+xml" href="../assets/icons/magnetic-field.svg?v=5c10aaba64b76e7169c9158442bcc729e0323f2f" data-panel-tool="magnetic-field"></head>
+<link rel="stylesheet" href="../../site-navigation.css?v=98cadae2cb2b801c38535d4baba365168eebcc94" data-panel-navigation><link rel="icon" type="image/svg+xml" href="../assets/icons/magnetic-field.svg?v=98cadae2cb2b801c38535d4baba365168eebcc94" data-panel-tool="magnetic-field"></head>
 <body>
 <header><div class="wrap bar">
   <a class="panel-site-home" data-panel-home href="../../" aria-label="Panel Lite"><img class="panel-tool-icon" src="magnet.svg" width="36" height="36" alt=""></a>
-  <div class="brand">Panel Lite<small>Sensor Check · V1.2</small></div>
+  <div class="brand">Panel Lite<small>Sensor Check · V1.3</small></div>
   <select id="language" aria-label="Language"><option value="zh">中文</option><option value="ja">日本語</option><option value="en">English</option></select>
 </div></header>
 <main class="wrap">
@@ -34,11 +35,29 @@
       <div class="col" id="phone" hidden>
         <section class="instrument">
           <div class="row"><b id="pl"></b><span id="magState"></span></div>
-          <div class="field"><div><small data-i="total"></small><div><strong id="mag">—</strong> μT</div></div>
+          <div class="field"><div><small id="totalLabel" data-i="total"></small><div><strong id="mag">—</strong> μT</div></div>
             <svg viewBox="0 0 120 92" width="108" height="83" aria-hidden="true"><path d="M10 59L53 29 109 51 66 81Z" fill="#15446b" stroke="#82c3f0" stroke-width="2"/><path d="M10 59V65L66 87 109 57V51" fill="none" stroke="#628db2"/><g stroke-width="2.5"><path d="M59 55L104 72m-8 1 8-1-4-6" stroke="#ffb77b"/><path d="M59 55L99 25m-8 0 8 0-2 7" stroke="#6fe2d0"/><path d="M59 55V14m-5 7 5-7 5 7" stroke="#c8a7f7"/></g><circle cx="59" cy="55" r="3.6" fill="white"/><g font-size="12" font-weight="bold"><text x="108" y="79" fill="#ffb77b">X</text><text x="103" y="25" fill="#6fe2d0">Y</text><text x="55" y="11" fill="#c8a7f7">Z</text></g></svg>
           </div>
           <div class="axes"><span>X <b id="x">—</b></span><span>Y <b id="y">—</b></span><span>Z <b id="z">—</b></span></div>
           <p id="rawNote" role="status"></p>
+        </section>
+        <section class="box" id="access">
+          <div class="row"><h2 data-i="fieldAccess"></h2><span id="accessCode"></span></div>
+          <p id="accessNote" role="status"></p>
+          <button type="button" class="primary" id="requestField"></button>
+          <button type="button" class="aux" id="rawSwitch" hidden></button>
+          <details id="accessDetails"><summary data-i="diag"></summary>
+            <dl id="accessData">
+              <dt>Magnetometer</dt><dd id="apiStd"></dd>
+              <dt>UncalibratedMagnetometer</dt><dd id="apiRaw"></dd>
+              <dt data-i="sitePermission"></dt><dd id="siteState"></dd>
+              <dt data-i="scopePolicy"></dt><dd id="policyState"></dd>
+              <dt data-i="startCall"></dt><dd id="startState"></dd>
+              <dt data-i="candidate"></dt><dd id="fieldCounts"></dd>
+            </dl>
+            <code id="accessText" dir="ltr"></code>
+            <small data-i="privateCode"></small>
+          </details>
         </section>
         <section class="box" id="meters">
           <div class="row"><h2 data-i="motion"></h2><small data-i="rate"></small></div>
@@ -70,8 +89,8 @@
       <section class="box guide"><h2 data-i="about"></h2><p data-i="scope"></p><p data-i="privacy"></p><p id="verified" hidden data-i="verified"></p></section>
     </div>
   </div>
-  <footer>Panel Lite · Magnetic Field Monitor V1.2</footer>
+  <footer>Panel Lite · Magnetic Field Monitor V1.3</footer>
 </main>
 <div id="toast" role="status" hidden></div>
-<script defer src="../../site-navigation.js?v=5c10aaba64b76e7169c9158442bcc729e0323f2f" data-panel-navigation></script></body>
+<script defer src="../../site-navigation.js?v=98cadae2cb2b801c38535d4baba365168eebcc94" data-panel-navigation></script></body>
 </html>
