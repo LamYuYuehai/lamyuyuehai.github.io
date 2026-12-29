@@ -252,3 +252,12 @@ body:has(dialog[open] #dualQr) #qr{visibility:hidden}
  .dualList>div{grid-template-columns:auto auto;justify-content:space-between}
  .dualList b{text-align:right}
 }
+
+.dirMessage{display:flex;gap:9px;align-items:flex-start}
+.dirMessage #headingDiagnostic{flex:none;color:#075985;background:#e8f4fc;border-radius:6px;line-height:1.6;font-weight:700;font-size:13px;padding:2px 7px}
+.dirMessage .dirStatus{font-size:15px;line-height:1.6;color:#123653}
+.dirSolo{padding:10px 12px;border-radius:8px;background:#eff4fa;color:#3b5872;font-size:14px;line-height:1.55}
+.dirRaw .checkLink{display:inline-block;margin-top:12px}
+.dirRaw details summary{cursor:pointer}
+.dirCard #dirGrant button{min-height:48px}
+#dirControls .row{gap:10px}

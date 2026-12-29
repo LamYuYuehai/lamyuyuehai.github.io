@@ -42,3 +42,31 @@ footer{text-align:center;font-size:12px;color:#597087;padding:24px 0 36px}
 #access .primary{width:100%}
 #totalLabel{overflow-wrap:anywhere}
 @media(max-width:359px){#accessData, #accessCode{font-size:12px}#accessText{font-size:11px}.field strong{font-size:31px}}
+
+/* Keep the available test and the return path above field diagnostics. */
+.focus{display:block;padding:0;overflow:hidden}
+.focus .compass{border-radius:0;background:linear-gradient(115deg,#0b2849 0%,#0e3e63 100%);padding:18px 20px 13px}
+.compass .field{margin:7px 0 10px;gap:4px}
+.compass .field svg{width:88px;height:88px}
+.compass strong{font-size:43px;font-weight:650;letter-spacing:-1px}
+.compass .row{line-height:1.35}
+#directionState{font-weight:650;overflow-wrap:anywhere}
+.compass .fieldResult{display:flex;align-items:center;justify-content:space-between;gap:5px 12px;flex-wrap:wrap;border-top:1px solid #ffffff32;padding-top:11px;font-size:13px;color:#d3e4f3}
+#fieldSummary{font-weight:600;color:#fae0aa}
+#headingActions{display:grid;gap:12px;padding:15px 18px 17px}
+#headingActions .note{font-size:15px;background:none;padding:0;color:#184568}
+#headingActions #request{min-height:49px;font-size:16px}
+.route{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:9px 12px;gap:9px;border-radius:9px;font-size:14px;line-height:1.4;color:#005f9c;background:#e9f4fc;text-decoration:none;font-weight:650}
+.route:after{content:'→';font-size:18px;line-height:1}
+.route:focus-visible{outline:3px solid #58b0f4}
+.localChip{font-size:13px;color:#526c83;font-weight:600}
+#connectionNote{line-height:1.56}
+#phone[data-no-xyz] #fieldCard{padding:14px 16px}
+#phone[data-no-xyz] #fieldCard .field{margin:5px 0}
+#phone[data-no-xyz] #fieldCard svg{display:none}
+#phone[data-no-xyz] #fieldCard .field>div{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#phone[data-no-xyz] #fieldCard .field strong{font-size:21px}
+#accessDetails .aux{width:100%;margin-top:9px}
+#phone[data-no-xyz] #magState{color:#ffde96}
+#headingHint{overflow-wrap:anywhere}
+@media(max-width:359px){.focus .compass{padding:15px 14px 12px}.compass .field svg{width:75px;height:75px}.compass strong{font-size:36px}#headingActions{padding:12px 14px}.compass .fieldResult,.localChip{font-size:12px}}

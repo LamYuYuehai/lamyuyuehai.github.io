@@ -7,17 +7,17 @@
   <meta name="theme-color" content="#102b48">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; worker-src 'self'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Panel Lite · Sensor Check</title>
-  <link rel="stylesheet" href="check.css">
+  <link rel="stylesheet" href="check.css?v=141">
   <script defer src="signals.js"></script>
-  <script defer src="access.js"></script>
-  <script defer src="orientation.js"></script>
+  <script defer src="access.js?v=141"></script>
+  <script defer src="orientation.js?v=141"></script>
   <script defer src="vendor/qrcode.js"></script>
-  <script defer src="check.js"></script>
-<link rel="stylesheet" href="../../site-navigation.css?v=b5ad8b920581733435558d0b425b25b16418bb3e" data-panel-navigation><link rel="icon" type="image/svg+xml" href="../assets/icons/magnetic-field.svg?v=b5ad8b920581733435558d0b425b25b16418bb3e" data-panel-tool="magnetic-field"></head>
+  <script defer src="check.js?v=141"></script>
+<link rel="stylesheet" href="../../site-navigation.css?v=3e603210df9d04f2d484a68dc7e4756c9c17fd48" data-panel-navigation><link rel="icon" type="image/svg+xml" href="../assets/icons/magnetic-field.svg?v=3e603210df9d04f2d484a68dc7e4756c9c17fd48" data-panel-tool="magnetic-field"></head>
 <body>
 <header><div class="wrap bar">
   <a class="panel-site-home" data-panel-home href="../../" aria-label="Panel Lite"><img class="panel-tool-icon" src="magnet.svg" width="36" height="36" alt=""></a>
-  <div class="brand">Panel Lite<small>Sensor Check · V1.4</small></div>
+  <div class="brand">Panel Lite<small>Sensor Check · V1.4.1</small></div>
   <select id="language" aria-label="Language"><option value="zh">中文</option><option value="ja">日本語</option><option value="en">English</option></select>
 </div></header>
 <main class="wrap">
@@ -30,10 +30,35 @@
         <div id="qrArea"><canvas id="qr" width="360" height="360" role="img" aria-label="QR"></canvas></div>
         <label><b data-i="station"></b><select id="slot"></select></label>
         <p class="muted" data-i="separate"></p>
+        <a class="route" href="go.html?sync=1&amp;dir=1" data-i="startPair"></a>
       </section>
       <section class="box" id="other" hidden><h2 data-i="android"></h2></section>
       <div class="col" id="phone" hidden>
-        <section class="instrument">
+        <section class="box focus" id="headingCheck" hidden>
+          <div class="instrument compass">
+            <div class="row"><b id="headingStation"></b><span id="directionState"></span></div>
+            <div class="field">
+              <div><small data-i="heading"></small><div><strong id="headingAngle">—</strong> °</div></div>
+              <svg viewBox="0 0 112 112" width="98" height="98" aria-hidden="true">
+                <circle cx="56" cy="56" r="42" fill="#123c60" stroke="#6999bd"/>
+                <circle cx="56" cy="56" r="38" fill="none" stroke="#8ebcd8" stroke-width="4" stroke-dasharray="1 8.948"/>
+                <g fill="#d7e8f5" font-size="11" font-weight="650" text-anchor="middle">
+                  <text x="56" y="11">N</text><text x="105" y="60">E</text><text x="56" y="110">S</text><text x="7" y="60">W</text>
+                </g>
+                <g id="pointer" visibility="hidden"><path fill="#51e4cf" d="M56 25l8 31H48Z"/><path fill="#7cabc9" d="M56 87l8-31H48Z"/></g>
+                <circle cx="56" cy="56" r="3" fill="white"/>
+              </svg>
+            </div>
+            <div class="fieldResult"><span data-i="field"></span><b id="fieldSummary"></b></div>
+          </div>
+          <div id="headingActions"></div>
+        </section>
+        <section class="box" id="connection">
+          <div class="row"><h2 data-i="computer"></h2><span class="localChip" data-i="notSharing"></span></div>
+          <p id="connectionNote" data-i="scanForPair"></p>
+          <a class="route" id="backPair" href="./?sync=1&amp;dir=1" data-i="launchMonitor"></a>
+        </section>
+        <section class="instrument" id="fieldCard">
           <div class="row"><b id="pl"></b><span id="magState"></span></div>
           <div class="field"><div><small id="totalLabel" data-i="total"></small><div><strong id="mag">—</strong> μT</div></div>
             <svg viewBox="0 0 120 92" width="108" height="83" aria-hidden="true"><path d="M10 59L53 29 109 51 66 81Z" fill="#15446b" stroke="#82c3f0" stroke-width="2"/><path d="M10 59V65L66 87 109 57V51" fill="none" stroke="#628db2"/><g stroke-width="2.5"><path d="M59 55L104 72m-8 1 8-1-4-6" stroke="#ffb77b"/><path d="M59 55L99 25m-8 0 8 0-2 7" stroke="#6fe2d0"/><path d="M59 55V14m-5 7 5-7 5 7" stroke="#c8a7f7"/></g><circle cx="59" cy="55" r="3.6" fill="white"/><g font-size="12" font-weight="bold"><text x="108" y="79" fill="#ffb77b">X</text><text x="103" y="25" fill="#6fe2d0">Y</text><text x="55" y="11" fill="#c8a7f7">Z</text></g></svg>
@@ -65,7 +90,7 @@
           <p class="note" id="headingHint"></p>
           <button type="button" id="request" class="aux" data-i="permission" hidden></button>
         </section>
-        <section class="box controls">
+        <section class="box controls" id="controls">
           <p data-i="how"></p>
           <div class="row"><select id="seconds" aria-label="s"></select><button id="start" class="primary" data-i="start"></button></div>
           <progress id="progress" max="1" value="0" hidden></progress><p id="running" role="status"></p>
@@ -89,8 +114,8 @@
       <section class="box guide"><h2 data-i="about"></h2><p data-i="scope"></p><p data-i="privacy"></p><p id="verified" hidden data-i="verified"></p></section>
     </div>
   </div>
-  <footer>Panel Lite · Magnetic Field Monitor V1.4</footer>
+  <footer>Panel Lite · Magnetic Field Monitor V1.4.1</footer>
 </main>
 <div id="toast" role="status" hidden></div>
-<script defer src="../../site-navigation.js?v=b5ad8b920581733435558d0b425b25b16418bb3e" data-panel-navigation></script></body>
+<script defer src="../../site-navigation.js?v=3e603210df9d04f2d484a68dc7e4756c9c17fd48" data-panel-navigation></script></body>
 </html>
