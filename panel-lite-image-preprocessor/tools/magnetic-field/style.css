@@ -102,11 +102,99 @@ footer{padding:20px 0 26px;font-size:12px}footer span:last-child{white-space:now
 .mast #head{flex:1;min-width:0}
 .mast .panel-site-home{padding:0;border:0;width:34px;height:40px;display:grid;place-items:center;color:var(--blue);flex:none}
 .mast .panel-site-home:hover{background:var(--light)}
-.manual-axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.manual-axes input{font-size:16px}
 #entry .warn:empty{display:none}
 #entry [type=datetime-local]{max-width:100%;box-sizing:border-box}
-.manual-badge{color:#a5f6e9}
 @media(max-width:1080px){.mast{gap:5px}.mast .panel-site-home{width:27px}.mast nav button{font-size:12px}}
 @media(max-width:420px){.mast{gap:3px}.mast .panel-site-home{width:25px}.mast .brand{gap:5px}.mast nav button{font-size:11px}}
 @media(max-width:369px){.mast .brand img{display:none}.mast .brand small{font-size:9px}}
+
+/* The desktop and the handset share the same instrument panel and charts. */
+.deskTitle,.deskTitle>div,.phoneTitle,.match,.status-pill,.quickStats,.pairBottom{display:flex;align-items:center;gap:12px}
+.deskTitle,.phoneTitle,.quickStats,.pairBottom{justify-content:space-between}
+.deskTitle,.phoneTitle{margin:19px 0}
+h1{font-size:21px;line-height:1.35;letter-spacing:-.35px}
+.tiny,.phoneTitle span{font-size:12px;color:var(--ink);font-weight:500}
+.tiny:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 6px 1px 0;background:#09877b}
+.stationRail{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin-bottom:var(--gap)}
+.stationTab{display:grid;justify-items:start;justify-content:start;gap:3px;padding:10px 14px;min-width:0;background:white;border:1px solid var(--edge);text-align:left}
+.stationTab strong,.meter h2,.phoneTitle h1,.pairCard h2{display:flex;align-items:center;gap:9px}
+.stationTab strong:before,.meter h2:before,.phoneTitle h1:before,.pairCard h2:before{content:"";width:5px;height:1.1em;border-radius:3px;background:var(--tint)}
+.stationTab.chosen{box-shadow:inset 0 0 0 1px var(--tint);border-color:var(--tint)}
+.stationTab small{font-size:12px;font-weight:500;color:var(--ink);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status-pill{display:inline-flex;gap:7px;padding:5px 10px;background:#edf5fc;color:#265d84;font-weight:600;font-size:12px;border-radius:6px;line-height:1.5;max-width:70%;overflow-wrap:anywhere}
+.status-pill i{display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;flex:none}
+.status-pill.trouble,.pairedBox.trouble,.syncPanel.trouble{background:#fff4e9;color:#96420d}
+.status-pill.working,.pairedBox.working,.syncPanel.working{background:#e4f7f4;color:#006c64}
+.stationTab small.working{color:#00766c}.stationTab small.trouble{color:#a84614}
+.pairCard{gap:14px;padding:20px 24px;min-height:480px}
+.pairCard>.row:first-child{border-bottom:1px solid #e4ebf1;padding-bottom:13px}
+.pairCard h2{flex-shrink:0}
+.qrBody,.pairedBox{text-align:center}.qrBody h3{font-size:16px}
+#qr{display:block;width:min(100%,268px);height:auto;aspect-ratio:1;margin:6px auto 8px;border-radius:11px;border:1px solid var(--edge);image-rendering:pixelated}
+.match{justify-content:center;color:var(--ink);font-size:13px;gap:9px}
+.match strong,.syncPanel strong{display:inline-block;letter-spacing:2px;font-size:15px;font-family:Consolas,monospace;color:var(--navy);font-weight:700}
+#ttl{color:var(--blue);font-variant-numeric:tabular-nums}
+.steps{display:grid;gap:9px;color:#2a4964;font-size:14px}
+.steps>div{display:flex;gap:10px;align-items:flex-start}
+.steps i{font:600 12px/22px "Segoe UI",sans-serif;background:var(--light);color:var(--blue);width:22px;text-align:center;border-radius:50%;flex-shrink:0}
+.pairBottom{margin-top:auto;border-top:1px solid #e4ebf1;padding-top:10px;flex-wrap:wrap}
+.pairedBox{border-radius:11px;display:grid;justify-items:center;align-content:center;gap:12px;background:#f1f7fc;color:#225a80;padding:24px 17px;min-height:213px}
+.pairedBox>.icon{width:46px;height:46px;stroke-width:1.5}
+.pairedBox p{font-size:14px;line-height:1.7}.pairedBox progress{max-width:100%;accent-color:var(--blue)}
+.overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:var(--gap)}
+.meter{border-top:4px solid var(--tint)}.meter h2{flex:none}
+.tile-read{color:var(--ink)}.tile-read strong{font-size:40px;color:var(--navy);font-weight:650;letter-spacing:-1px;overflow-wrap:anywhere}
+.tile-axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:14px;color:var(--ink);background:#f1f6fa;border-radius:7px;padding:10px 12px;gap:6px}
+.tile-axes b{color:var(--navy);overflow-wrap:anywhere}.guideNote{margin-top:16px}
+.syncPanel{display:grid;gap:10px;padding:14px;background:#edf6ff;border-radius:9px;font-size:14px}
+#phoneSync:empty{display:none}.quickStats{color:#006860;font-weight:550;font-size:14px;flex-wrap:wrap;gap:7px}
+.quickStats b{font-size:17px}.quickStats small{font-size:13px}
+#phoneButtons{display:grid;gap:12px}
+.phoneLayout #phoneButtons .main{min-height:48px}
+.phoneLayout label:has(#autoTime){flex-direction:row;align-items:center;justify-content:space-between}
+#autoTime{width:auto;max-width:60%;min-height:36px;font-size:14px}
+@media(min-width:781px){.deskLayout .controls,.deskLayout .pairCard{height:100%}.deskLayout .pairedBox{flex:1}.deskLayout .graph canvas{height:211px}}
+@media(max-width:780px){
+ .deskTitle{flex-wrap:wrap;gap:10px;margin:15px 0}.deskTitle .tiny{display:none}.deskTitle>div{gap:6px}
+ .deskTitle h1,.phoneTitle h1{font-size:18px}.deskTitle button{padding:7px 10px;min-height:38px}
+ .deskLayout .controls>.card.pairCard{order:0;margin-bottom:var(--gap)}.pairCard{min-height:auto}
+ .stationRail{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+ .phoneTitle{margin:13px 2px}.phoneLayout .controls>.card.sensor{order:2}
+ .phoneLayout .controls>.card.recipe{order:3}.phoneLayout .trace{order:4}
+ .phoneLayout .sensor .row{flex-wrap:wrap}
+}
+@media(max-width:450px){
+ .phoneTitle{margin-block:10px}
+ .phoneLayout .sensor .actions{gap:6px}.syncPanel{padding:11px}.syncPanel .sub{font-size:12px}
+ .phoneLayout .sensor .actions button{padding-inline:8px;font-size:13px}
+ .stationRail{gap:6px}.stationTab{padding:8px 10px}
+ .pairCard{padding:16px}.pairCard h2{font-size:16px}.pairCard .status-pill{max-width:59%}
+ .phoneLayout .sensor button.link{max-width:100%;white-space:normal;text-align:right}
+}
+.tile-state{min-width:0;max-width:65%;text-align:right}
+.tile-state .status-pill{max-width:100%;text-align:left}
+.meter .tile-read{display:flex;align-items:baseline;gap:8px}
+.tilePlot{display:block;width:100%;height:66px;min-width:0}
+.plotMeta{display:flex;justify-content:space-between;color:var(--ink);font-size:12px}
+.tileSeries{display:grid;gap:5px;margin:0;min-width:0}
+.telemetry{display:grid;gap:13px}
+.telemetry>div+div{padding-top:12px;border-top:1px solid #e7edf4}
+.liveSummary{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.liveSummary .datum b{font-size:19px}
+.pairedBox.working .match{color:#17544f}
+@media(min-width:781px){.deskLayout .pairedBox.working{min-height:170px;padding:18px}}
+@media(max-width:480px){.tile-state{max-width:58%}.stationRail{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Dense overview keeps all twelve instruments visible on a shop-floor display. */
+@media(min-width:1000px){
+ .overview.dense{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ .dense .meter{padding:12px 14px 10px;gap:7px;border-radius:10px;border-top-width:3px}
+ .dense .meter h2{font-size:15px}.dense .tile-read strong{font-size:28px}
+ .dense .tile-read{line-height:1.15}.dense .tile-axes{font-size:12px;padding:7px 6px;gap:3px}
+ .dense .plotMeta{font-size:11px}.dense .tilePlot{height:34px}.dense .tileSeries{gap:1px}
+ .dense .status-pill{font-size:11px;padding:3px 6px}.dense .link{min-height:25px}
+ .dense .meter>.row:last-child .sub{font-size:12px}
+}
+@media(min-width:1000px) and (max-height:820px){
+ .dense .tilePlot{height:20px}.dense .meter{gap:4px;padding-block:8px}
+ .dense .tile-axes{padding-block:5px}.dense .tile-read strong{font-size:24px}
+}
