@@ -3,40 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#102f40">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Use PanelScan in your browser or on Android. Scan copper panels continuously, compare the simulated result and check the retake map.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>PanelScan · Web + Android · Lam Panel</title>
-  
-  <link rel="stylesheet" href="scan.css?v=1.1.1-web1">
+  <title>PanelScan · Web + Android · Tool Center</title>
+
+  <link rel="stylesheet" href="scan.css?v=1.1.1-web2">
+  <link rel="stylesheet" href="brand.css?v=1">
   <script defer src="scan.js?v=1.1.1-web1"></script>
-<link rel="stylesheet" href="../../site-navigation.css?v=03745adbfb256476c999c7c6688c7f4acbf2eac3" data-panel-navigation><link rel="icon" type="image/svg+xml" href="../assets/icons/panel-scan.svg?v=03745adbfb256476c999c7c6688c7f4acbf2eac3" data-panel-tool="panel-scan"></head>
+<link rel="stylesheet" href="../../site-navigation.css?v=6cd692ea3ae7ce0fe554d3bd23a9fd2c15efae7f" data-panel-navigation><link rel="icon" type="image/svg+xml" href="../assets/icons/panel-scan.svg?v=6cd692ea3ae7ce0fe554d3bd23a9fd2c15efae7f" data-panel-tool="panel-scan"></head>
 <body>
   <header>
     <div class="wrap bar">
-      <a href="../../" class="panel-site-home" data-panel-home data-panel-home-label data-text="home">← Tool Center</a>
-      <span class="brand">Lam Panel</span>
+      <a class="panel-site-home" href="../../" data-panel-home aria-label="← Tool Center" data-label="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </a>
+      <div class="brand">
+        <img class="panel-tool-icon" src="../assets/icons/panel-scan.svg?v=6cd692ea3ae7ce0fe554d3bd23a9fd2c15efae7f" width="40" height="40" alt="">
+        <h1>Panel<span>Scan</span></h1>
+      </div>
       <label class="locale" hidden>
-        <span data-text="language">Language</span>
+        <svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>
         <select id="language" aria-label="Language" data-label="language">
           <option lang="en" value="en" selected>English</option>
           <option lang="ja" value="ja">日本語</option>
           <option lang="zh-CN" value="zh">中文</option>
         </select>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </label>
     </div>
   </header>
   <main class="wrap">
     <div class="hero">
       <section class="intro" aria-labelledby="name">
-        <div class="identity">
-          <img class="icon" alt="" width="74" height="74" src="../assets/icons/panel-scan.svg?v=03745adbfb256476c999c7c6688c7f4acbf2eac3">
-          <div>
-            <h1 id="name">PanelScan</h1>
-            <div class="version">Web <span>·</span> Android 8.0+ <span>·</span> v1.1.1</div>
-          </div>
-        </div>
-        <h2 data-text="title">Continuous copper panel scanning</h2>
+        <div class="version">Web <span>·</span> Android 8.0+ <span>·</span> v1.1.1</div>
+        <h2 id="name" data-text="title">Continuous copper panel scanning</h2>
         <p class="summary" data-text="summary">Take one overview and move closer. Follow the arrow as PanelScan picks sharp views, aligns them and reduces moving reflections. Save the whole panel as a full-resolution PNG.</p>
         <div class="actions">
           <a class="button primary web-scan" href="web.html" id="open-web">
@@ -116,5 +117,5 @@
       <span lang="en">English · <span lang="ja">日本語</span> · <span lang="zh-CN">中文</span></span>
     </footer>
   </main>
-<script defer src="../../site-navigation.js?v=03745adbfb256476c999c7c6688c7f4acbf2eac3" data-panel-navigation></script></body>
+<script defer src="../../site-navigation.js?v=6cd692ea3ae7ce0fe554d3bd23a9fd2c15efae7f" data-panel-navigation></script></body>
 </html>
