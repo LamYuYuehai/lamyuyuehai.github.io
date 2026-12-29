@@ -22,6 +22,15 @@
       "sensitive-v1"
     ]
   },
+  "magneticField": {
+    "version": "1.0.0",
+    "entry": "tools/magnetic-field/",
+    "locales": [
+      "en",
+      "ja",
+      "zh"
+    ]
+  },
   "panelScan": {
     "version": "1.1.1",
     "versionCode": 4,

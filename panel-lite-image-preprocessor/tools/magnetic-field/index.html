@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b2744">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'">
+  <title>Panel Lite – Magnetic Field Monitor V1</title>
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="exports.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="copy.js"></script>
+  <script defer src="monitor.js"></script>
+  <script defer src="app.js"></script>
+<link rel="stylesheet" href="../../site-navigation.css?v=cbe5435f1966ed9d87e1865de3f0cd59fe8869f6" data-panel-navigation><link rel="icon" type="image/svg+xml" href="../assets/icons/magnetic-field.svg?v=cbe5435f1966ed9d87e1865de3f0cd59fe8869f6" data-panel-tool="magnetic-field"></head>
+<body>
+  <header><div class="wrap mast">
+    <a class="panel-site-home" href="../../" data-panel-home aria-label="Panel Lite">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+    </a>
+    <div id="head"></div>
+  </div></header>
+  <main class="wrap" id="app"></main>
+  <div id="notice" role="status" hidden></div>
+  <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <noscript>请启用 JavaScript · JavaScript required · JavaScript を有効にしてください</noscript>
+<script defer src="../../site-navigation.js?v=cbe5435f1966ed9d87e1865de3f0cd59fe8869f6" data-panel-navigation></script></body>
+</html>
