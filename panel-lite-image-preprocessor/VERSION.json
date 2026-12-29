@@ -23,7 +23,7 @@
     ]
   },
   "magneticField": {
-    "version": "1.4.1",
+    "version": "1.4.2",
     "localCheck": "tools/magnetic-field/go.html?local=1",
     "pairing": "tools/magnetic-field/go.html?sync=1&dir=1",
     "sharedQr": [

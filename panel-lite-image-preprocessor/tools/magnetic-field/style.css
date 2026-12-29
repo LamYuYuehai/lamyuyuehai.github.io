@@ -261,3 +261,13 @@ body:has(dialog[open] #dualQr) #qr{visibility:hidden}
 .dirRaw details summary{cursor:pointer}
 .dirCard #dirGrant button{min-height:48px}
 #dirControls .row{gap:10px}
+.rawFlag{display:inline-block;padding:3px 9px;border:1px solid #efc47e88;border-radius:6px;background:#ffcd7624;color:#ffe0ad;font-size:13px;font-weight:650}
+#rawNote{margin:0}
+.dirQuality{padding-top:10px;border-top:1px solid var(--edge)}
+.dirQuality summary{font-weight:600;color:var(--blue);font-size:14px;cursor:pointer}
+.dirQuality dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;margin:12px 0}
+.dirQuality dt{color:#536c81;font-size:12px;overflow-wrap:anywhere}
+.dirQuality dd{margin:2px 0 0;font-weight:650;font-size:16px;font-variant-numeric:tabular-nums}
+.dirFile .dirQuality{border:0;padding:2px 0}
+.dirQuality p.sub{font-size:12px;line-height:1.55}
+@media(max-width:840px){#rawNote{margin-bottom:var(--gap);order:2}.instrument .rawFlag{margin-top:4px}}
