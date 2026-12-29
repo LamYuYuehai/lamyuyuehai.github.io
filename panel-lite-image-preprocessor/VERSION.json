@@ -3,7 +3,7 @@
   "baseCommit": "a81b5528381bc28c670ff604344b287ae93fdd18",
   "previousCandidate": "44d4e233bfac66f0689c4c58e4a27fea830eed4a",
   "browserGDS": "gdstk 1.0.2 + Pyodide ABI 2025_0",
-  "status": "Browser distribution with password-protected release files",
+  "status": "Browser distribution with one public Magnetic Android test APK and password-protected release files",
   "imagePreprocessor": {
     "version": "V2.6",
     "release": "v26-neural-candidates-20261217",
@@ -26,6 +26,14 @@
     "version": "1.3.0",
     "localCheck": "tools/magnetic-field/check.html?access=13",
     "entry": "tools/magnetic-field/",
+    "androidTest": {
+      "version": "1.0.0",
+      "minSdk": 26,
+      "download": "tools/android/Panel-Lite-Magnetic-V1.apk",
+      "qr": "tools/android/magnetic-v1-qr.png",
+      "sha256": "c83847da799449794963633d9923ba0a397bb2673f4c772af9bed6bc66dc0556",
+      "pcSync": false
+    },
     "locales": [
       "en",
       "ja",

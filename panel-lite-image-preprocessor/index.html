@@ -8,10 +8,10 @@
   <meta name="description" content="Lam Panel tools for panel-level packaging. Inspect images, analyze panel data, review GDS layouts and model plating processes.">
   <title>Panel Lite Tools · Lam Panel</title>
   <link rel="icon" type="image/svg+xml" href="tools/assets/panel-lite.svg">
-  <link rel="stylesheet" href="hub.css?v=baa6a22976a397ca9f693c1f78809548eedc9560">
-  <script defer src="tools-config.js?v=secure3-baa6a22976a397ca9f693c1f78809548eedc9560"></script>
-  <script defer src="hub.js?v=secure3-baa6a22976a397ca9f693c1f78809548eedc9560"></script>
-<link rel="stylesheet" href="site-navigation.css?v=baa6a22976a397ca9f693c1f78809548eedc9560" data-panel-navigation></head>
+  <link rel="stylesheet" href="hub.css?v=dacadccba50a3c728fb24266019ce1cba8a8d1eb">
+  <script defer src="tools-config.js?v=secure3-dacadccba50a3c728fb24266019ce1cba8a8d1eb"></script>
+  <script defer src="hub.js?v=secure3-dacadccba50a3c728fb24266019ce1cba8a8d1eb"></script>
+<link rel="stylesheet" href="site-navigation.css?v=dacadccba50a3c728fb24266019ce1cba8a8d1eb" data-panel-navigation></head>
 <body>
   <!-- Inline symbols keep the tool artwork usable in local previews. -->
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -33,6 +33,10 @@
     </symbol>
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="qr" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="6.5" height="6.5" rx=".8"/><rect x="14.5" y="3" width="6.5" height="6.5" rx=".8"/>
+      <rect x="3" y="14.5" width="6.5" height="6.5" rx=".8"/><path d="M14.5 14.5H17V17m4-2.5V17M14.5 21H17m4 0v-.2"/>
+    </symbol>
     <symbol id="download" viewBox="0 0 24 24">
       <path d="M12 3v12m-5-5 5 5 5-5M3 15v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/>
     </symbol>
@@ -154,7 +158,7 @@
           <li><a href="tools/gds-viewer/">Lam Panel GDS Viewer</a></li>
           <li><a href="tools/plug-optimizer/">Panel Plug Layout Optimizer</a></li>
           <li><a href="tools/panel-scan/web.html">PanelScan Web</a> · <a href="tools/panel-scan/">Android</a></li>
-          <li><a href="tools/magnetic-field/">Magnetic Field Monitor V1</a></li>
+          <li><a href="tools/magnetic-field/">Magnetic Field Monitor V1</a> · <a href="tools/android/Panel-Lite-Magnetic-V1.apk">Android APK</a></li>
           <li><a href="tools/snag-md/">Plating Lab</a></li>
         </ul>
       </noscript>
@@ -167,6 +171,32 @@
       <a class="footer-link" href="https://lam-panel-access.zesty-orbit-4925.chatgpt.site/admin"><svg class="ui" aria-hidden="true"><use href="#upload"/></svg><span data-i18n="fileUpload">File Upload</span></a>
     </div>
   </footer>
+
+  <dialog id="magnetic-apk" aria-labelledby="apk-title" aria-describedby="apk-note">
+    <div class="dialog-heading">
+      <img src="tools/assets/icons/magnetic-field.svg" width="42" height="42" alt="">
+      <div>
+        <h2 id="apk-title">Panel Lite Magnetic V1</h2>
+        <p class="apk-meta">Android 8.0+ · v1.0.0 · 57.4 KiB</p>
+      </div>
+      <button type="button" class="close" data-i18n-aria="close" aria-label="Close"><svg class="ui" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="apk-body">
+      <p id="apk-note" data-i18n="magneticApkNote"></p>
+      <figure>
+        <img id="apk-qr" src="tools/android/magnetic-v1-qr.png" width="228" height="228" alt="">
+        <figcaption data-i18n="magneticQrCaption"></figcaption>
+      </figure>
+      <a id="apk-download" class="button primary" href="tools/android/Panel-Lite-Magnetic-V1.apk" download="Panel-Lite-Magnetic-V1.apk">
+        <svg class="ui" aria-hidden="true"><use href="#download"/></svg><span data-i18n="scanDownload">Download APK</span>
+      </a>
+    </div>
+    <details class="apk-hash">
+      <summary data-i18n="magneticVerify"></summary>
+      <code>Panel-Lite-Magnetic-V1.apk</code>
+      <code>c83847da799449794963633d9923ba0a397bb2673f4c772af9bed6bc66dc0556</code>
+    </details>
+  </dialog>
 
   <dialog id="notes" aria-labelledby="usage-title">
     <div class="dialog-heading">
@@ -211,5 +241,5 @@
       <div class="guide"></div>
     </dialog>
   </template>
-<script defer src="site-navigation.js?v=baa6a22976a397ca9f693c1f78809548eedc9560" data-panel-navigation></script></body>
+<script defer src="site-navigation.js?v=dacadccba50a3c728fb24266019ce1cba8a8d1eb" data-panel-navigation></script></body>
 </html>

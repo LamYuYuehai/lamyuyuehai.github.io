@@ -232,6 +232,26 @@ dialog::backdrop { background: #02192f87; backdrop-filter: blur(3px) }
 .dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--edge); padding-bottom: 16px }
 .dialog-heading h2 { font-size: 21px }
 .close { flex: none; background: var(--surface) }
+#magnetic-apk { width: min(436px, 100% - 28px) }
+#magnetic-apk .dialog-heading { justify-content: flex-start }
+#magnetic-apk .close { margin-left: auto; width: 36px; height: 36px }
+#magnetic-apk h2 { font-size: 19px; line-height: 1.25 }
+#magnetic-apk .apk-meta { font-size: 13px; margin: 4px 0 0 }
+.apk-body { display: flex; flex-direction: column; align-items: stretch; gap: 16px; margin-top: 16px }
+.apk-body figure { margin: 0; text-align: center }
+#apk-qr { display: block; max-width: 100%; height: auto; margin-inline: auto; border-radius: 8px; outline: 1px solid var(--edge) }
+.apk-body figcaption { color: var(--text); font-size: 13px; margin-top: 8px }
+#apk-download { min-height: 46px; flex-direction: row; font-size: 15px; gap: 8px }
+#apk-download .ui { display: block; transform: none }
+.apk-hash { margin-top: 14px; color: var(--text); font-size: 13px }
+.apk-hash summary { color: var(--blue); cursor: pointer; width: fit-content; padding: 4px 0 }
+.apk-hash code { display: block; overflow-wrap: anywhere; margin-top: 5px }
+@media (max-width: 540px), (max-height: 665px) {
+  #apk-download { order: -1 }
+  #magnetic-apk .dialog-heading img { display: none }
+  #magnetic-apk h2 { font-size: 17px }
+  #magnetic-apk .apk-meta { font-size: 12px }
+}
 dialog h3 { margin: 19px 0 8px; font-size: 16px; letter-spacing: 0 }
 dialog p { margin-top: 0; font-size: 14px }
 .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
