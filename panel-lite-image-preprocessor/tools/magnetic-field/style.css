@@ -198,3 +198,36 @@ h1{font-size:21px;line-height:1.35;letter-spacing:-.35px}
  .dense .tilePlot{height:20px}.dense .meter{gap:4px;padding-block:8px}
  .dense .tile-axes{padding-block:5px}.dense .tile-read strong{font-size:24px}
 }
+.checkLink{color:#005e9d;font-weight:650;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+/* Degree-only diagnostic. Keep the magnetic values visible and empty. */
+.dirLayout{margin-bottom:var(--gap)}
+.dirHero{border-radius:16px;background:linear-gradient(121deg,#092441,#103d61);color:#edf7ff;overflow:hidden;padding:22px 26px 18px;box-shadow:0 4px 12px #14335412}
+.dirHero small{color:#b8d5e8}.dirHero #dirSource{font-size:12px;overflow-wrap:anywhere;text-align:right}
+.dirPill{color:#79e4d9;font-weight:650;font-size:13px;border:1px solid #3b949e;border-radius:20px;padding:3px 10px;white-space:nowrap}
+.dirMain{display:grid;grid-template-columns:minmax(0,1fr) minmax(106px,35%);align-items:center;gap:6px;margin:14px 0 17px}
+.dirMain>div>span{font-size:14px;color:#cadfea}.dirMain>div>div{font-size:clamp(42px,5vw,74px);line-height:1.25;font-weight:500;letter-spacing:-.04em}.dirMain b{font-weight:600}
+.compass{width:100%;height:auto;max-width:186px;justify-self:end}
+.dirNumbers{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #92bbd33d;gap:6px;padding-top:12px}
+.dirNumbers small,.dirNumbers b{display:block}.dirNumbers b{font-size:19px;font-weight:600}.dirNumbers>div:first-child b{color:#70e1db}
+.dirCard,.dirPlot,.dirRaw{gap:13px}
+.dirStatus{font-weight:650;font-size:16px;color:#005d83}
+.dirCaution{background:#f0f6fc;border-left:3px solid #247aac;border-radius:4px;padding:10px 13px;line-height:1.55;font-size:14px;color:#264967}
+.dirMatch{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:#e8f6f5;border-radius:8px;gap:10px;color:#056759;font-size:14px}
+.dirMatch strong{letter-spacing:1.5px}.dirCard #dirLink:empty{display:none}
+#dirControls,#dirStart{display:flex;flex-direction:column;gap:12px}#dirStart label{flex-direction:row;justify-content:space-between;align-items:center}#dirSpan{width:110px}
+#dirStart .main{min-height:49px}.dirCard .row{flex-wrap:wrap}
+#dirChart{width:100%;height:100px;display:block}.dirPlot .row{flex-wrap:wrap}.dirPlot h2{font-size:16px}#dirPeak{font-size:14px}
+.dirRaw .dirEmpty{color:var(--ink);font-size:13px}.dirRaw h2,.dirFiles h2{font-size:16px}.dirRaw summary{font-size:14px;color:var(--blue);cursor:pointer}
+.dirRaw details p{margin-top:7px}.dirFile{display:flex;flex-direction:column;gap:5px;padding:11px 0;border-bottom:1px solid var(--edge)}
+.dirFile small{font-size:13px;color:var(--ink)}.dirExports{display:flex;gap:8px}.dirExports button{padding:7px;min-height:36px}
+@media(max-width:820px){
+ .layout.dirLayout{display:flex;flex-direction:column;align-items:stretch;gap:var(--gap)}
+ .dirLayout>.stack{display:contents}
+ .dirHero{order:1;padding:15px 18px}.dirCard{order:2}.dirPlot{order:3}.dirRaw{order:4}
+ .dirMain{margin:9px 0 12px;grid-template-columns:minmax(0,1fr) minmax(92px,32%)}
+ .dirMain>div>div{font-size:clamp(36px,11vw,56px)}
+ .dirHero #dirSource{font-size:10px}.dirPill{font-size:12px;padding:3px 8px}
+ .dirCard,.dirRaw,.dirPlot{gap:10px;padding:16px}.dirCaution{font-size:13px}
+ .dirNumbers b{font-size:17px}.dirNumbers small{font-size:12px}
+ .dirMain>div>span{font-size:13px}
+}

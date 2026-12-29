@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#102b48">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; worker-src 'self'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Panel Lite · Sensor Check</title>
+  <link rel="stylesheet" href="check.css">
+  <script defer src="signals.js"></script>
+  <script defer src="orientation.js"></script>
+  <script defer src="vendor/qrcode.js"></script>
+  <script defer src="check.js"></script>
+<link rel="stylesheet" href="../../site-navigation.css?v=5c10aaba64b76e7169c9158442bcc729e0323f2f" data-panel-navigation><link rel="icon" type="image/svg+xml" href="../assets/icons/magnetic-field.svg?v=5c10aaba64b76e7169c9158442bcc729e0323f2f" data-panel-tool="magnetic-field"></head>
+<body>
+<header><div class="wrap bar">
+  <a class="panel-site-home" data-panel-home href="../../" aria-label="Panel Lite"><img class="panel-tool-icon" src="magnet.svg" width="36" height="36" alt=""></a>
+  <div class="brand">Panel Lite<small>Sensor Check · V1.2</small></div>
+  <select id="language" aria-label="Language"><option value="zh">中文</option><option value="ja">日本語</option><option value="en">English</option></select>
+</div></header>
+<main class="wrap">
+  <div class="heading"><h1 data-i="title"></h1><span class="tag" data-i="only"></span></div>
+  <div class="layout">
+    <div class="col">
+      <section class="box" id="desk" hidden>
+        <h2 data-i="scan"></h2>
+        <p data-i="deskNote"></p>
+        <div id="qrArea"><canvas id="qr" width="360" height="360" role="img" aria-label="QR"></canvas></div>
+        <label><b data-i="station"></b><select id="slot"></select></label>
+        <p class="muted" data-i="separate"></p>
+      </section>
+      <section class="box" id="other" hidden><h2 data-i="android"></h2></section>
+      <div class="col" id="phone" hidden>
+        <section class="instrument">
+          <div class="row"><b id="pl"></b><span id="magState"></span></div>
+          <div class="field"><div><small data-i="total"></small><div><strong id="mag">—</strong> μT</div></div>
+            <svg viewBox="0 0 120 92" width="108" height="83" aria-hidden="true"><path d="M10 59L53 29 109 51 66 81Z" fill="#15446b" stroke="#82c3f0" stroke-width="2"/><path d="M10 59V65L66 87 109 57V51" fill="none" stroke="#628db2"/><g stroke-width="2.5"><path d="M59 55L104 72m-8 1 8-1-4-6" stroke="#ffb77b"/><path d="M59 55L99 25m-8 0 8 0-2 7" stroke="#6fe2d0"/><path d="M59 55V14m-5 7 5-7 5 7" stroke="#c8a7f7"/></g><circle cx="59" cy="55" r="3.6" fill="white"/><g font-size="12" font-weight="bold"><text x="108" y="79" fill="#ffb77b">X</text><text x="103" y="25" fill="#6fe2d0">Y</text><text x="55" y="11" fill="#c8a7f7">Z</text></g></svg>
+          </div>
+          <div class="axes"><span>X <b id="x">—</b></span><span>Y <b id="y">—</b></span><span>Z <b id="z">—</b></span></div>
+          <p id="rawNote" role="status"></p>
+        </section>
+        <section class="box" id="meters">
+          <div class="row"><h2 data-i="motion"></h2><small data-i="rate"></small></div>
+          <div id="channels"></div>
+          <p class="note" id="headingHint"></p>
+          <button type="button" id="request" class="aux" data-i="permission" hidden></button>
+        </section>
+        <section class="box controls">
+          <p data-i="how"></p>
+          <div class="row"><select id="seconds" aria-label="s"></select><button id="start" class="primary" data-i="start"></button></div>
+          <progress id="progress" max="1" value="0" hidden></progress><p id="running" role="status"></p>
+        </section>
+      </div>
+    </div>
+    <div class="col">
+      <section class="box">
+        <div class="row"><h2 data-i="logs"></h2><button class="aux" id="open" data-i="file"></button></div>
+        <input type="file" accept=".json,application/json" id="import" hidden>
+        <p class="muted" id="empty" data-i="empty"></p>
+        <div id="report" hidden>
+          <select id="record" aria-label="Record"></select>
+          <p id="stamp"></p>
+          <div id="results"></div>
+          <div class="actions"><button class="aux" id="csv">CSV</button><button class="aux" id="json">JSON</button><button id="delete" class="remove" data-i="remove"></button></div>
+          <details id="repeats"><summary data-i="runs"></summary><div id="comparison"></div></details>
+        </div>
+        <p class="muted" data-i="timing"></p>
+      </section>
+      <section class="box guide"><h2 data-i="about"></h2><p data-i="scope"></p><p data-i="privacy"></p><p id="verified" hidden data-i="verified"></p></section>
+    </div>
+  </div>
+  <footer>Panel Lite · Magnetic Field Monitor V1.2</footer>
+</main>
+<div id="toast" role="status" hidden></div>
+<script defer src="../../site-navigation.js?v=5c10aaba64b76e7169c9158442bcc729e0323f2f" data-panel-navigation></script></body>
+</html>
