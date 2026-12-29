@@ -8,11 +8,11 @@
   <meta name="referrer" content="no-referrer">
   <title>PanelScan Web · Tool Center</title>
 
-  <link rel="stylesheet" href="web.css?v=2">
+  <link rel="stylesheet" href="web.css?v=phone-3">
   <link rel="stylesheet" href="brand.css?v=1">
-  <script src="words.js?v=1" defer></script>
-  <script src="web.js?v=1" defer></script>
-<link rel="stylesheet" href="../../site-navigation.css?v=6cd692ea3ae7ce0fe554d3bd23a9fd2c15efae7f" data-panel-navigation><link rel="icon" type="image/svg+xml" href="../assets/icons/panel-scan.svg?v=6cd692ea3ae7ce0fe554d3bd23a9fd2c15efae7f" data-panel-tool="panel-scan"></head>
+  <script src="words.js?v=phone-2" defer></script>
+  <script src="web.js?v=phone-2" defer></script>
+<link rel="stylesheet" href="../../site-navigation.css?v=b5ad8b920581733435558d0b425b25b16418bb3e" data-panel-navigation><link rel="icon" type="image/svg+xml" href="../assets/icons/panel-scan.svg?v=b5ad8b920581733435558d0b425b25b16418bb3e" data-panel-tool="panel-scan"></head>
 <body data-view="home">
   <svg class="symbols" width="0" height="0" aria-hidden="true">
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 6.5h4L9 4h6l2 2.5h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></symbol>
@@ -30,7 +30,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
       </a>
       <div class="brand">
-        <img class="panel-tool-icon" src="../assets/icons/panel-scan.svg?v=6cd692ea3ae7ce0fe554d3bd23a9fd2c15efae7f" width="40" height="40" alt="">
+        <img class="panel-tool-icon" src="../assets/icons/panel-scan.svg?v=b5ad8b920581733435558d0b425b25b16418bb3e" width="40" height="40" alt="">
         <h1>Panel<span>Scan</span></h1>
         <span class="edition">WEB</span>
       </div>
@@ -70,6 +70,14 @@
           <button id="import"><svg><use href="#i-album"/></svg><span data-t="import">Choose photos</span></button>
         </div>
         <button class="link" id="demo"><span data-t="demo">Try a sample scan</span><svg><use href="#i-start"/></svg></button>
+        <aside id="phoneQr" class="scan-online" hidden>
+          <img src="web-qr.svg" alt="PanelScan Web QR" width="196" height="196">
+          <div>
+            <strong>Android · iPhone</strong>
+            <h3 data-t="phoneQr">Scan to open on your phone</h3>
+            <p data-t="phoneInstructions">Use the same code on either phone. Choose Open camera or import photos.</p>
+          </div>
+        </aside>
         <p class="trust"><svg><use href="#i-lock"/></svg><span data-t="privacy">Photos are processed on this device. No upload.</span></p>
       </div>
     </section>
@@ -213,5 +221,5 @@
       <a href="vendor/LICENSE-OpenCV.txt" target="_blank" rel="noopener">OpenCV 4.12</a>
     </footer>
   </main>
-<script defer src="../../site-navigation.js?v=6cd692ea3ae7ce0fe554d3bd23a9fd2c15efae7f" data-panel-navigation></script></body>
+<script defer src="../../site-navigation.js?v=b5ad8b920581733435558d0b425b25b16418bb3e" data-panel-navigation></script></body>
 </html>

@@ -232,6 +232,16 @@ dialog::backdrop { background: #02192f87; backdrop-filter: blur(3px) }
 .dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--edge); padding-bottom: 16px }
 .dialog-heading h2 { font-size: 21px }
 .close { flex: none; background: var(--surface) }
+.scan-qr-body { display:grid; justify-items:center; gap:14px; text-align:center; padding-top:16px }
+.scan-qr-body strong { color:var(--blue); font-size:15px }
+.scan-qr-body img { max-width:100%; height:auto; outline:1px solid var(--edge); border-radius:9px }
+.scan-qr-body .primary { width:100%; min-height:46px }
+#panelscan-web { width:min(436px, 100% - 28px) }
+[data-tool="panel-scan"] .actions { column-gap:12px }
+@media (max-width:385px) {
+  [data-tool="panel-scan"] .actions { column-gap:9px }
+  [data-tool="panel-scan"] .actions a:not(.primary) .ui { display:none }
+}
 #magnetic-apk { width: min(436px, 100% - 28px) }
 #magnetic-apk .dialog-heading { justify-content: flex-start }
 #magnetic-apk .close { margin-left: auto; width: 36px; height: 36px }

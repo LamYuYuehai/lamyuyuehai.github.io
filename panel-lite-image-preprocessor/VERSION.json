@@ -23,8 +23,13 @@
     ]
   },
   "magneticField": {
-    "version": "1.3.0",
-    "localCheck": "tools/magnetic-field/check.html?access=13",
+    "version": "1.4.0",
+    "localCheck": "tools/magnetic-field/connect.html?access=14",
+    "pairing": "tools/magnetic-field/connect.html?sync=1&dir=1",
+    "sharedQr": [
+      "Android",
+      "iPhone"
+    ],
     "entry": "tools/magnetic-field/",
     "androidTest": {
       "version": "1.0.0",
@@ -45,6 +50,7 @@
     "versionCode": 4,
     "entry": "tools/panel-scan/",
     "web": "tools/panel-scan/web.html",
+    "webQr": "tools/panel-scan/web-qr.svg",
     "download": "https://lam-panel-access.zesty-orbit-4925.chatgpt.site/download/panelscan",
     "sha256": "d02f7a4a02d39db3317c2c862fdcb243cb007d6758eb2a31f71f5a971dbdf238",
     "guide": "https://lam-panel-access.zesty-orbit-4925.chatgpt.site/download/guide",

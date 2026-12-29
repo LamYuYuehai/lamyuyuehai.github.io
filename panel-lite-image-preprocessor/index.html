@@ -8,10 +8,10 @@
   <meta name="description" content="Lam Panel tools for panel-level packaging. Inspect images, analyze panel data, review GDS layouts and model plating processes.">
   <title>Panel Lite Tools · Lam Panel</title>
   <link rel="icon" type="image/svg+xml" href="tools/assets/panel-lite.svg">
-  <link rel="stylesheet" href="hub.css?v=dacadccba50a3c728fb24266019ce1cba8a8d1eb">
-  <script defer src="tools-config.js?v=secure3-dacadccba50a3c728fb24266019ce1cba8a8d1eb"></script>
-  <script defer src="hub.js?v=secure3-dacadccba50a3c728fb24266019ce1cba8a8d1eb"></script>
-<link rel="stylesheet" href="site-navigation.css?v=dacadccba50a3c728fb24266019ce1cba8a8d1eb" data-panel-navigation></head>
+  <link rel="stylesheet" href="hub.css?v=b5ad8b920581733435558d0b425b25b16418bb3e">
+  <script defer src="tools-config.js?v=secure3-b5ad8b920581733435558d0b425b25b16418bb3e"></script>
+  <script defer src="hub.js?v=secure3-b5ad8b920581733435558d0b425b25b16418bb3e"></script>
+<link rel="stylesheet" href="site-navigation.css?v=b5ad8b920581733435558d0b425b25b16418bb3e" data-panel-navigation></head>
 <body>
   <!-- Inline symbols keep the tool artwork usable in local previews. -->
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -172,6 +172,19 @@
     </div>
   </footer>
 
+  <dialog id="panelscan-web" aria-labelledby="scan-qr-title" aria-describedby="scan-qr-note">
+    <div class="dialog-heading">
+      <h2 id="scan-qr-title">PanelScan Web</h2>
+      <button type="button" class="close" data-i18n-aria="close" aria-label="Close"><svg class="ui" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="scan-qr-body">
+      <strong>Android · iPhone</strong>
+      <img src="tools/panel-scan/web-qr.svg" alt="PanelScan Web QR" width="245" height="245">
+      <p id="scan-qr-note" data-i18n="scanQrHelp"></p>
+      <a class="button primary" href="tools/panel-scan/web.html"><svg class="ui" aria-hidden="true"><use href="#arrow"/></svg><span data-i18n="scanInstall"></span></a>
+    </div>
+  </dialog>
+
   <dialog id="magnetic-apk" aria-labelledby="apk-title" aria-describedby="apk-note">
     <div class="dialog-heading">
       <img src="tools/assets/icons/magnetic-field.svg" width="42" height="42" alt="">
@@ -241,5 +254,5 @@
       <div class="guide"></div>
     </dialog>
   </template>
-<script defer src="site-navigation.js?v=dacadccba50a3c728fb24266019ce1cba8a8d1eb" data-panel-navigation></script></body>
+<script defer src="site-navigation.js?v=b5ad8b920581733435558d0b425b25b16418bb3e" data-panel-navigation></script></body>
 </html>

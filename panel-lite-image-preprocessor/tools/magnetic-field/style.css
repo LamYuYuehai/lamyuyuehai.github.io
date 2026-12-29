@@ -231,3 +231,24 @@ h1{font-size:21px;line-height:1.35;letter-spacing:-.35px}
  .dirNumbers b{font-size:17px}.dirNumbers small{font-size:12px}
  .dirMain>div>span{font-size:13px}
 }
+
+/* Shared web pairing. The two phone roles stay legible on small receivers. */
+.deskTitle .deskButtons{flex-wrap:wrap;gap:8px;max-width:100%}
+.deskButtons button{min-height:40px}
+.deskButtons [data-a=dualCode]{color:#005b80;background:#def4f3;border:1px solid #a6deda}
+body:has(dialog[open] #dualQr) #qr{visibility:hidden}
+#dualArea:has(canvas[hidden]){display:none}
+#dualQr{display:block;background:#fff;width:min(100%,336px);height:auto;aspect-ratio:1;margin:auto;border-radius:10px;outline:1px solid #d7e3ee;image-rendering:pixelated}
+#dualQr[hidden]{display:none}
+.dualList{display:grid;gap:7px}
+.dualList>div{display:grid;grid-template-columns:1.1fr 1.2fr 1fr 1.5fr;gap:6px;align-items:center;padding:11px 10px;border-radius:7px;background:var(--bg);border-left:4px solid var(--tint);font-size:13px}
+.dualList b{font-weight:550}
+.dualList code{letter-spacing:1px;font-weight:700}
+.dualList span{text-align:right;color:var(--ink);overflow-wrap:anywhere}
+.dualList .connected{color:#006a55;font-weight:650}
+#dualHint{font-variant-numeric:tabular-nums}
+#dualHint+.main{margin-top:10px}
+@media(max-width:460px){
+ .dualList>div{grid-template-columns:auto auto;justify-content:space-between}
+ .dualList b{text-align:right}
+}
