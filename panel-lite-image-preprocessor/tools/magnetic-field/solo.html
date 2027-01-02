@@ -7,18 +7,29 @@
   <meta name="theme-color" content="#eef4f9">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://lam-panel-access.zesty-orbit-4925.chatgpt.site/api/magnetic-v1; img-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Panel Lite · iPhone · Expo Go</title>
-  <link rel="stylesheet" href="expo.css?v=170">
-  <link rel="stylesheet" href="solo.css?v=170">
-  <script defer src="model.js?v=170"></script>
-  <script defer src="copy.js?v=170"></script>
-  <script defer src="expo.js?v=170"></script>
-  <script defer src="link.js?v=170"></script>
-  <script defer src="remember.js?v=170"></script>
-  <script defer src="solo.js?v=170"></script>
-<link rel="stylesheet" href="../../site-navigation.css?v=84438f4193cd08ed9cf055a116043c4fdb2b6986" data-panel-navigation><link rel="icon" type="image/svg+xml" href="../assets/icons/magnetic-field.svg?v=84438f4193cd08ed9cf055a116043c4fdb2b6986" data-panel-tool="magnetic-field"></head>
+  <link rel="stylesheet" href="expo.css?v=180">
+  <link rel="stylesheet" href="solo.css?v=180">
+  <link rel="stylesheet" href="review.css?v=180">
+  <script defer src="engine.js"></script>
+  <script defer src="model.js?v=180"></script>
+  <script defer src="copy.js?v=180"></script>
+  <script defer src="expo.js?v=180"></script>
+  <script defer src="link.js?v=180"></script>
+  <script defer src="remember.js?v=180"></script>
+  <script defer src="review.js?v=180"></script>
+  <script defer src="solo.js?v=180"></script>
+<link rel="stylesheet" href="../../site-navigation.css?v=dbad44761eda234cb7a9f292ab9fc8c9dc4af6d6" data-panel-navigation><link rel="icon" type="image/svg+xml" href="../assets/icons/magnetic-field.svg?v=dbad44761eda234cb7a9f292ab9fc8c9dc4af6d6" data-panel-tool="magnetic-field"></head>
 <body class="ios-page">
   <main class="ip solo">
-    <div class="ip-brand"><img src="magnet.svg?v=170" width="36" height="36" alt=""><b>Panel Lite</b><span>iPhone · V1.7.0</span></div>
+    <div class="ip-brand">
+      <img src="magnet.svg?v=170" width="36" height="36" alt="">
+      <div class="ip-wordmark"><b>Panel Lite</b><small>iPhone · V1.8.0</small></div>
+      <div id="ipLanguage" role="group" aria-label="Language">
+        <button type="button" data-lang="zh" lang="zh" aria-label="中文">中文</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+        <button type="button" data-lang="ja" lang="ja" aria-label="日本語">日本語</button>
+      </div>
+    </div>
     <section id="ipLaunch" hidden>
       <h1 data-t="autoTitle"></h1>
       <p id="ipExplanation" data-t="autoIntro"></p>
@@ -44,6 +55,15 @@
         </div>
         <p id="ipNote" role="status"></p>
         <div id="ipLocal" role="status"></div>
+        <details class="run-help">
+          <summary data-t="guide"></summary>
+          <ol>
+            <li data-t="timeGuide"></li>
+            <li data-t="fixGuide"></li>
+            <li data-t="resultGuide"></li>
+          </ol>
+          <p data-t="calibrated"></p>
+        </details>
       </article>
       <article class="ip-card pair">
         <div class="ip-line"><h2 data-t="syncTitle"></h2><span id="ipPeer" class="ip-label" hidden></span></div>
@@ -79,6 +99,7 @@
             <button class="ip-button" id="ipJSON" data-t="toJson"></button>
           </div>
           <p id="ipExport" role="status" data-t="fileHint"></p>
+          <div id="ipReview" hidden></div>
           <div class="ip-line">
             <button type="button" class="ip-button ip-secondary" id="ipPush" data-t="sendRecord" hidden></button>
             <button type="button" class="ip-text" id="ipDelete" data-t="remove"></button>
@@ -94,5 +115,5 @@
     </div>
     <div class="ip-sub">Core Motion · Magnetic Field Monitor</div>
   </main>
-<script defer src="../../site-navigation.js?v=84438f4193cd08ed9cf055a116043c4fdb2b6986" data-panel-navigation></script></body>
+<script defer src="../../site-navigation.js?v=dbad44761eda234cb7a9f292ab9fc8c9dc4af6d6" data-panel-navigation></script></body>
 </html>
