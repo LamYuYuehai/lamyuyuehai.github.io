@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#eef4f9">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://lam-panel-access.zesty-orbit-4925.chatgpt.site/api/magnetic-v1; img-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Panel Lite · iPhone · Expo Go</title>
+  <link rel="stylesheet" href="expo.css?v=170">
+  <link rel="stylesheet" href="solo.css?v=170">
+  <script defer src="model.js?v=170"></script>
+  <script defer src="copy.js?v=170"></script>
+  <script defer src="expo.js?v=170"></script>
+  <script defer src="link.js?v=170"></script>
+  <script defer src="remember.js?v=170"></script>
+  <script defer src="solo.js?v=170"></script>
+<link rel="stylesheet" href="../../site-navigation.css?v=84438f4193cd08ed9cf055a116043c4fdb2b6986" data-panel-navigation><link rel="icon" type="image/svg+xml" href="../assets/icons/magnetic-field.svg?v=84438f4193cd08ed9cf055a116043c4fdb2b6986" data-panel-tool="magnetic-field"></head>
+<body class="ios-page">
+  <main class="ip solo">
+    <div class="ip-brand"><img src="magnet.svg?v=170" width="36" height="36" alt=""><b>Panel Lite</b><span>iPhone · V1.7.0</span></div>
+    <section id="ipLaunch" hidden>
+      <h1 data-t="autoTitle"></h1>
+      <p id="ipExplanation" data-t="autoIntro"></p>
+      <a class="ip-button" id="ipOpen" data-t="autoReady"></a>
+      <p data-t="autoHint"></p>
+    </section>
+    <div id="ipMeasure" hidden>
+      <article class="ip-face">
+        <div class="ip-line"><h1 data-t="autoTitle"></h1><strong id="ipState">—</strong></div>
+        <div class="ip-sum"><div><small data-t="field"></small><div><b id="ipTotal">—</b> μT</div></div><canvas width="280" height="120" id="ipTrend" aria-hidden="true"></canvas></div>
+        <div class="ip-axes"><div>X · μT<b id="ipX">—</b></div><div>Y · μT<b id="ipY">—</b></div><div>Z · μT<b id="ipZ">—</b></div></div>
+      </article>
+      <article class="ip-card control">
+        <div class="ip-stats">
+          <div><small data-t="samples"></small><b id="ipCount">0</b></div>
+          <div><small data-t="actual"></small><b id="ipRate">— Hz</b></div>
+          <div><small data-t="elapsed"></small><b id="ipTime">00:00</b></div>
+        </div>
+        <div class="ip-line action">
+          <label><span data-t="xpSpan"></span><select id="ipDuration"></select></label>
+          <button type="button" class="ip-button" id="ipStop" data-t="stopSave"></button>
+          <button type="button" class="ip-button" id="ipStart" data-t="again" hidden></button>
+        </div>
+        <p id="ipNote" role="status"></p>
+        <div id="ipLocal" role="status"></div>
+      </article>
+      <article class="ip-card pair">
+        <div class="ip-line"><h2 data-t="syncTitle"></h2><span id="ipPeer" class="ip-label" hidden></span></div>
+        <div id="ipSync" role="status"></div>
+        <div id="ipOffer" hidden>
+          <strong id="ipDigits" class="xp-digits"></strong>
+          <p id="ipHelp"></p>
+        </div>
+        <div class="ip-line pairActions">
+          <button type="button" class="ip-button ip-secondary" id="ipCancel" data-t="cancel" hidden></button>
+          <button type="button" class="ip-button" id="ipShow" data-t="showPhone"></button>
+          <button type="button" class="ip-button" id="ipApprove" data-t="trustOK" hidden></button>
+          <button type="button" class="ip-button ip-secondary" id="ipSend" data-t="syncNow" hidden></button>
+          <button type="button" class="ip-button ip-secondary" id="ipPauseSync" data-t="pauseSync" hidden></button>
+        </div>
+        <div class="ip-line settings" id="ipSettings" hidden>
+          <label><input type="checkbox" id="ipAuto"><span data-t="autoSync"></span></label>
+          <button type="button" class="ip-text" id="ipUnpair" data-t="forget"></button>
+        </div>
+        <div class="ip-confirm" id="ipForgetBox" hidden>
+          <p data-t="forgetNote"></p>
+          <div class="ip-line"><button class="ip-button ip-secondary" id="ipKeep" data-t="cancel"></button><button id="ipForget" class="ip-button danger" data-t="forget"></button></div>
+        </div>
+      </article>
+      <article class="ip-card archive" id="ipArchive">
+        <div class="ip-line"><h2><label for="ipRuns" data-t="localRuns"></label></h2><span id="ipRunCount"></span></div>
+        <p id="ipEmpty" data-t="autoSave"></p>
+        <div id="ipFiles" hidden>
+          <select id="ipRuns"></select>
+          <div id="ipDetail"></div>
+          <div class="ip-line">
+            <button class="ip-button" id="ipCSV" data-t="toCsv"></button>
+            <button class="ip-button" id="ipJSON" data-t="toJson"></button>
+          </div>
+          <p id="ipExport" role="status" data-t="fileHint"></p>
+          <div class="ip-line">
+            <button type="button" class="ip-button ip-secondary" id="ipPush" data-t="sendRecord" hidden></button>
+            <button type="button" class="ip-text" id="ipDelete" data-t="remove"></button>
+          </div>
+          <div id="ipDeleteBox" class="ip-confirm" hidden>
+            <p data-t="deleteConfirm"></p>
+            <div class="ip-line"><button class="ip-button ip-secondary" id="ipNo" data-t="cancel"></button><button class="ip-button danger" id="ipYes" data-t="remove"></button></div>
+          </div>
+        </div>
+        <p id="ipDisk" role="alert" hidden></p>
+      </article>
+      <p class="foot" data-t="foot"></p>
+    </div>
+    <div class="ip-sub">Core Motion · Magnetic Field Monitor</div>
+  </main>
+<script defer src="../../site-navigation.js?v=84438f4193cd08ed9cf055a116043c4fdb2b6986" data-panel-navigation></script></body>
+</html>

@@ -68,3 +68,12 @@ body.ios-page{background:#eef4f9;color:#102a45;margin:0;font:16px/1.45 -apple-sy
 .ip-text{font:inherit;font-size:14px;color:#944221;background:transparent;border:none;min-height:42px;width:100%;padding:8px;margin-top:8px;cursor:pointer}
 #ipInstruction{font-size:15px;line-height:1.65}
 @media(max-width:390px){.ip-card .ip-launch-art{margin:-15px -14px 16px}}
+
+.xp-enter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.xp-enter #xpInput{min-width:0;width:100%;color:#0d3456;font:600 clamp(16px,1.6vw,21px)/1.25 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:.07em;text-align:center;background:#fff;border:1px solid #a4c6dc;border-radius:10px;padding:9px 5px}
+.xp-enter .main{padding:8px 16px}
+.xp-direct label[for=xpInput]{font-size:15px;color:#0d4267;font-weight:700}
+.xp-direct .xp-issue{color:#a23713}
+.xp-direct [data-a=trust-start]{font-size:13px;min-height:30px;justify-self:start;text-align:left;padding:2px 0}
+.qrBody .xp-title{justify-content:center;margin:0 auto 8px}
+@media(max-width:370px){.xp-enter{grid-template-columns:minmax(0,1fr)}}
