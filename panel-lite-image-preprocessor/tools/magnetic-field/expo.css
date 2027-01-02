@@ -40,4 +40,31 @@ body.ios-page{background:#eef4f9;color:#102a45;margin:0;font:16px/1.45 -apple-sy
 .ip .ip-secondary,.ip-link{margin-top:10px;color:#075387;background:#e6f3fc}
 .ip-link{font-size:14px}
 .ip-sub{color:#587387;font-size:12px;text-align:center;margin-top:14px}
-@media(max-width:390px){.xp-switch button{font-size:12px;padding:6px 5px;flex:1 1 auto}.ip-brand{font-size:18px}.ip-brand span{font-size:12px}.ip{padding:11px}.ip-face,.ip-card{padding:15px 14px}}
+.ip-launch-art{background:linear-gradient(115deg,#092746,#104677);border-radius:18px 18px 0 0;margin:-18px -17px 17px;padding:18px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.ip-launch-art img{max-width:35%;height:auto}
+.ip-launch-art span{font-weight:600;font-size:13px;color:#96ecde;letter-spacing:.2px}
+.ip-launch-art h1{font-size:24px;color:white;margin:6px 0 0}
+.ip-label{display:inline-block;padding:5px 12px;font-weight:600;color:#10645e;background:#def4ef;border-radius:24px;font-size:14px}
+.ip-store{display:block;text-align:center;text-decoration:none;margin-top:12px;color:#146097;padding:9px 0;font-size:14px}
+.ip :focus-visible{outline:3px solid #2585ca;outline-offset:3px}
+@media(max-width:430px){.ip-launch-art h1{font-size:21px}}
+.xp-temp{color:#536f88;font-size:13px;font-weight:600;letter-spacing:.02em;margin:3px 0 8px;padding-top:11px;border-top:1px solid #dbe7f0;text-align:center}
+.xp-direct{display:grid;gap:10px;padding:14px;border-radius:14px;background:#eff7fc;border:1px solid #c7e3f4}
+.xp-direct .row{gap:8px;align-items:center}
+.xp-direct .sub{margin:0;color:#395975;font-size:13px;line-height:1.55}
+.xp-direct .main{width:100%;min-height:44px}
+.xp-direct .xp-title{margin:0;border-top:1px solid #cee3ee;padding-top:10px}
+.xp-direct .xp-title:first-child{border:0;padding:0}
+.xp-direct .xp-title strong{font-size:13px}
+.xp-direct .xp-title select{max-width:110px}
+.xp-direct b{color:#0d4a74;font-size:15px}
+.xp-digits{display:block;font:700 clamp(26px,6vw,32px)/1.35 ui-monospace,monospace;text-align:center;letter-spacing:.08em;color:#084c7d;padding:9px 6px;background:#fff;border:1px solid #c2ddeb;border-radius:12px;white-space:nowrap}
+#ipPairing{margin-top:20px}
+#ipPairing .xp-digits{margin:14px 0 18px;background:#eff7fc}
+#ipEntry{display:grid;gap:7px;margin:16px 0}
+#ipPinLabel{font-size:14px;font-weight:600}
+#ipPin{width:100%;min-width:0;padding:14px 6px;font:600 26px/1.25 ui-monospace,monospace;color:#123c61;text-align:center;letter-spacing:.09em;background:#f5f9fc;border:1px solid #a1c5df;border-radius:12px}
+#ipPin::placeholder{color:#85a0b8}
+.ip-text{font:inherit;font-size:14px;color:#944221;background:transparent;border:none;min-height:42px;width:100%;padding:8px;margin-top:8px;cursor:pointer}
+#ipInstruction{font-size:15px;line-height:1.65}
+@media(max-width:390px){.ip-card .ip-launch-art{margin:-15px -14px 16px}}

@@ -23,7 +23,7 @@
     ]
   },
   "magneticField": {
-    "version": "1.6.0",
+    "version": "1.6.1",
     "iphoneExpo": "tools/magnetic-field/go.html?sync=1&dir=1&expo=1",
     "expoSdk": "58.0.0",
     "localCheck": "tools/magnetic-field/go.html?local=1",

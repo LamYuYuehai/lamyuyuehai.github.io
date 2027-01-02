@@ -7,21 +7,43 @@
   <meta name="theme-color" content="#eef4f9">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://lam-panel-access.zesty-orbit-4925.chatgpt.site/api/magnetic-v1; img-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Panel Lite · iPhone · Expo Go</title>
-  <link rel="stylesheet" href="expo.css?v=160">
-  <script defer src="model.js?v=160"></script>
-  <script defer src="copy.js?v=160"></script>
-  <script defer src="expo.js?v=160"></script>
-  <script defer src="link.js?v=160"></script>
-  <script defer src="ios.js?v=160"></script>
-<link rel="stylesheet" href="../../site-navigation.css?v=98bbcd411876b9ee95070fedee558f3818489509" data-panel-navigation><link rel="icon" type="image/svg+xml" href="../assets/icons/magnetic-field.svg?v=98bbcd411876b9ee95070fedee558f3818489509" data-panel-tool="magnetic-field"></head>
+  <link rel="stylesheet" href="expo.css?v=161">
+  <script defer src="model.js?v=161"></script>
+  <script defer src="copy.js?v=161"></script>
+  <script defer src="expo.js?v=161"></script>
+  <script defer src="link.js?v=161"></script>
+  <script defer src="remember.js?v=161"></script>
+  <script defer src="ios.js?v=161"></script>
+<link rel="stylesheet" href="../../site-navigation.css?v=0b4eb59d66fd4f39c5d8b789c5d86d2e9c12f651" data-panel-navigation><link rel="icon" type="image/svg+xml" href="../assets/icons/magnetic-field.svg?v=0b4eb59d66fd4f39c5d8b789c5d86d2e9c12f651" data-panel-tool="magnetic-field"></head>
 <body class="ios-page">
   <main class="ip">
     <div class="ip-brand"><img src="brand.svg" width="34" height="34" alt=""><b>Panel Lite</b><span>iPhone · Expo Go</span></div>
     <section id="ipLaunch" hidden>
-      <h1>iPhone · Expo Go</h1>
+      <div class="ip-launch-art">
+        <div><span>iPhone · μT</span><h1 id="ipTitle">iPhone · Expo Go</h1></div>
+        <img src="axes.svg" alt="" width="108" height="92">
+      </div>
+      <div id="ipLaunchLabel" hidden class="ip-label"></div>
       <p id="ipOpenInfo"></p>
-      <a class="ip-button" id="ipOpen">Open Expo Go</a>
-      <a class="ip-link" href="https://apps.apple.com/app/id982107779" referrerpolicy="no-referrer" rel="noreferrer">App Store · Expo Go ↗</a>
+      <a class="ip-button" id="ipOpen" hidden>Open Expo Go</a>
+      <p id="ipHint" hidden></p>
+      <a class="ip-store" href="https://apps.apple.com/app/id982107779" referrerpolicy="no-referrer" rel="noreferrer">App Store · Expo Go ↗</a>
+    </section>
+    <section id="ipPairing" class="ip-card" hidden>
+      <div class="ip-launch-art">
+        <div><span>iPhone · μT</span><h1 id="ipPairTitle"></h1></div>
+        <img src="axes.svg" alt="" width="108" height="92">
+      </div>
+      <div id="ipPeer" class="ip-label" hidden></div>
+      <p id="ipInstruction" role="status" aria-live="polite"></p>
+      <div id="ipEntry" hidden>
+        <label for="ipPin" id="ipPinLabel"></label>
+        <input id="ipPin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="0000 0000">
+      </div>
+      <strong id="ipDigits" class="xp-digits" hidden></strong>
+      <button type="button" class="ip-button" id="ipAction" hidden></button>
+      <button type="button" class="ip-button ip-secondary" id="ipCancel" hidden></button>
+      <button type="button" class="ip-text" id="ipForget" hidden></button>
     </section>
     <section id="ipMeasure" hidden>
       <div class="ip-line"><h1 id="ipStation">—</h1><span class="ip-code" id="ipTag"></span></div>
@@ -41,10 +63,11 @@
         <button type="button" class="ip-button" id="ipStop" hidden></button>
         <button type="button" class="ip-button" id="ipRetry" hidden></button>
         <button type="button" class="ip-button ip-secondary" id="ipRescan" hidden></button>
+        <button type="button" class="ip-text" id="ipRemove" hidden></button>
       </article>
       <p id="ipFoot"></p>
     </section>
-    <div class="ip-sub">Core Motion · Panel Lite V1.6.0</div>
+    <div class="ip-sub">Core Motion · Panel Lite V1.6.1</div>
   </main>
-<script defer src="../../site-navigation.js?v=98bbcd411876b9ee95070fedee558f3818489509" data-panel-navigation></script></body>
+<script defer src="../../site-navigation.js?v=0b4eb59d66fd4f39c5d8b789c5d86d2e9c12f651" data-panel-navigation></script></body>
 </html>
